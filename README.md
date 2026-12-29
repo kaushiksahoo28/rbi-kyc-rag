@@ -9,13 +9,12 @@ word-for-word quotes and links to the Reserve Bank of India (RBI).
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** steps 1 to 4 of 5 are done. Step 5, this demo: examples and recording still to do.
+**Status:** all 5 steps are done.
 
-![The demo page: a question about a renewed passport for an NBFC on 15 September 2025, with the answer, a quote and a link to RBI](docs/screenshot.png)
+![The demo page answering three questions: one about an old date, one about a future rule, and one that is not found](docs/demo.gif)
 
-*One real answer from the final test, chosen to show an old date. It is not a typical score: 14 of the 40 answers were wrong.*
-
-<!-- SCREEN RECORDING: replace this line with the recording. -->
+*3 real answers from the final test, played from saved replies and chosen to show features: an old date, a future rule and
+"not found". They are not a typical score: 14 of the 40 answers were wrong.*
 
 ## Main finding: without the filters, half the first results did not apply
 
@@ -358,6 +357,7 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
 
 ## Known gaps
 
+- The 4 example buttons have been tested with a fake LLM, but not yet with the real one.
 - Annexes published only as PDFs are not included, nor are the annexes of the 2016 direction.
 - The collection starts at 14 August 2025. Between 28 November 2025 and 1 October
   2026, the earlier wording of bank paragraphs 5(1)(v), 11 and 65(10) and NBFC
