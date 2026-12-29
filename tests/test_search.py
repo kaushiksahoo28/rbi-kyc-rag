@@ -3,7 +3,10 @@ from datetime import date
 
 import pytest
 
+from rag.answer import Answerer
+from rag.answer import make_parser as answer_parser
 from rag.search import IDEA, METHODS, Searcher, load_records
+from rag.search import make_parser as search_parser
 
 TODAY = date(2026, 12, 29)
 SWITCH = date(2027, 7, 1)
@@ -104,3 +107,21 @@ def test_the_new_idea_reranks_the_top_10_from_each_search_once():
     assert sorted(fixed.read) == sorted([f"w{n}" for n in range(1, 11)] + [f"m{n}" for n in range(1, 10)])
     assert ranked == fixed.read[::-1]
     assert IDEA not in METHODS
+
+
+def test_vector_is_the_default_everywhere():
+    asked = []
+
+    class Notes(Searcher):
+        def rank(self, question, pool, method):
+            asked.append(method)
+            return []
+
+        def coming_up(self, *a):
+            return []
+
+    Notes([]).search("made up", "bank", TODAY)
+    assert Answerer(Notes([]), None).answer("made up", "bank", TODAY).status == "not_found"
+    assert asked == ["vector", "vector"]
+    for parser in (search_parser(), answer_parser()):
+        assert parser.parse_args(["made up", "--entity", "bank"]).method == "vector"

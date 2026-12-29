@@ -10,7 +10,8 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 
 **Status:** steps 1 to 3 of 5 are done (documents, search and answers with citations).
 Some answers are still wrong or incomplete (see the results below).
-The evaluation is built but has not been run. The demo is not built yet.
+The evaluation has chosen the search method, but the final 40 questions have not been run.
+The demo is not built yet.
 
 ## Why it is needed
 
@@ -50,10 +51,13 @@ python -m venv .venv
 ## How step 2 works
 
 1. **Filter.** Keep only rules for the chosen entity that are in force on the chosen day.
-2. **BM25** ranks by shared words (`rag/bm25.py`, written by hand).
+2. **BM25** ranks by shared words (`rag/bm25.py`, written for this project, without a search library).
 3. **Vector search** ranks by meaning, with a small local model and NumPy.
-4. **Rank fusion** joins the two lists by position (`rag/fusion.py`, written by hand).
+4. **Rank fusion** joins the two lists by position (`rag/fusion.py`, written for this project, without a search library).
 5. **Reranker** reads the question with each of the top 20 paragraphs and reorders them.
+
+The default uses the filter and vector search only, because that did best in step 4. The rest are
+optional, except that the reranker also decides the "Coming up" notice.
 
 A rule that has been issued but starts later never mixes with the results. It
 appears under "Coming up" if it replaces one of the top 3 results, or if the
@@ -64,7 +68,7 @@ reranker scores it above every rule in force.
 .venv\Scripts\python -m rag.search "What must a bank do about money mules?" --entity bank
 ```
 
-Add `--method bm25`, `vector`, `hybrid` or `hybrid-rerank` (the default), or
+Add `--method bm25`, `vector` (the default), `hybrid` or `hybrid-rerank`, or
 `--compare` for all four. `--as-of 2027-07-01` changes the day. `--no-entity-filter`,
 `--no-date-filter` and `--include-amendments` each switch off one filter.
 
@@ -113,6 +117,8 @@ do not include customer details. `LLM_PROVIDER=ollama` uses a local model instea
 Replies are saved in `cache/`, so repeating a question costs nothing.
 Requests are paced to stay within Groq's free limits (10 requests and 8,000 tokens a minute,
 100 requests and 200,000 tokens a day).
+
+The step 3 results below used hybrid search with the reranker, which was the default then.
 
 ### 14 fresh questions: 13 right, 1 incomplete, 0 wrong
 
@@ -190,6 +196,23 @@ wrong**, and any score based on them carries that doubt. The `checked` column sa
 figure is roughly 65% to 90%. The search score rests on fewer still: 11 of the 20 and 25 of the 40. The
 others have no acceptable paragraph, or test rules that start later. The reranker finds those whichever method
 is chosen, so they are counted separately. On the 11, a gap of one or two questions can be luck.
+
+### Choosing results: vector search won
+
+| Method | Right paragraph first | In the top 5 | Typical time | Slowest |
+|---|---|---|---|---|
+| Word search (BM25) | 3 of 11 | 3 of 11 | 8 ms | 11 ms |
+| **Vector** | **6 of 11** | **8 of 11** | **24 ms** | **31 ms** |
+| Hybrid | 4 of 11 | 6 of 11 | 32 ms | 38 ms |
+| Hybrid with reranker | 5 of 11 | 7 of 11 | 1,058 ms | 2,608 ms |
+| New idea: rerank the top 10 from each | 4 of 11 | 8 of 11 | 840 ms | 2,606 ms |
+
+- **Vector** found the most of the first four. Hybrid with the reranker was within one question, but slower.
+- **The new idea** gained one question over vector and lost one, so it was not used.
+- **This is weak evidence.** A lead of one question out of 11 can be luck.
+- Rules that start later were found for 1 of 2 questions.
+
+Vector is now the default for search and answers. The "Coming up" notice still uses the reranker.
 
 ### How it runs
 

@@ -20,7 +20,8 @@ DATA = Path(__file__).parent.parent / "data"
 VECTORS = Path(__file__).parent.parent / "models" / "vectors.npz"
 ENTITIES = ("bank", "nbfc")
 METHODS = ("bm25", "vector", "hybrid", "hybrid-rerank")
-IDEA = "each-rerank"        # being tested in step 4: rerank the top 10 from each search
+DEFAULT = "vector"          # chosen in step 4
+IDEA = "each-rerank"        # tested in step 4 and not used: rerank the top 10 from each search
 FUSE_TOP = 50       # how many results of each search go into fusion
 RERANK_TOP = 20     # how many fused results the reranker reads
 EACH_TOP = 10       # how many results of each search IDEA reranks
@@ -203,7 +204,7 @@ class Searcher:
         notices += [{**self.record(i), "kind": "new"} for i, score in ranked if score > best_today][:NEW_TOP]
         return notices
 
-    def search(self, question, entity, as_of=None, method="hybrid-rerank", top=5, notices=True, **switches):
+    def search(self, question, entity, as_of=None, method=DEFAULT, top=5, notices=True, **switches):
         if entity not in ENTITIES:
             raise ValueError(f"Entity must be one of {ENTITIES}")
         if method not in (*METHODS, IDEA):
@@ -239,18 +240,22 @@ def show_notes(found):
         print(f"- Paragraph {r['paragraph']} {what} from {r['start_date']}.{early}\n  {r['text']}\n  {r['url']}")
 
 
-def main(arguments=None):
+def make_parser():
     parser = argparse.ArgumentParser(prog="python -m rag.search", description="Search RBI's KYC rules.")
     parser.add_argument("question")
     parser.add_argument("--entity", choices=ENTITIES, required=True)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD, default today")
-    parser.add_argument("--method", choices=METHODS, default="hybrid-rerank")
+    parser.add_argument("--method", choices=METHODS, default=DEFAULT)
     parser.add_argument("--compare", action="store_true", help="show all four methods")
     parser.add_argument("--top", type=int, default=5)
     parser.add_argument("--no-entity-filter", action="store_true", help="search banks and NBFCs together")
     parser.add_argument("--no-date-filter", action="store_true", help="include old, future and draft rules")
     parser.add_argument("--include-amendments", action="store_true", help="include amendments and notices")
-    a = parser.parse_args(arguments)
+    return parser
+
+
+def main(arguments=None):
+    a = make_parser().parse_args(arguments)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")      # the rupee sign fails on some Windows consoles
     switches = {"entity_filter": not a.no_entity_filter, "date_filter": not a.no_date_filter,

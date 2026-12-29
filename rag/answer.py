@@ -8,7 +8,7 @@ from datetime import date
 
 from rag.checks import find_quote, unsupported_numbers
 from rag.llm import LLM, LLMError
-from rag.search import ENTITIES, METHODS, Searcher, load_records
+from rag.search import DEFAULT, ENTITIES, METHODS, Searcher, load_records
 
 SEND = 5                # how many paragraphs the LLM sees
 LONGEST_QUESTION = 500  # characters
@@ -199,7 +199,7 @@ class Answerer:
             raise CheckFailed("a second check did not support it" if result.check == "not_supported"
                               else "a second check found it incomplete")
 
-    def answer(self, question, entity, as_of=None, method="hybrid-rerank"):
+    def answer(self, question, entity, as_of=None, method=DEFAULT):
         question, as_of = question.strip(), as_of or date.today()
         if not question or len(question) > LONGEST_QUESTION:
             raise ValueError(f"Ask a question of 1 to {LONGEST_QUESTION} characters")
@@ -287,7 +287,7 @@ def make_parser():
     parser.add_argument("question")
     parser.add_argument("--entity", choices=ENTITIES, required=True)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD, default today")
-    parser.add_argument("--method", choices=METHODS, default="hybrid-rerank")
+    parser.add_argument("--method", choices=METHODS, default=DEFAULT)
     parser.add_argument("--second-check", action="store_true", help="also ask the LLM to check its answer")
     return parser
 
