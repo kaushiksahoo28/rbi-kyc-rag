@@ -8,10 +8,42 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** steps 1 to 3 of 5 are done (documents, search and answers with citations).
-Some answers are still wrong or incomplete (see the results below).
-The evaluation has chosen the search method, but the final 40 questions have not been run.
+**Status:** steps 1 to 4 of 5 are done (documents, search, answers with citations and evaluation).
 The demo is not built yet.
+
+## Main finding: without the filters, half the first results did not apply
+
+A rule's text does not show whether it applies to you or is in force today. On the 40 final test questions, this is how
+often the first search result was a rule that did not apply to the question's entity and date:
+
+| Filters | Wrong entity | Repealed or replaced | Not yet in force | Draft | Any of these |
+|---|---|---|---|---|---|
+| **Both on (this project)** | 0 | 0 | 0 | 0 | **0 of 40** |
+| Entity filter off | 7 | 0 | 0 | 0 | 7 of 40 |
+| Date filter off | 0 | 6 | 4 | 6 | 16 of 40 |
+| **Both off** | 9 | 2 | 5 | 6 | **20 of 40** |
+
+With both filters on it is zero by design, because rules that do not apply are never searched. The finding is how often
+search goes wrong without them. One result can have two faults. For example, for "How long must a bank keep its records
+about a debit hold?", the first result without filters came from a draft, not a rule.
+
+## Answers: 25 right, 1 incomplete and 14 wrong, out of 40
+
+- **Questions with an answer: 14 of 29 right.** This is the weak part.
+- **Questions with no answer: 11 of 11 right.** It said "not found" every time.
+
+The 14 wrong ones:
+
+| What the user saw | Questions |
+|---|---|
+| "Not found", although a rule answers it | 6 |
+| No answer, because a check blocked it | 5 |
+| A wrong answer | 3 |
+| **Total wrong** | **14** |
+
+AI wrote the questions and the expected answers, and AI marked the results. No person has checked them, so some
+marks may be wrong. With 40 questions, the true score could be anywhere from about 47% to 76%.
+[More detail](#final-results-the-40-questions-run-once).
 
 ## Why it is needed
 
@@ -90,7 +122,7 @@ the "Coming up" notice, so 14 are ranked. Times are typical, on a 4-core i5-8265
 | Hybrid with reranker | 10 of 14 | 12 of 14 | 0.7 s, up to 2.4 s |
 
 **Vector search beat hybrid search on these 14 scored questions, with or without
-the reranker.** 14 questions are too few to pick a winner; step 4 will use 60
+the reranker.** 14 questions are too few to pick a winner; step 4 used 60
 different ones.
 
 ## How step 3 works
@@ -126,7 +158,7 @@ The expected answers were written before the run, the prompts were already froze
 was run once with the second check off. The answers were marked with AI help. The
 incomplete one said a bank must keep allowing transactions when a low-risk individual's KYC update is
 overdue, but left out the deadline in paragraph 42(2): within one year of falling due or by 30 June 2026,
-whichever is later. 14 questions are too few to give an accuracy figure. Step 4 will use 60 new ones.
+whichever is later. 14 questions are too few to give an accuracy figure. Step 4 used 60 new ones.
 
 ### Earlier trials: the same 11 questions
 
@@ -167,7 +199,7 @@ reply format, and fails if one changes:
 - Answer: `959e78d462cc1e896b979eb7502ab18677876a966e780e1b6836c6e316d9ccfb`
 - Second check: `97e9001210c5453c2ee5db8c3b5b0474c4efd578df719a440fb3a508b6c61e3d`
 
-## Step 4 plan, fixed before any search was run
+## How step 4 works: the plan, fixed before any search was run
 
 `data/questions.csv` holds 60 new questions with the acceptable paragraphs listed. AI drafted
 all 60 and checked them against RBI's text. **No person has checked them yet, so some expected answers may be
@@ -214,6 +246,31 @@ is chosen, so they are counted separately. On the 11, a gap of one or two questi
 
 Vector is now the default for search and answers. The "Coming up" notice still uses the reranker.
 
+### Final results: the 40 questions, run once
+
+| Method | Right paragraph first | In the top 5 | Typical time | Slowest |
+|---|---|---|---|---|
+| Word search (BM25) | 5 of 25 | 17 of 25 | 11 ms | 22 ms |
+| **Vector (used)** | **12 of 25** | **18 of 25** | **30 ms** | **56 ms** |
+| Hybrid | 12 of 25 | 19 of 25 | 36 ms | 60 ms |
+| Hybrid with reranker | 15 of 25 | 20 of 25 | 1,248 ms | 4,236 ms |
+
+**Hybrid with the reranker did slightly better than vector here.** The 11 choosing questions were too few to
+choose reliably. The choice was not changed afterwards, because that would mean fitting it to the final questions.
+Rules that start later were found for 4 of 4 questions.
+
+The answers, with `gpt-oss-120b`, took 1.5 seconds typically and 5.0 at most, and cost nothing on the free tier.
+Every answer is in `data/results.csv`, with a mark, a reason and who marked it ("by AI").
+
+- **6 said "not found" when a rule existed** (2, 6, 21, 25, 26, 30). Search missed the paragraph each time.
+- **5 were blocked by the checks** (11, 31, 33, 44, 53). Search had found the right paragraph each time. In four, the LLM
+  shortened a quote with "...", so it was not word for word. In the fifth, it gave ₹50,000 without quoting it.
+- **3 showed a wrong answer:**
+  - 13: used today's general rule on keeping records, not the debit hold rule that starts in July 2027.
+  - 39: said a second phone number is allowed for OTPs, using a rule for customers with no number of their own.
+  - 46: said yes to video KYC for someone who cannot blink, which is correct, but relied on a rule that does not show it.
+- **1 was incomplete** (24): the right limit, without saying it covers only the 30 days while an address is being checked.
+
 ### How it runs
 
 ```
@@ -223,11 +280,11 @@ Vector is now the default for search and answers. The "Coming up" notice still u
 ```
 
 - `choose` and `final` refuse to search anything until all 60 questions are marked as checked, by me or by AI.
-- `final` refuses a second run. If the free daily limit stops it, the same command carries on later.
+- `final` refuses a second run. If the free daily limit had stopped it, the same command would have carried on later.
 - If acceptable paragraphs change after a run, the search scores are shown both ways.
 - Each search is timed three times, with the methods taking turns. Waiting for the free limits is not counted.
 - On each push, GitHub runs the tests, then checks that search has not got worse on the choosing questions
-  (`.github/workflows/tests.yml`). That check is skipped until there is a saved run.
+  (`.github/workflows/tests.yml`).
 
 ## Known gaps
 
@@ -241,8 +298,8 @@ Vector is now the default for search and answers. The "Coming up" notice still u
   level because its numbering is irregular. Main paragraph numbers are checked.
 - A real quote does not prove the answer is right. The LLM may misread it. If a quote holds
   two numbers, such as "every eight years for medium risk and every 10 years for low risk",
-  the number check cannot tell that the answer used the wrong one. Step 4 will measure this.
-- "Not found" can mean that search missed the right paragraph.
+  the number check cannot tell that the answer used the wrong one.
+- "Not found" can mean that search missed the right paragraph. This happened for 6 of the 40 final questions.
 - Text in a question or paragraph could still influence the LLM. It cannot create a false
   quote, link or paragraph number, because Python checks or supplies those.
 - A bank may adopt the July 2027 rules early. The data records this, but cannot know which banks have.
