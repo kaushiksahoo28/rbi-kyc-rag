@@ -117,7 +117,7 @@ Requests are paced to stay within Groq's free limits (10 requests and 8,000 toke
 ### 14 fresh questions: 13 right, 1 incomplete, 0 wrong
 
 The expected answers were written before the run, the prompts were already frozen, and each question
-was run once with the second check off. Every answer was checked by hand against RBI's pages. The
+was run once with the second check off. The answers were marked with AI help. The
 incomplete one said a bank must keep allowing transactions when a low-risk individual's KYC update is
 overdue, but left out the deadline in paragraph 42(2): within one year of falling due or by 30 June 2026,
 whichever is later. 14 questions are too few to give an accuracy figure. Step 4 will use 60 new ones.
@@ -164,8 +164,9 @@ reply format, and fails if one changes:
 
 ## Step 4 plan, fixed before any search was run
 
-`data/questions.csv` holds 60 new questions with every acceptable paragraph listed. They were drafted
-with AI help, and each one was checked by hand against RBI's text.
+`data/questions.csv` holds 60 new questions with the acceptable paragraphs listed. They were drafted by AI
+and checked by AI against RBI's text. My own check is still in progress: the `checked` column says "yes"
+only for questions I have read against RBI's text myself. No search runs on them until I have finished.
 
 | Type | Total | For choosing settings | For the final score |
 |---|---|---|---|
@@ -177,7 +178,7 @@ with AI help, and each one was checked by hand against RBI's text.
 | No answer | 9 | 3 | 6 |
 | **All** | **60** | **20** | **40** |
 
-- **Split:** random within each type, made after the questions were checked: `random.Random(2026).sample`
+- **Split:** random within each type, made before any search was run: `random.Random(2026).sample`
   on the sorted question numbers, one type at a time in the order of the table.
 - **Choosing a method:** the one with an acceptable paragraph in the top 5 for the most questions wins.
   If two are within one question, the faster one wins.
