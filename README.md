@@ -9,7 +9,7 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
 **Status:** steps 1 and 2 of 5 are done (documents and search). Step 3 (answers)
-is in progress: it works, but some answers are wrong (see the first trial below).
+is in progress: it works, but some answers are wrong (see the trials below).
 Evaluation and the demo are not built yet.
 
 ## Why it is needed
@@ -96,8 +96,10 @@ different ones.
 2. It says whether the paragraphs answer the question, and gives a short answer with quotes.
 3. Plain Python checks the reply (`rag/checks.py`): every cited paragraph was sent, every
    quote appears in it word for word, and every number in the answer is in a quote or the question.
-4. If a check fails, the answer is not shown. The user sees a warning and the closest paragraphs.
-5. Paragraph numbers, links and dates come from this project's data, never from the LLM.
+4. A second, separate request asks the LLM whether all the paragraphs it was sent support the
+   answer: supported, incomplete or not supported. `--no-second-check` turns this off.
+5. If a check fails, the answer is not shown. The user sees a warning and the closest paragraphs.
+6. Paragraph numbers, links and dates come from this project's data, never from the LLM.
 
 If no rule in force answers the question, a second, separate request looks at issued
 rules that start later. They are shown as future rules, never as today's answer.
@@ -111,27 +113,58 @@ copy .env.example .env                 # then add your own key to .env
 The default is `gpt-oss-120b` on Groq's free tier, so questions leave your computer:
 do not include customer details. `LLM_PROVIDER=ollama` uses a local model instead.
 Replies are saved in `cache/`, so repeating a question costs nothing.
+Requests are paced to stay within Groq's free limits (10 requests and 8,000 tokens a minute,
+100 requests and 200,000 tokens a day).
 
-### First trial: 7 of 11 right
+### Trials so far: the same 11 questions
 
-11 trial questions, one run with `gpt-oss-120b`, every answer read by hand
-against RBI's text (`tests/answer_trials.py`):
+One run each with `gpt-oss-120b` (`tests/answer_trials.py`). "By hand" means every answer
+was read against RBI's text. 11 questions are too few to measure accuracy, and the last two
+versions were written after seeing the first results, so their scores only show that nothing broke.
 
-| Result | Count | Questions |
+| Version | Automatic conditions | By hand: right | Partly right | Wrong or wrongly supported |
+|---|---|---|---|---|
+| 1. First version | 8 of 11 (7 with the corrected conditions) | 7 | 2 (questions 4, 6) | 2 (3, 7) |
+| 2. Clearer instructions, second check off | 9 of 11 | 8 | 1 (6) | 2 (3, 7) |
+| 3. Version 2 with the second check | 9 of 11 | 8 | 1 (6) | 2 (3, 7) |
+| 4. Version 3 with a stricter second check | 9 of 11 | 8 | 1 (6) | 2 (3, 7) |
+
+**The second check has not helped yet.** Its first version judged seven answers and caught 0 of
+the 3 flawed ones. The stricter version writes its own answer, lists the differences and then
+judges. It also caught 0 of 3. Neither blocked a right answer or failed to finish.
+
+- **Question 3** asked whether a bank must update KYC every year for a low-risk customer. The
+  first version said yes. The right answer is no: paragraph 42(1) says once every 10 years. The LLM
+  used 42(2), which only allows extra time, up to a year, once an update is due. Its quote was real
+  and its number was in the quote, so every Python check passed. The new version gives the 10-year
+  rule but still leads with the extra time and never says no. The stricter check wrote the right
+  answer itself, then listed no difference.
+- **Question 6** now includes the condition it left out, but says the bank "may" continue a debit
+  hold where RBI says it "shall".
+- **Question 7** still pieces an answer together from related rules, because search misses paragraph 52.
+
+The checks prove that a quote is real, not that it supports the answer.
+
+**Corrected pass conditions.** Two automatic conditions were wrong and were changed after the first run:
+
+| Question | Before | Now |
 |---|---|---|
-| Right | 7 | 1, 2, 5, 8, 9, 10, 11 (the last four are correctly "not found") |
-| Partly right | 2 | 4 left out when the rule applies; 6 left out "otherwise the hold continues" |
-| Wrong support | 1 | 7 pieced an answer together from related rules when the right one was not found |
-| Confidently wrong | 1 | 3, explained below |
+| 4 | Cite 27(2)(ix) and say three | Say three, and cite 27(2)(viii), or cite 27(2)(ix) and say it applies when the process cannot be finished in one go |
+| 7 | "Not found", or any answer not citing 20(4) | "Not found", or an answer citing 52 and neither 19 nor 20(4) |
 
-**Question 3** asked whether a bank must update KYC every year for a low-risk customer.
-The answer said yes. The right answer is no: paragraph 42(1) says once every 10 years.
-The LLM was given 42(1), but used 42(2), which only allows extra time, up to a year,
-once an update is due. Its quote was real and its number was in the quote, so every
-Python check passed. The checks prove that a quote is real, not that it supports the answer.
+### Frozen before the fresh questions
 
-The automatic pass conditions passed 8 of the 11. They missed the problem with question 4.
-11 questions are too few to measure accuracy. Step 4 will use a larger, separate set.
+14 new questions, with answers written in advance, will compare the first version (commit `f30c244`)
+with the new one, with and without the second check. Nothing in the instructions changes before then.
+`tests/test_frozen.py` fails if it does. SHA-256 of each set of instructions with its reply format:
+
+- Answer: `959e78d462cc1e896b979eb7502ab18677876a966e780e1b6836c6e316d9ccfb`
+- Second check: `97e9001210c5453c2ee5db8c3b5b0474c4efd578df719a440fb3a508b6c61e3d`
+
+**Rule decided before seeing the results:** the second check stays on by default only if it catches
+more flawed answers than it blocks right ones. Otherwise, including a tie, it is off by default but
+still available. Flawed means wrong, partly right or wrongly supported, judged by hand. Checks that
+fail for technical reasons are counted separately.
 
 ## Known gaps
 

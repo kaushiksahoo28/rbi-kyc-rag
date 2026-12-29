@@ -8,17 +8,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
 CACHE = ROOT / "cache" / "replies"
+LOG = ROOT / "cache" / "requests.jsonl"      # when each request was sent and the tokens it used
 TIMEOUT = 30            # seconds
 LOCAL_TIMEOUT = 600     # a model on a laptop is slow
 LONGEST_WAIT = 60       # a longer rate limit is reported, not waited for
 
+REPLY_LIMIT = 1500      # tokens, including the LLM's reasoning
+MINUTE, DAY = 61, 24 * 60 * 60 + 60     # seconds, with a little to spare
+
+# limits: requests a minute, tokens a minute, requests a day, tokens a day
 PROVIDERS = {
     "groq": {
         "url": "https://api.groq.com/openai/v1",
         "model": "openai/gpt-oss-120b",
-        "extra": {"reasoning_effort": "low", "max_completion_tokens": 1500},
+        "effort": "low",
+        "limits": (10, 8_000, 100, 200_000),
     },
-    "ollama": {"url": "http://localhost:11434/v1", "model": "qwen3.5:4b", "extra": {"max_tokens": 1500}},
+    "ollama": {"url": "http://localhost:11434/v1", "model": "qwen3.5:4b", "effort": None, "limits": None},
 }
 
 
@@ -60,7 +66,8 @@ def send_request(url, headers, body, timeout):
 
 
 class LLM:
-    def __init__(self, settings=None, send=send_request, wait=time.sleep, cache=CACHE):
+    def __init__(self, settings=None, send=send_request, wait=time.sleep, cache=CACHE, log=LOG,
+                 clock=time.time):
         settings = read_settings() if settings is None else settings
         self.provider = settings.get("LLM_PROVIDER") or "groq"
         if self.provider not in PROVIDERS:
@@ -68,12 +75,13 @@ class LLM:
         preset = PROVIDERS[self.provider]
         self.url = (settings.get("LLM_URL") or preset["url"]).rstrip("/") + "/chat/completions"
         self.model = settings.get("LLM_MODEL") or preset["model"]
-        self.extra = preset["extra"]
+        self.effort, self.limits = preset["effort"], preset["limits"]
         self.local = self.url.startswith(("http://localhost:", "http://127.0.0.1:"))
         self._key = settings.get("LLM_API_KEY", "")
-        self.send, self.wait, self.cache = send, wait, Path(cache)
+        self.send, self.wait, self.cache, self.log, self.clock = send, wait, Path(cache), Path(log), clock
+        self.sent = self.tokens = 0
 
-    def ask(self, instructions, data, schema):
+    def ask(self, instructions, data, schema, effort=None, reply_limit=REPLY_LIMIT):
         """The reply as a dictionary. The same prompt, model and settings are only ever sent once."""
         body = {
             "model": self.model,
@@ -81,21 +89,54 @@ class LLM:
             "messages": [{"role": "system", "content": instructions}, {"role": "user", "content": data}],
             "response_format": {"type": "json_schema",
                                 "json_schema": {"name": "reply", "strict": True, "schema": schema}},
-            **self.extra,
         }
+        if self.effort:
+            body |= {"reasoning_effort": effort or self.effort, "max_completion_tokens": reply_limit}
+        else:
+            body["max_tokens"] = reply_limit
         name = hashlib.sha256(json.dumps([self.url, body], sort_keys=True).encode()).hexdigest()
         saved = self.cache / f"{name}.json"
         if saved.exists():
             return json.loads(saved.read_text(encoding="utf-8"))["reply"]
         start = time.perf_counter()
-        reply, usage = self.read_reply(self.request(body))
+        # Three characters a token is on the high side for these prompts (about four in practice).
+        reply, usage = self.read_reply(self.request(body, len(instructions + data) // 3 + reply_limit))
         self.cache.mkdir(parents=True, exist_ok=True)
         saved.write_text(json.dumps({"url": self.url, "request": body, "reply": reply, "usage": usage,
                                      "seconds": round(time.perf_counter() - start, 2)},
                                     ensure_ascii=False, indent=1), encoding="utf-8")
         return reply
 
-    def request(self, body):
+    def past_requests(self, seconds):
+        """The requests of the last so many seconds, from this command and earlier ones."""
+        if not self.log.exists():
+            return []
+        entries = map(json.loads, self.log.read_text(encoding="utf-8").splitlines())
+        return [e for e in entries if e["time"] > self.clock() - seconds]
+
+    def requests_in_a_day(self):
+        return len(self.past_requests(DAY))
+
+    def pace(self, tokens):
+        """Wait until a request that could use this many tokens fits the limits."""
+        if not self.limits:
+            return
+        minute_requests, minute_tokens, day_requests, day_tokens = self.limits
+        day = self.past_requests(DAY)
+        if len(day) >= day_requests or sum(e["tokens"] for e in day) + tokens > day_tokens:
+            raise LLMError("daily_limit", "The free daily limit is used up. Try again tomorrow.")
+        while recent := self.past_requests(MINUTE):
+            if len(recent) < minute_requests and sum(e["tokens"] for e in recent) + tokens <= minute_tokens:
+                break
+            self.wait(max(recent[0]["time"] + MINUTE - self.clock(), 0.1))
+
+    def record(self, tokens):
+        self.sent, self.tokens = self.sent + 1, self.tokens + tokens
+        self.log.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.log, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"time": self.clock(), "tokens": tokens}) + "\n")
+
+    def request(self, body, most_tokens):
         if not self.local and not self.url.startswith("https://"):
             raise LLMError("settings", "LLM_URL must start with https://, so the key stays private.")
         if not self.local and not self._key:
@@ -104,15 +145,20 @@ class LLM:
         if self._key:
             headers["Authorization"] = f"Bearer {self._key}"
         for last_try in (False, True):
+            self.pace(most_tokens)
+            tokens = most_tokens        # assume the most until the reply says what was used
             try:
                 status, reply_headers, text = self.send(self.url, headers, json.dumps(body).encode(),
                                                         LOCAL_TIMEOUT if self.local else TIMEOUT)
+                tokens = self.used_tokens(status, text, most_tokens)
             except TimeoutError:
                 if last_try:
                     raise LLMError("timeout", "The LLM took too long to reply, twice.") from None
                 continue
             except OSError:
                 raise LLMError("offline", "The LLM could not be reached. Check the internet connection.") from None
+            finally:
+                self.record(tokens)
             if status == 429:
                 seconds = self.seconds_to_wait(reply_headers)
                 if seconds > LONGEST_WAIT:
@@ -122,6 +168,15 @@ class LLM:
                 self.wait(seconds)
                 continue
             return self.check_status(status, text)
+
+    @staticmethod
+    def used_tokens(status, text, most_tokens):
+        if status == 429:
+            return 0
+        try:
+            return json.loads(text)["usage"]["total_tokens"]
+        except (ValueError, KeyError, TypeError):
+            return most_tokens
 
     @staticmethod
     def seconds_to_wait(headers):
@@ -147,6 +202,8 @@ class LLM:
         try:
             whole = json.loads(text)
             choice = whole["choices"][0]
+            if choice.get("finish_reason") == "length":
+                raise LLMError("cut_off", "The LLM's reply was cut off before it finished.")
             reply = json.loads(choice["message"]["content"])
         except (ValueError, KeyError, IndexError, TypeError):
             reply = None

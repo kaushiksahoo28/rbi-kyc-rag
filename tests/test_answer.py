@@ -1,10 +1,11 @@
 """Answers from fake LLM replies and fixed search results, on the real paragraphs."""
 import json
+import re
 from datetime import date
 
 import pytest
 
-from rag.answer import NOT_ADVICE, RULES, Answerer, show
+from rag.answer import CHECK_RULES, CHECK_SCHEMA, NOT_ADVICE, RULES, Answerer, show
 from rag.llm import LLMError
 from rag.search import Found, Searcher, load_records
 
@@ -33,10 +34,11 @@ class FixedSearch(Searcher):
 
 class FakeLLM:
     def __init__(self, *replies):
-        self.replies, self.sent = list(replies), []
+        self.replies, self.sent, self.settings = list(replies), [], []
 
-    def ask(self, rules, data, schema):
+    def ask(self, rules, data, schema, **settings):
         self.sent.append((rules, data))
+        self.settings.append(settings)
         answer = self.replies.pop(0)
         if isinstance(answer, Exception):
             raise answer
@@ -47,9 +49,9 @@ def says(answer, *citations):
     return {"answered": True, "answer": answer, "citations": [{"label": a, "quote": b} for a, b in citations]}
 
 
-def run(replies, results=(BANK + "28(2)", BANK + "28(3)"), question="What is the monthly limit?", **search):
+def run(replies, results=(BANK + "28(2)", BANK + "28(3)"), question="What is the monthly limit?", check=False, **search):
     llm = FakeLLM(*replies)
-    return Answerer(FixedSearch(results, **search), llm).answer(question, "bank", TODAY), llm
+    return Answerer(FixedSearch(results, **search), llm, second_check=check).answer(question, "bank", TODAY), llm
 
 
 def test_a_checked_answer_carries_our_paragraph_number_link_and_dates():
@@ -166,3 +168,86 @@ def test_empty_and_very_long_questions_are_refused_before_sending():
 
 def test_the_rules_ask_for_short_quotes_and_conditions():
     assert "shortest quote" in RULES and "condition" in RULES
+
+
+GOOD = says("₹10,000 a month.", ("P1", LIMIT))
+
+
+def verdict(word):
+    return {"own_answer": "SECRET OWN ANSWER", "differences": ["SECRET DIFFERENCE"], "verdict": word}
+
+
+def test_a_supported_answer_is_shown_and_the_check_sees_every_paragraph_but_not_the_quotes():
+    result, llm = run([GOOD, verdict("supported")], check=True)
+    assert result.status == "answered" and result.check == "supported"
+    rules, data = llm.sent[1]
+    data = json.loads(data)
+    assert rules == CHECK_RULES and set(data) == {"question", "answer", "paragraphs"}
+    assert data["answer"] == "₹10,000 a month."
+    assert data["paragraphs"] == json.loads(llm.sent[0][1])["paragraphs"] and len(data["paragraphs"]) == 2
+
+
+@pytest.mark.parametrize("word", ["incomplete", "not_supported"])
+def test_other_verdicts_hide_the_answer_but_keep_it_for_measuring(word):
+    result, _ = run([GOOD, verdict(word)], check=True)
+    assert result.status == "not_verified" and result.check == word
+    assert result.text == "" and result.citations == []
+    assert result.draft == "₹10,000 a month." and result.check_reason == "Own answer: SECRET OWN ANSWER Differences: SECRET DIFFERENCE"
+    shown = show(result)
+    assert "second check" in shown and "Closest paragraphs" in shown and "SECRET" not in shown
+    assert "₹10,000 a month." not in shown
+
+
+@pytest.mark.parametrize("reply", [LLMError("cut_off", "The reply was cut off."), LLMError("timeout", "Too slow."),
+                                   {"verdict": "maybe", "own_answer": "", "differences": []}, {}])
+def test_a_failed_check_is_not_counted_as_a_judgement(reply):
+    result, _ = run([GOOD, reply], check=True)
+    assert result.status == "unavailable" and result.check == "failed"
+    assert result.text == "" and result.draft == "₹10,000 a month."
+    assert "could not be completed" in show(result) and "₹10,000 a month." not in show(result)
+
+
+def test_the_check_reasons_more_and_has_room_to_finish():
+    _, llm = run([GOOD, verdict("supported")], check=True)
+    assert llm.settings[0] == {} and llm.settings[1] == {"effort": "medium", "reply_limit": 3000}
+
+
+def test_the_check_can_be_switched_off_and_the_result_says_so():
+    result, llm = run([GOOD], check=False)
+    assert result.status == "answered" and result.check == "off" and len(llm.sent) == 1
+    assert "second check: off" in show(result).lower()
+    assert "second check: off" not in show(run([GOOD, verdict("supported")], check=True)[0]).lower()
+
+
+@pytest.mark.parametrize("reply", [NO, says("₹99 a month.", ("P1", LIMIT))])
+def test_the_check_is_skipped_when_there_is_no_answer_to_check(reply):
+    result, llm = run([reply], check=True)
+    assert len(llm.sent) == 1 and result.check == "not needed"
+
+
+def test_a_blocked_future_answer_shows_the_future_paragraphs_with_their_date():
+    quote = "'Debit Hold' means not allowing any debit from a bank account"
+    result, llm = run([NO, says("It stops money leaving.", ("P2", quote)), verdict("incomplete")], check=True,
+                      question="What is a debit hold?", notices=[NEW + "5(2)(via)"],
+                      later=[NEW + "68(8)", NEW + "5(2)(via)"])
+    assert result.status == "not_verified" and len(llm.sent) == 3
+    assert [r["paragraph"] for r in result.closest] == ["5(2)(via)", "68(8)"]       # the cited one first
+    assert "rules that start later" in show(result) and "2027-07-01" in show(result)
+
+
+def test_the_instructions_are_general():
+    topics = r"debit|police|aadhaar|video|xml|risk categ|low.risk|small account|withdraw|savings|balance|politically|" \
+             r"repo rate|tip|suspicious|identity|update|updation|six months|10 years|database"
+    for rules in (RULES, CHECK_RULES):
+        assert re.findall(topics, rules.lower().replace("multiple", "")) == []
+
+
+def test_the_rules_ask_for_every_paragraph_the_general_rule_and_no_mixing():
+    for words in ("Read every paragraph", "general rule", "extra time", "unless", "otherwise", "different matters"):
+        assert words in RULES
+
+
+def test_the_check_answers_first_then_lists_differences_then_judges():
+    assert list(CHECK_SCHEMA["properties"]) == CHECK_SCHEMA["required"] == ["own_answer", "differences", "verdict"]
+    assert CHECK_RULES.index("own_answer") < CHECK_RULES.index("differences") < CHECK_RULES.index("- supported")
+    assert '"must"' in CHECK_RULES and "yes or no" in CHECK_RULES

@@ -19,7 +19,10 @@ class Network:
     """Gives the prepared replies in order and remembers what was sent."""
 
     def __init__(self, *replies):
-        self.replies, self.sent, self.waits = list(replies), [], []
+        self.replies, self.sent, self.waits, self.start = list(replies), [], [], 1_000_000
+
+    def clock(self):
+        return self.start + sum(self.waits)
 
     def __call__(self, url, headers, body, timeout):
         self.sent.append((url, headers, json.loads(body)))
@@ -31,7 +34,7 @@ class Network:
 
 def make(tmp_path, network, **settings):
     return LLM({"LLM_PROVIDER": "groq", "LLM_API_KEY": KEY, **settings}, send=network, wait=network.waits.append,
-               cache=tmp_path)
+               cache=tmp_path / "replies", log=tmp_path / "requests.jsonl", clock=network.clock)
 
 
 def failure(tmp_path, *replies):
@@ -64,7 +67,7 @@ def test_the_same_question_is_only_sent_once(tmp_path):
 
 def test_saved_replies_never_hold_the_key(tmp_path):
     make(tmp_path, Network(reply())).ask("rules", "data", SCHEMA)
-    saved = list(tmp_path.iterdir())
+    saved = list((tmp_path / "replies").iterdir())
     assert len(saved) == 1 and KEY not in saved[0].read_text(encoding="utf-8")
 
 
@@ -93,13 +96,14 @@ def test_a_timeout_is_tried_once_more(tmp_path):
     ((200, {}, "<html>"), "bad_reply"),
     ((200, {}, '{"choices": []}'), "bad_reply"),
     (reply("not json"), "bad_reply"),
-    (reply('{"ok": tr', finish="length"), "bad_reply"),
+    (reply('{"ok": tr', finish="length"), "cut_off"),
+    (reply('', finish="length"), "cut_off"),
     (reply('["a list"]'), "bad_reply"),
     (OSError("no internet"), "offline"),
 ])
 def test_other_problems_are_named(tmp_path, answer, kind):
     assert failure(tmp_path, answer)[0] == kind
-    assert list(tmp_path.iterdir()) == []       # bad replies are not saved
+    assert not (tmp_path / "replies").exists()      # bad replies are not saved
 
 
 def test_a_missing_key_is_reported_without_sending_anything(tmp_path):
@@ -136,3 +140,72 @@ def test_env_file_is_read_and_ignored_by_git(tmp_path):
 def test_the_key_check_says_yes_or_no_and_never_shows_the_key():
     assert describe({"LLM_API_KEY": KEY}) == "Provider: groq. Model: openai/gpt-oss-120b. Key found: yes (not shown)."
     assert describe({}).endswith("Key found: no.")
+
+
+def used(tokens):
+    return 200, {}, json.dumps({"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+                                "usage": {"total_tokens": tokens}})
+
+
+def test_a_request_can_ask_for_more_reasoning_and_a_longer_reply(tmp_path):
+    network = Network(reply())
+    make(tmp_path, network).ask("rules", "data", SCHEMA, effort="medium", reply_limit=3000)
+    body = network.sent[0][2]
+    assert body["reasoning_effort"] == "medium" and body["max_completion_tokens"] == 3000
+
+
+def test_no_more_than_10_requests_are_sent_in_a_minute(tmp_path):
+    network = Network(*[used(10)] * 11)
+    llm = make(tmp_path, network)
+    for n in range(10):
+        llm.ask("rules", f"data {n}", SCHEMA)
+    assert network.waits == []
+    llm.ask("rules", "data 10", SCHEMA)
+    assert sum(network.waits) >= 60
+
+
+def test_tokens_stay_within_the_minute_limit_even_if_the_next_reply_is_as_long_as_allowed(tmp_path):
+    network = Network(used(3000), used(3000), used(3000))
+    llm = make(tmp_path, network)
+    llm.ask("rules", "data 1", SCHEMA)
+    llm.ask("rules", "data 2", SCHEMA)
+    assert network.waits == []                                              # 3,000 used, room for 1,500 and a bit
+    llm.ask("rules", "data 3", SCHEMA, reply_limit=3000)                    # 6,000 used, so 3,000 more could pass 8,000
+    assert sum(network.waits) >= 60
+
+
+def test_pacing_and_the_daily_count_carry_over_to_the_next_command(tmp_path):
+    first = Network(used(7000))
+    make(tmp_path, first).ask("rules", "data 1", SCHEMA)
+    second = Network(used(10))
+    llm = make(tmp_path, second)
+    llm.ask("rules", "data 2", SCHEMA)
+    assert sum(second.waits) >= 60 and llm.requests_in_a_day() == 2
+
+
+def test_nothing_is_sent_past_the_daily_limit(tmp_path):
+    network = Network(used(10))
+    llm = make(tmp_path, network)
+    old, today = network.clock() - 90_000, network.clock() - 3_600
+    (tmp_path / "requests.jsonl").write_text("".join(
+        json.dumps({"time": t, "tokens": 5}) + "\n" for t in [old] * 5 + [today] * 99), encoding="utf-8")
+    llm.ask("rules", "data 1", SCHEMA)
+    with pytest.raises(LLMError) as error:
+        llm.ask("rules", "data 2", SCHEMA)
+    assert error.value.kind == "daily_limit" and len(network.sent) == 1
+
+
+def test_failed_requests_count_and_saved_replies_do_not(tmp_path):
+    network = Network(TimeoutError(), used(50))
+    llm = make(tmp_path, network)
+    llm.ask("rules", "data", SCHEMA)
+    llm.ask("rules", "data", SCHEMA)
+    assert llm.sent == 2 and llm.requests_in_a_day() == 2
+
+
+def test_a_local_model_is_not_paced(tmp_path):
+    network = Network(*[used(9000)] * 12)
+    llm = make(tmp_path, network, LLM_PROVIDER="ollama")
+    for n in range(12):
+        llm.ask("rules", f"data {n}", SCHEMA)
+    assert network.waits == []
