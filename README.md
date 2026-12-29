@@ -8,8 +8,8 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** steps 1 and 2 of 5 are done (documents and search). Step 3 (answers)
-is in progress: it works, but some answers are wrong (see the trials below).
+**Status:** steps 1 to 3 of 5 are done (documents, search and answers with citations).
+Some answers are still wrong or incomplete (see the results below).
 Evaluation and the demo are not built yet.
 
 ## Why it is needed
@@ -114,7 +114,15 @@ Replies are saved in `cache/`, so repeating a question costs nothing.
 Requests are paced to stay within Groq's free limits (10 requests and 8,000 tokens a minute,
 100 requests and 200,000 tokens a day).
 
-### Results so far: the same 11 questions
+### 14 fresh questions: 13 right, 1 incomplete, 0 wrong
+
+The expected answers were written before the run, the prompts were already frozen, and each question
+was run once with the second check off. Every answer was checked by hand against RBI's pages. The
+incomplete one said a bank must keep allowing transactions when a low-risk individual's KYC update is
+overdue, but left out the deadline in paragraph 42(2): within one year of falling due or by 30 June 2026,
+whichever is later. 14 questions are too few to give an accuracy figure. Step 4 will use 100 new ones.
+
+### Earlier trials: the same 11 questions
 
 One run each with `gpt-oss-120b` (`tests/answer_trials.py`). "By hand" means every answer was
 read against RBI's text.
@@ -125,7 +133,7 @@ read against RBI's text.
 | Clearer instructions (current) | 9 of 11 | 8 | 1 | 2 |
 
 The new instructions were written after seeing the first results, and 11 questions are too few to
-measure accuracy. 14 fresh questions come next.
+measure accuracy.
 
 **Still wrong:**
 
