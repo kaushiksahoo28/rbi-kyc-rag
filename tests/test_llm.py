@@ -220,3 +220,11 @@ def test_the_tokens_and_time_of_a_reply_are_kept_without_the_waiting(tmp_path):
     again = make(tmp_path, network)
     again.ask("rules", "data", SCHEMA)          # a saved reply still knows what it cost the first time
     assert again.last["usage"] == {"total_tokens": 9} and len(network.sent) == 2
+
+
+def test_settings_can_come_from_the_environment_for_docker(tmp_path):
+    path = tmp_path / ".env"
+    path.write_text("LLM_PROVIDER=ollama\nLLM_MODEL=small\n", encoding="utf-8")
+    outside = {"LLM_PROVIDER": "groq", "LLM_API_KEY": KEY, "LLM_MODEL": "", "PATH": "/bin"}
+    assert read_settings(path, outside) == {"LLM_PROVIDER": "groq", "LLM_API_KEY": KEY, "LLM_MODEL": "small"}
+    assert read_settings(tmp_path / "none", {"PATH": "/bin"}) == {}

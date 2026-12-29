@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RBI KYC rules: which one applies?</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink: #1c2a33; --soft: #586873; --line: #d5dde1; --paper: #f4f7f8; --accent: #0b5c58;
+          --answered: #0b5c58; --future: #8a5a00; --stop: #8c2f2f; --none: #586873; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 32px 20px 56px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; line-height: 1.35; margin: 0 0 8px; }
+  h3 { font-size: 1rem; margin: 26px 0 6px; }
+  p { margin: 0 0 10px; }
+  .soft { color: var(--soft); font-size: .92rem; }
+  form, #result:not(:empty) { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-top: 20px; }
+  label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 4px; }
+  select, input, textarea { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid #9aa8b0; border-radius: 6px; padding: 8px 10px; }
+  textarea { resize: vertical; min-height: 68px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; }
+  .ask { margin-top: 12px; background: var(--accent); color: #fff; border: 0; padding: 9px 26px; font-weight: 600; }
+  .ask:disabled { background: var(--soft); cursor: wait; }
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .examples button { text-align: left; background: #fff; color: inherit; border: 1px solid var(--line); padding: 8px 12px; font-size: .92rem; }
+  .examples button:hover { border-color: var(--accent); }
+  .examples span { display: block; color: var(--soft); font-size: .82rem; }
+  :focus-visible { outline: 3px solid #5aa9a4; outline-offset: 2px; }
+  #result { border-left-width: 6px !important; overflow-wrap: anywhere; }
+  #result.answered { border-left-color: var(--answered); } #result.future_only { border-left-color: var(--future); }
+  #result.not_verified, #result.unavailable { border-left-color: var(--stop); } #result.not_found { border-left-color: var(--none); }
+  .answer { font-size: 1.15rem; margin: 10px 0; }
+  .source { border-top: 1px solid var(--line); padding: 12px 0 4px; }
+  blockquote { margin: 6px 0; padding-left: 12px; border-left: 3px solid var(--line); }
+  details { margin: 6px 0; } summary { cursor: pointer; color: var(--accent); font-size: .92rem; }
+  .whole { white-space: pre-line; font-size: .94rem; margin-top: 6px; }
+  a { color: var(--accent); }
+  @media (max-width: 560px) { .row, .examples { grid-template-columns: 1fr; } main { padding-top: 20px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>RBI KYC rules: which one applies?</h1>
+  <p>Ask about the Reserve Bank of India's KYC rules for banks and NBFCs. Only rules for that type of company, in force on that date, are used.</p>
+  <p class="soft">This is a portfolio demo. It is not legal or compliance advice. Do not enter customer names or account details:
+    questions go to the AI service set for this demo, which is Groq by default.</p>
+
+  <form>
+    <div class="row">
+      <div><label for="entity">Who do the rules apply to?</label>
+        <select id="entity"><option value="bank">Bank</option><option value="nbfc">NBFC (finance company)</option></select></div>
+      <div><label for="as_of">Rules in force on</label>
+        <input id="as_of" type="date" min="2025-08-14" required></div>
+    </div>
+    <label for="question">Your question</label>
+    <textarea id="question" maxlength="500" required></textarea>
+    <button class="ask">Ask</button>
+  </form>
+
+  <h3>Or try an example</h3>
+  <div class="examples">
+    <button type="button" data-entity="bank" data-date="2026-12-29"
+      data-question="What is the most that can be withdrawn from a small account in a month?">What is the most that can be withdrawn from a small account in a month? <span>Bank, 29 December 2026</span></button>
+    <button type="button" data-entity="bank" data-date="2026-12-29"
+      data-question="How long can a debit hold last if the police don't reply?">How long can a debit hold last if the police don't reply? <span>Bank, 29 December 2026: a future rule</span></button>
+    <button type="button" data-entity="bank" data-date="2025-09-01"
+      data-question="How often must KYC be updated?">How often must KYC be updated? <span>Bank, 1 September 2025: an old date</span></button>
+    <button type="button" data-entity="nbfc" data-date="2026-12-29"
+      data-question="Which database must be checked for politically exposed persons?">Which database must be checked for politically exposed persons? <span>NBFC, 29 December 2026</span></button>
+  </div>
+
+  <section id="result" aria-live="polite"></section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const form = document.querySelector("form"), result = $("result"), askButton = document.querySelector(".ask");
+const today = new Date();
+$("as_of").value = new Date(today - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+// Every piece of text goes in through textContent, so nothing in it can act as HTML.
+function add(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function addWhole(parent, r) {
+  const details = add(parent, "details");
+  add(details, "summary", "Read the whole paragraph");
+  if (r.parent_text) add(details, "p", "Under: " + r.parent_text, "soft");
+  add(details, "div", r.full_text, "whole");
+}
+
+function addSource(parent, r, quote) {
+  const box = add(parent, "div", "", "source");
+  add(box, "strong", "Paragraph " + r.paragraph);
+  add(box, "div", r.title + ", " + r.dates, "soft");
+  if (quote) add(box, "blockquote", "“" + quote + "”");
+  addWhole(box, r);
+  const link = add(box, "a", "Open on RBI's website");
+  link.href = r.url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+}
+
+function show(r, asked) {
+  result.replaceChildren();
+  result.className = r.status;
+  add(result, "p", asked, "soft");
+  add(result, "h2", r.heading);
+  if (r.text) add(result, "p", r.text, "answer");
+  if (r.note) add(result, "p", r.note, "soft");
+  if (r.citations.length) add(result, "h3", "Where it comes from");
+  for (const c of r.citations) addSource(result, c, c.quote);
+  if (r.closest.length) add(result, "h3", "Closest paragraphs");
+  for (const c of r.closest) addSource(result, c);
+  if (r.coming_up.length) add(result, "h3", "Coming up");
+  for (const c of r.coming_up) {
+    add(result, "p", "Paragraph " + c.paragraph + (c.kind === "replaced" ? " replaces the current one" : " is new") +
+        " from " + c.start + ". " + c.early);
+    addSource(result, c);
+  }
+  if (r.missing.length) add(result, "p", "Earlier wording is not saved for: " + r.missing.join(", ") + ".", "soft");
+  result.scrollIntoView({block: "nearest"});
+}
+
+function showProblem(message) {
+  show({status: "unavailable", heading: "That did not work", text: "", note: message,
+        citations: [], closest: [], coming_up: [], missing: []}, "");
+}
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const question = $("question").value, entity = $("entity"), as_of = $("as_of").value;
+  const asked = "You asked: " + question + " (" + entity.selectedOptions[0].text + ", " + as_of + ")";
+  askButton.disabled = true;
+  askButton.textContent = "Searching…";
+  result.className = "";
+  result.replaceChildren();
+  add(result, "p", "Searching the rules. This can take up to a minute if the free limit is busy.", "soft");
+  try {
+    const reply = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+                                       body: JSON.stringify({question, entity: entity.value, as_of})});
+    const data = await reply.json();
+    if (reply.ok) show(data, asked);
+    else showProblem(typeof data.detail === "string" ? data.detail : "Check the question and the date.");
+  } catch {
+    showProblem("The demo is not answering. Check that it is still running.");
+  }
+  askButton.disabled = false;
+  askButton.textContent = "Ask";
+});
+
+for (const example of document.querySelectorAll("button[data-question]")) {
+  example.addEventListener("click", () => {
+    if (askButton.disabled) return;
+    $("entity").value = example.dataset.entity;
+    $("as_of").value = example.dataset.date;
+    $("question").value = example.dataset.question;
+    form.requestSubmit();
+  });
+}
+</script>
+</body>
+</html>

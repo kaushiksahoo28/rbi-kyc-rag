@@ -54,3 +54,44 @@ def test_a_quote_is_found_and_our_own_wording_is_returned():
 ])
 def test_changed_cut_or_tiny_quotes_are_refused(quote):
     assert find_quote(quote, TEXT) is None
+
+
+# Quotes shortened with "..."
+
+RULE = ("Where the customer is an entity listed on a stock exchange in India, or a subsidiary of such an entity, it is "
+        "not necessary to identify any shareholder. The limit is rupees fifty lakh in one year or two thousand in a day.")
+
+
+@pytest.mark.parametrize("quote, shown", [
+    ("Where the customer is an entity listed ... it is not necessary to identify any shareholder",
+     "Where the customer is an entity listed ... it is not necessary to identify any shareholder"),
+    ("Where the customer is … it is not necessary […] any shareholder. The limit",
+     "Where the customer is ... it is not necessary ... any shareholder. The limit"),
+    ("... it is not necessary to identify any shareholder....", "it is not necessary to identify any shareholder"),
+])
+def test_a_shortened_quote_is_accepted_if_every_piece_is_there_in_order(quote, shown):
+    assert find_quote(quote, RULE) == shown
+
+
+@pytest.mark.parametrize("quote", [
+    "it is not necessary to identify ... Where the customer is an entity",       # wrong order
+    "Where the customer is an entity ... it is always necessary to identify",    # a changed word
+    "Where the customer is ... not necessary",                                   # a piece under three words
+    "it is not necessary ... it is not necessary",                               # one piece used twice
+    "Where the customer is an ent ... it is not necessary",                      # a word cut short
+    "...", "... ...",
+])
+def test_a_shortened_quote_is_refused_otherwise(quote):
+    assert find_quote(quote, RULE) is None
+
+
+def test_dots_that_are_in_the_paragraph_itself_still_match_word_for_word():
+    assert find_quote("as follows ... the list below", "It is as follows ... the list below ends.") \
+        == "as follows ... the list below"
+
+
+def test_a_number_is_never_made_by_joining_two_pieces():
+    quote = find_quote("The limit is rupees fifty ... or two thousand in a day", RULE)
+    assert quote == "The limit is rupees fifty ... or two thousand in a day"
+    assert unsupported_numbers("Rs 50,000", ["rupees fifty ... thousand in a day"], "") == {50000}
+    assert unsupported_numbers("2,000", [quote], "") == set()

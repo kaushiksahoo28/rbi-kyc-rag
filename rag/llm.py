@@ -1,6 +1,7 @@
 """Ask an LLM for a reply in a fixed format. Change provider with the settings in .env."""
 import hashlib
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -36,13 +37,12 @@ class LLMError(Exception):
         self.kind = kind
 
 
-def read_settings(path=ROOT / ".env"):
-    """The NAME=value lines of a .env file."""
-    if not Path(path).exists():
-        return {}
-    lines = Path(path).read_text(encoding="utf-8-sig").splitlines()
+def read_settings(path=ROOT / ".env", environment=os.environ):
+    """The NAME=value lines of a .env file. Docker passes the same names as environment variables, which win."""
+    lines = Path(path).read_text(encoding="utf-8-sig").splitlines() if Path(path).exists() else []
     pairs = (line.split("=", 1) for line in lines if "=" in line and not line.lstrip().startswith("#"))
-    return {name.strip(): value.strip().strip("\"'") for name, value in pairs}
+    settings = {name.strip(): value.strip().strip("\"'") for name, value in pairs}
+    return settings | {name: value for name, value in environment.items() if name.startswith("LLM_") and value}
 
 
 class NoRedirects(urllib.request.HTTPRedirectHandler):

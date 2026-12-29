@@ -1,5 +1,5 @@
 # Runs every test, then checks that search has not got worse on the choosing questions.
-# It never touches the final questions and needs no LLM key.
+# It never touches the final questions and needs no LLM key. The second job starts the page in Docker.
 name: tests
 on: [push, pull_request]
 permissions:
@@ -23,3 +23,27 @@ jobs:
       - run: python -m rag.models        # downloads about 196 MB the first time
       - run: python -m pytest -q
       - run: python -m rag.evaluate check
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put a made-up key in .env
+        run: echo "LLM_API_KEY=made-up-key-for-this-check" > .env
+      - run: docker compose build
+      - name: The image holds no key, saved replies or private files
+        run: |
+          docker compose run --rm --no-deps --entrypoint sh web -c 'ls -A /app && test ! -e .env && test -z "$(ls -A cache)"'
+          if docker history --no-trunc "$(docker compose config --images)" | grep made-up-key; then exit 1; fi
+      - name: Without a key, the page opens and still shows the closest paragraphs
+        run: |
+          rm .env
+          docker compose up --detach
+          curl --silent --fail --retry 30 --retry-delay 2 --retry-all-errors --output page.html http://localhost:8000
+          grep "RBI KYC rules" page.html
+          curl --silent --fail http://localhost:8000/ask --header "Content-Type: application/json" --output reply.json \
+            --data '{"question": "How often must risk categories be reviewed?", "entity": "bank", "as_of": "2026-12-29"}'
+          python3 -c "import json; r = json.load(open('reply.json')); print(r['status'], r['note'], [c['paragraph'] for c in r['closest']]); assert r['status'] == 'unavailable' and 'No API key' in r['note'] and r['closest']"
+      - if: always()
+        run: docker compose logs

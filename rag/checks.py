@@ -10,7 +10,9 @@ SCALES = {"thousand": 10**3, "lakh": 10**5, "lakhs": 10**5, "lac": 10**5, "lacs"
 # "one" is often an ordinary word ("one of the documents"), so it counts only before these.
 AFTER_ONE = {"hundred", "day", "week", "month", "year", "hour", "percent", "per", "time", "rupee", "working",
              "calendar", "financial", *SCALES}
-MIN_QUOTE_WORDS = 3
+MIN_QUOTE_WORDS = 3     # for a whole quote, and for each piece of a shortened one
+DOTS = r"\[?(?:\.{3,}|…)\]?"
+GAP = " ... "
 
 
 def numbers(text):
@@ -52,8 +54,10 @@ def numbers(text):
 def unsupported_numbers(answer, quotes, question):
     """Numbers in the answer that are in neither a quote nor the question.
 
+    The pieces of a shortened quote are read one by one, so that joining them cannot make a new number.
     Known limit: if a quote holds two numbers and the answer uses the wrong one, this passes."""
-    return numbers(answer) - numbers(question).union(*map(numbers, quotes))
+    pieces = [piece for quote in quotes for piece in quote.split(GAP)]
+    return numbers(answer) - numbers(question).union(*map(numbers, pieces))
 
 
 def simplify(text):
@@ -73,19 +77,36 @@ def simplify(text):
     return "".join(characters), places
 
 
-def find_quote(quote, text):
-    """Our own wording of the quote if it is in the text word for word, otherwise None."""
-    wanted = simplify(quote)[0].strip()
-    if len(wanted.split()) < MIN_QUOTE_WORDS:
-        return None
-    plain, places = simplify(text)
-    start = plain.find(wanted)
+def find_piece(wanted, plain, start):
+    """Where the words are in the text from this place on, as (start, end), or None. Words and numbers stay whole."""
+    start = plain.find(wanted, start)
     while start >= 0:
         end = start + len(wanted)
         cut_before = re.search(r"\w$|\d[.,]$", plain[:start]) and wanted[0].isalnum()
         cut_after = re.match(r"\w", plain[end:]) and wanted[-1].isalnum()
         cut_number = re.match(r"[.,]\d", plain[end:]) and wanted[-1].isdigit()
         if not (cut_before or cut_after or cut_number):
-            return text[places[start]:places[end - 1] + 1]
+            return start, end
         start = plain.find(wanted, start + 1)
     return None
+
+
+def find_pieces(pieces, text):
+    """Our own wording of the pieces, joined by GAP, if each one is in the text word for word and in this order."""
+    plain, places = simplify(text)
+    found, end = [], 0
+    for piece in pieces:
+        wanted = simplify(piece)[0].strip()
+        place = len(wanted.split()) >= MIN_QUOTE_WORDS and find_piece(wanted, plain, end)
+        if not place:
+            return None
+        start, end = place
+        found.append(text[places[start]:places[end - 1] + 1])
+    return GAP.join(found) or None
+
+
+def find_quote(quote, text):
+    """Our own wording of the quote if it is in the text word for word, otherwise None.
+
+    A quote may be shortened with "..." if every piece passes. Known limit: the words left out could hold a condition."""
+    return find_pieces([quote], text) or find_pieces([p for p in re.split(DOTS, quote) if p.strip()], text)

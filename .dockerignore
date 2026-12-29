@@ -1,0 +1,7 @@
+# Leave everything out, including .env, cache and private notes, except what the page needs.
+*
+!requirements.txt
+!rag
+!data/documents.csv
+!data/paragraphs.jsonl
+**/__pycache__

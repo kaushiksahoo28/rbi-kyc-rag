@@ -1,0 +1,13 @@
+# docker compose up, then open http://localhost:8000
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"     # this computer only
+    env_file:
+      - path: .env                # your key, given when it starts and never stored in the image
+        required: false
+    volumes:
+      - replies:/app/cache        # saved replies, so a repeated question uses no new request
+volumes:
+  replies:

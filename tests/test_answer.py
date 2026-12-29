@@ -5,7 +5,8 @@ from datetime import date
 
 import pytest
 
-from rag.answer import CHECK_RULES, CHECK_SCHEMA, NOT_ADVICE, RULES, Answerer, make_parser, show
+from rag.answer import (CHECK_RULES, CHECK_SCHEMA, NOT_ADVICE, RULES, Answerer, CheckFailed, check_reply, make_parser,
+                        show)
 from rag.llm import LLMError
 from rag.search import Found, Searcher, load_records
 
@@ -258,3 +259,13 @@ def test_the_second_check_is_off_unless_asked_for():
     assert Answerer(FixedSearch([BANK + "28(2)"]), llm).answer("What is the limit?", "bank", TODAY).check == "off"
     assert make_parser().parse_args(["q", "--entity", "bank"]).second_check is False
     assert make_parser().parse_args(["q", "--entity", "bank", "--second-check"]).second_check is True
+
+
+def test_pieces_of_a_shortened_quote_must_come_from_one_paragraph():
+    first, second = (Searcher(RECORDS).record(BANK + i) for i in ("28(2)", "28(3)"))
+    start, end = " ".join(first["text"].split()[:4]), " ".join(second["text"].split()[-4:])
+    whole = f"{start} ... {' '.join(first['text'].split()[-4:])}"
+    text, cited = check_reply(says("It is limited.", ("P1", whole)), "q", [first, second])
+    assert " ... " in cited[0]["quote"] and cited[0]["id"] == BANK + "28(2)"
+    with pytest.raises(CheckFailed):
+        check_reply(says("It is limited.", ("P1", f"{start} ... {end}")), "q", [first, second])

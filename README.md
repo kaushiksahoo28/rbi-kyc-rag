@@ -2,48 +2,91 @@
 
 Built by [Kaushik Sahoo](https://github.com/kaushiksahoo28)
 
-A question-answering project on the Reserve Bank of India's Know Your Customer
-(KYC) rules for commercial banks and non-banking financial companies (NBFCs).
+Ask a question about India's Know Your Customer (KYC) rules, for a commercial bank or a finance company (NBFC), on any date from
+14 August 2025. The answer uses only the rules that applied to that type of company on that date. It comes with
+word-for-word quotes and links to the Reserve Bank of India (RBI).
 
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** steps 1 to 4 of 5 are done (documents, search, answers with citations and evaluation).
-The demo is not built yet.
+**Status:** steps 1 to 4 of 5 are done. Step 5, this demo: examples and recording still to do.
+
+![The demo page: a question about a renewed passport for an NBFC on 15 September 2025, with the answer, a quote and a link to RBI](docs/screenshot.png)
+
+*One real answer from the final test, chosen to show an old date. It is not a typical score: 14 of the 40 answers were wrong.*
+
+<!-- SCREEN RECORDING: replace this line with the recording. -->
 
 ## Main finding: without the filters, half the first results did not apply
 
-A rule's text does not show whether it applies to you or is in force today. On the 40 final test questions, this is how
-often the first search result was a rule that did not apply to the question's entity and date:
+RBI's website also holds repealed, future and draft rules, and it is not always clear which is which. On 40 test questions,
+this is how often the first search result did not apply to the question's company type and date:
 
-| Filters | Wrong entity | Repealed or replaced | Not yet in force | Draft | Any of these |
-|---|---|---|---|---|---|
-| **Both on (this project)** | 0 | 0 | 0 | 0 | **0 of 40** |
-| Entity filter off | 7 | 0 | 0 | 0 | 7 of 40 |
-| Date filter off | 0 | 6 | 4 | 6 | 16 of 40 |
-| **Both off** | 9 | 2 | 5 | 6 | **20 of 40** |
+| Filters | First result did not apply |
+|---|---|
+| **Both on (this project)** | **0 of 40** |
+| Company type off | 7 of 40 |
+| Date off | 16 of 40 |
+| **Both off** | **20 of 40** |
 
-With both filters on it is zero by design, because rules that do not apply are never searched. The finding is how often
-search goes wrong without them. One result can have two faults. For example, for "How long must a bank keep its records
-about a debit hold?", the first result without filters came from a draft, not a rule.
+**The 0 of 40 is by design**, because rules that do not apply are never searched. **The finding is the 20 of 40** without the
+filters.
 
-## Answers: 25 right, 1 incomplete and 14 wrong, out of 40
+## How good are the answers?
 
-- **Questions with an answer: 14 of 29 right.** This is the weak part.
-- **Questions with no answer: 11 of 11 right.** It said "not found" every time.
+**25 right, 1 incomplete and 14 wrong, out of 40.** It got all 11 questions that have no answer right, by saying "not found",
+but only **14 of the 29 that do have one**.
 
-The 14 wrong ones:
-
-| What the user saw | Questions |
+| What the user saw in the 14 wrong ones | Questions |
 |---|---|
 | "Not found", although a rule answers it | 6 |
 | No answer, because a check blocked it | 5 |
 | A wrong answer | 3 |
-| **Total wrong** | **14** |
 
-AI wrote the questions and the expected answers, and AI marked the results. No person has checked them, so some
-marks may be wrong. With 40 questions, the true score could be anywhere from about 47% to 76%.
-[More detail](#final-results-the-40-questions-run-once).
+AI wrote the questions and the expected answers, and AI marked the results. **No person has checked them**, so some marks may
+be wrong. With 40 questions, the true score could be anywhere from about 47% to 76%.
+
+## How it works
+
+1. **Filter:** keep only the rules for that company type that are in force on that date.
+2. **Search:** find the 5 closest paragraphs by meaning, with a small model on your own computer.
+3. **Answer:** an LLM (`gpt-oss-120b` on Groq's free tier) answers from those paragraphs and quotes them.
+4. **Check:** plain Python hides the answer if a quote is not in RBI's text, or if a number is in neither a quote nor
+   the question.
+
+Python, FastAPI, NumPy, ONNX Runtime and Docker, with automatic tests on every push.
+
+## Run it
+
+Copy `.env.example` to `.env` and add your own free [Groq key](https://console.groq.com/keys). Without a key, the page still
+shows the closest paragraphs. Then, with Docker:
+
+```
+docker compose up
+```
+
+Or with Python 3.12 on Windows:
+
+```
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m rag.models      # download the two models once, about 200 MB
+.venv\Scripts\python -m rag.web
+```
+
+Open http://localhost:8000. The page works only on your own computer, and the key is never sent to it.
+
+## Future work
+
+- Have a person check the questions, the expected answers and the marks.
+- Use more questions to choose the search method, then test the reranker again on new ones.
+- Measure the fix for shortened quotes on new questions.
+- Check that a quote supports the answer, not only that it is real.
+- Add the annexes that RBI publishes only as PDFs.
+
+---
+
+# Details
 
 ## Why it is needed
 
@@ -132,6 +175,8 @@ different ones.
 2. It says whether the paragraphs answer the question, and gives a short answer with quotes.
 3. Plain Python checks the reply (`rag/checks.py`): every cited paragraph was sent, every
    quote appears in it word for word, and every number in the answer is in a quote or the question.
+   A quote may be shortened with "..." if every piece has at least 3 words and all of them appear word for word,
+   in order, in the same paragraph.
 4. If a check fails, the answer is not shown. The user sees a warning and the closest paragraphs.
 5. Paragraph numbers, links and dates come from this project's data, never from the LLM.
 
@@ -246,6 +291,19 @@ is chosen, so they are counted separately. On the 11, a gap of one or two questi
 
 Vector is now the default for search and answers. The "Coming up" notice still uses the reranker.
 
+### Filters off: what was wrong with the first result
+
+| Filters | Wrong entity | Repealed or replaced | Not yet in force | Draft | Any of these |
+|---|---|---|---|---|---|
+| **Both on (this project)** | 0 | 0 | 0 | 0 | **0 of 40** |
+| Entity filter off | 7 | 0 | 0 | 0 | 7 of 40 |
+| Date filter off | 0 | 6 | 4 | 6 | 16 of 40 |
+| **Both off** | 9 | 2 | 5 | 6 | **20 of 40** |
+
+With both filters on it is zero by design, because rules that do not apply are never searched. The finding is how often
+search goes wrong without them. One result can have two faults. For example, for "How long must a bank keep its records
+about a debit hold?", the first result without filters came from a draft, not a rule.
+
 ### Final results: the 40 questions, run once
 
 | Method | Right paragraph first | In the top 5 | Typical time | Slowest |
@@ -265,6 +323,8 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
 - **6 said "not found" when a rule existed** (2, 6, 21, 25, 26, 30). Search missed the paragraph each time.
 - **5 were blocked by the checks** (11, 31, 33, 44, 53). Search had found the right paragraph each time. In four, the LLM
   shortened a quote with "...", so it was not word for word. In the fifth, it gave ₹50,000 without quoting it.
+  **Shortened quotes are now accepted, but that fix came after this test.** The 40 were not run again, the score
+  above is unchanged, and the effect of the fix has not been measured.
 - **3 showed a wrong answer:**
   - 13: used today's general rule on keeping records, not the debit hold rule that starts in July 2027.
   - 39: said a second phone number is allowed for OTPs, using a rule for customers with no number of their own.
@@ -286,6 +346,16 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
 - On each push, GitHub runs the tests, then checks that search has not got worse on the choosing questions
   (`.github/workflows/tests.yml`).
 
+## How step 5 works
+
+- `rag/web.py` serves one page, `rag/page.html`. It answers one question at a time, to stay within Groq's free limits.
+- The question, answer and quotes are shown as plain text, never as HTML. A test checks this in a real browser.
+- The key stays on the server. Tests check that it is not in the page, any reply or any error, and GitHub checks that it is
+  not in the Docker image.
+- The 4 example buttons use early trial questions, not the final 40. They show what the page can do, not how accurate it is.
+- The demo is not online. Visitors would share 100 requests a day, and a tool that is wrong this often should not be
+  mistaken for advice.
+
 ## Known gaps
 
 - Annexes published only as PDFs are not included, nor are the annexes of the 2016 direction.
@@ -299,6 +369,8 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
 - A real quote does not prove the answer is right. The LLM may misread it. If a quote holds
   two numbers, such as "every eight years for medium risk and every 10 years for low risk",
   the number check cannot tell that the answer used the wrong one.
+- The words left out of a shortened quote could hold a condition, such as "unless". The page therefore lets you open the
+  whole paragraph under each quote.
 - "Not found" can mean that search missed the right paragraph. This happened for 6 of the 40 final questions.
 - Text in a question or paragraph could still influence the LLM. It cannot create a false
   quote, link or paragraph number, because Python checks or supplies those.
