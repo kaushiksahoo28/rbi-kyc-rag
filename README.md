@@ -8,8 +8,8 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** step 1 of 5 is done (collect, parse and tag the documents). Search,
-answers, evaluation and the demo are not built yet.
+**Status:** steps 1 and 2 of 5 are done (documents and search). Answers,
+evaluation and the demo are not built yet.
 
 ## Why it is needed
 
@@ -46,6 +46,48 @@ python -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
+## How step 2 works
+
+1. **Filter.** Keep only rules for the chosen entity that are in force on the chosen day.
+2. **BM25** ranks by shared words (`rag/bm25.py`, written by hand).
+3. **Vector search** ranks by meaning, with a small local model and NumPy.
+4. **Rank fusion** joins the two lists by position (`rag/fusion.py`, written by hand).
+5. **Reranker** reads the question with each of the top 20 paragraphs and reorders them.
+
+A rule that has been issued but starts later never mixes with the results. It
+appears under "Coming up" if it replaces one of the top 3 results, or if the
+reranker scores it above every rule in force.
+
+```
+.venv\Scripts\python -m rag.models      # download the two models once, about 200 MB
+.venv\Scripts\python -m rag.search "What must a bank do about money mules?" --entity bank
+```
+
+Add `--method bm25`, `vector`, `hybrid` or `hybrid-rerank` (the default), or
+`--compare` for all four. `--as-of 2027-07-01` changes the day. `--no-entity-filter`,
+`--no-date-filter` and `--include-amendments` each switch off one filter.
+
+| Model | Job | Licence |
+|---|---|---|
+| [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) | Vectors | MIT |
+| [ettin-reranker-17m-v1](https://huggingface.co/cross-encoder/ettin-reranker-17m-v1) | Reranking | Apache 2.0 |
+
+### Trial results
+
+`python -m tests.trial_questions` runs 15 questions. One can only be answered by
+the "Coming up" notice, so 14 are ranked. Times are typical, on a 4-core i5-8265U laptop.
+
+| Method | Right answer first | In the top 5 | Time |
+|---|---|---|---|
+| BM25 | 6 of 14 | 8 of 14 | 5 ms |
+| Vector | 11 of 14 | 13 of 14 | 20 ms |
+| Hybrid | 8 of 14 | 11 of 14 | 20 ms |
+| Hybrid with reranker | 10 of 14 | 12 of 14 | 0.7 s, up to 2.4 s |
+
+**Vector search beat hybrid search on these 14 scored questions, with or without
+the reranker.** 14 questions are too few to pick a winner; step 4 will use 100
+different ones.
+
 ## Known gaps
 
 - Annexes published only as PDFs are not included, nor are the annexes of the 2016 direction.
@@ -56,6 +98,7 @@ python -m venv .venv
 - The start date for the 2016 direction is the date of the saved wording (14 August 2025), not 2016.
 - In the 2016 direction, some sub-paragraph references may have an extra or missing
   level because its numbering is irregular. Main paragraph numbers are checked.
+- Search always returns its closest matches. It cannot yet say "not found".
 - A bank may adopt the July 2027 rules early. The data records this, but cannot know which banks have.
 
 ## Source and credit
