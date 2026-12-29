@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from rag.search import Searcher, load_records
+from rag.search import IDEA, METHODS, Searcher, load_records
 
 TODAY = date(2026, 12, 29)
 SWITCH = date(2027, 7, 1)
@@ -85,3 +85,22 @@ def test_dates_and_choices_we_cannot_serve_are_refused(searcher):
 def test_future_rules_never_mix_with_todays_results(searcher):
     found = searcher.search("debit hold", "bank", TODAY, method="bm25", top=50, notices=False).results
     assert all(r["start_date"] <= "2026-12-29" for r in found)
+
+
+def test_the_new_idea_reranks_the_top_10_from_each_search_once():
+    class Fixed(Searcher):
+        def by_words(self, question, pool):
+            return [f"w{n}" for n in range(1, 21)]
+
+        def by_meaning(self, question, pool):
+            return ["w1"] + [f"m{n}" for n in range(1, 20)]
+
+        def rerank(self, question, ids):
+            self.read = ids
+            return [(i, 0.0) for i in reversed(ids)]
+
+    fixed = Fixed([])
+    ranked = fixed.rank("made up", [], IDEA)
+    assert sorted(fixed.read) == sorted([f"w{n}" for n in range(1, 11)] + [f"m{n}" for n in range(1, 10)])
+    assert ranked == fixed.read[::-1]
+    assert IDEA not in METHODS

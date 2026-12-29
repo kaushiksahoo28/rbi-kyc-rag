@@ -79,7 +79,8 @@ class LLM:
         self.local = self.url.startswith(("http://localhost:", "http://127.0.0.1:"))
         self._key = settings.get("LLM_API_KEY", "")
         self.send, self.wait, self.cache, self.log, self.clock = send, wait, Path(cache), Path(log), clock
-        self.sent = self.tokens = 0
+        self.sent = self.tokens = self.waited = 0
+        self.last = None        # the latest reply with its usage and seconds, as saved
 
     def ask(self, instructions, data, schema, effort=None, reply_limit=REPLY_LIMIT):
         """The reply as a dictionary. The same prompt, model and settings are only ever sent once."""
@@ -97,15 +98,21 @@ class LLM:
         name = hashlib.sha256(json.dumps([self.url, body], sort_keys=True).encode()).hexdigest()
         saved = self.cache / f"{name}.json"
         if saved.exists():
-            return json.loads(saved.read_text(encoding="utf-8"))["reply"]
-        start = time.perf_counter()
+            self.last = json.loads(saved.read_text(encoding="utf-8"))
+            return self.last["reply"]
+        start, waited = time.perf_counter(), self.waited
         # Three characters a token is on the high side for these prompts (about four in practice).
         reply, usage = self.read_reply(self.request(body, len(instructions + data) // 3 + reply_limit))
+        # Waiting for the free limits is left out of the time.
+        seconds = max(time.perf_counter() - start - (self.waited - waited), 0)
+        self.last = {"url": self.url, "request": body, "reply": reply, "usage": usage, "seconds": round(seconds, 2)}
         self.cache.mkdir(parents=True, exist_ok=True)
-        saved.write_text(json.dumps({"url": self.url, "request": body, "reply": reply, "usage": usage,
-                                     "seconds": round(time.perf_counter() - start, 2)},
-                                    ensure_ascii=False, indent=1), encoding="utf-8")
+        saved.write_text(json.dumps(self.last, ensure_ascii=False, indent=1), encoding="utf-8")
         return reply
+
+    def pause(self, seconds):
+        self.waited += seconds
+        self.wait(seconds)
 
     def past_requests(self, seconds):
         """The requests of the last so many seconds, from this command and earlier ones."""
@@ -128,7 +135,7 @@ class LLM:
         while recent := self.past_requests(MINUTE):
             if len(recent) < minute_requests and sum(e["tokens"] for e in recent) + tokens <= minute_tokens:
                 break
-            self.wait(max(recent[0]["time"] + MINUTE - self.clock(), 0.1))
+            self.pause(max(recent[0]["time"] + MINUTE - self.clock(), 0.1))
 
     def record(self, tokens):
         self.sent, self.tokens = self.sent + 1, self.tokens + tokens
@@ -165,7 +172,7 @@ class LLM:
                     raise LLMError("daily_limit", f"The free limit is used up. Try again in about {seconds / 60:.0f} minutes.")
                 if last_try:
                     raise LLMError("rate_limit", "Too many requests this minute. Try again shortly.")
-                self.wait(seconds)
+                self.pause(seconds)
                 continue
             return self.check_status(status, text)
 

@@ -10,7 +10,7 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 
 **Status:** steps 1 to 3 of 5 are done (documents, search and answers with citations).
 Some answers are still wrong or incomplete (see the results below).
-Evaluation and the demo are not built yet.
+The evaluation is built but has not been run. The demo is not built yet.
 
 ## Why it is needed
 
@@ -124,10 +124,9 @@ whichever is later. 14 questions are too few to give an accuracy figure. Step 4 
 
 ### Earlier trials: the same 11 questions
 
-One run each with `gpt-oss-120b` (`tests/answer_trials.py`). "By hand" means every answer was
-read against RBI's text.
+One run each with `gpt-oss-120b` (`tests/answer_trials.py`). The answers were marked with AI help.
 
-| Version | Met the automatic conditions | Right, by hand | Partly right | Wrong or wrongly supported |
+| Version | Met the automatic conditions | Marked right | Partly right | Wrong or wrongly supported |
 |---|---|---|---|---|
 | First instructions | 8 of 11 (7 with the corrected conditions) | 7 | 2 | 2 |
 | Clearer instructions (current) | 9 of 11 | 8 | 1 | 2 |
@@ -164,9 +163,9 @@ reply format, and fails if one changes:
 
 ## Step 4 plan, fixed before any search was run
 
-`data/questions.csv` holds 60 new questions with the acceptable paragraphs listed. They were drafted by AI
-and checked by AI against RBI's text. My own check is still in progress: the `checked` column says "yes"
-only for questions I have read against RBI's text myself. No search runs on them until I have finished.
+`data/questions.csv` holds 60 new questions with the acceptable paragraphs listed. AI drafted
+all 60 and checked them against RBI's text. **No person has checked them yet, so some expected answers may be
+wrong**, and any score based on them carries that doubt. The `checked` column says who checked each question.
 
 | Type | Total | For choosing settings | For the final score |
 |---|---|---|---|
@@ -182,14 +181,30 @@ only for questions I have read against RBI's text myself. No search runs on them
   on the sorted question numbers, one type at a time in the order of the table.
 - **Choosing a method:** the one with an acceptable paragraph in the top 5 for the most questions wins.
   If two are within one question, the faster one wins.
-- **One new idea** (rerank the top 10 from each search) is used only if it gains at least two questions
-  and loses none.
+- **One new idea** (rerank the top 10 from each search) is used only if it finds at least two questions
+  that the winner above misses, and loses none that the winner finds.
 - **The final 40 are run once.** The 18 of 60 questions with no acceptable paragraph are left out of the
   search score; they test whether the tool correctly says "not found".
 
 **60 questions give a less precise score than a bigger set would.** A score of 80% on 40 questions means the true
-figure is roughly 65% to 90%. The search score rests on fewer still, the questions that have an acceptable
-paragraph: 13 of the 20 and 29 of the 40. On the 13, a gap of one or two questions can be luck.
+figure is roughly 65% to 90%. The search score rests on fewer still: 11 of the 20 and 25 of the 40. The
+others have no acceptable paragraph, or test rules that start later. The reranker finds those whichever method
+is chosen, so they are counted separately. On the 11, a gap of one or two questions can be luck.
+
+### How it runs
+
+```
+.venv\Scripts\python -m rag.evaluate            # print the tables from saved results
+.venv\Scripts\python -m rag.evaluate choose     # search the 20 and apply the rules above
+.venv\Scripts\python -m rag.evaluate final      # run the final 40, once
+```
+
+- `choose` and `final` refuse to search anything until all 60 questions are marked as checked, by me or by AI.
+- `final` refuses a second run. If the free daily limit stops it, the same command carries on later.
+- If acceptable paragraphs change after a run, the search scores are shown both ways.
+- Each search is timed three times, with the methods taking turns. Waiting for the free limits is not counted.
+- On each push, GitHub runs the tests, then checks that search has not got worse on the choosing questions
+  (`.github/workflows/tests.yml`). That check is skipped until there is a saved run.
 
 ## Known gaps
 
@@ -203,7 +218,7 @@ paragraph: 13 of the 20 and 29 of the 40. On the 13, a gap of one or two questio
   level because its numbering is irregular. Main paragraph numbers are checked.
 - A real quote does not prove the answer is right. The LLM may misread it. If a quote holds
   two numbers, such as "every eight years for medium risk and every 10 years for low risk",
-  the number check cannot tell that the answer used the wrong one. Step 4 will measure this by hand.
+  the number check cannot tell that the answer used the wrong one. Step 4 will measure this.
 - "Not found" can mean that search missed the right paragraph.
 - Text in a question or paragraph could still influence the LLM. It cannot create a false
   quote, link or paragraph number, because Python checks or supplies those.

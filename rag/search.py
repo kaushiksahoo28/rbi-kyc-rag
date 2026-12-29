@@ -20,8 +20,10 @@ DATA = Path(__file__).parent.parent / "data"
 VECTORS = Path(__file__).parent.parent / "models" / "vectors.npz"
 ENTITIES = ("bank", "nbfc")
 METHODS = ("bm25", "vector", "hybrid", "hybrid-rerank")
+IDEA = "each-rerank"        # being tested in step 4: rerank the top 10 from each search
 FUSE_TOP = 50       # how many results of each search go into fusion
 RERANK_TOP = 20     # how many fused results the reranker reads
+EACH_TOP = 10       # how many results of each search IDEA reranks
 REPLACED_TOP = 3    # flag a replacement when the ending rule is this high
 NEW_TOP = 3         # show at most this many brand-new paragraphs
 
@@ -165,6 +167,9 @@ class Searcher:
             return self.by_meaning(question, pool)
         if method == "hybrid":
             return self.by_both(question, pool)
+        if method == IDEA:
+            both = self.by_words(question, pool)[:EACH_TOP] + self.by_meaning(question, pool)[:EACH_TOP]
+            return [i for i, _ in self.rerank(question, list(dict.fromkeys(both)))]
         return [i for i, _ in self.rerank(question, self.by_both(question, pool)[:RERANK_TOP])]
 
     # The "Coming up" notice
@@ -201,8 +206,8 @@ class Searcher:
     def search(self, question, entity, as_of=None, method="hybrid-rerank", top=5, notices=True, **switches):
         if entity not in ENTITIES:
             raise ValueError(f"Entity must be one of {ENTITIES}")
-        if method not in METHODS:
-            raise ValueError(f"Method must be one of {METHODS}")
+        if method not in (*METHODS, IDEA):
+            raise ValueError(f"Method must be one of {(*METHODS, IDEA)}")
         as_of = as_of or date.today()
         ranked = self.rank(question, self.pool(entity, as_of, **switches), method)
         return Found([self.record(i) for i in ranked[:top]],

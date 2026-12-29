@@ -209,3 +209,14 @@ def test_a_local_model_is_not_paced(tmp_path):
     for n in range(12):
         llm.ask("rules", f"data {n}", SCHEMA)
     assert network.waits == []
+
+
+def test_the_tokens_and_time_of_a_reply_are_kept_without_the_waiting(tmp_path):
+    network = Network((429, {"retry-after": "7"}, ""), reply())
+    llm = make(tmp_path, network)
+    llm.ask("rules", "data", SCHEMA)
+    assert network.waits and llm.last["usage"] == {"total_tokens": 9}
+    assert 0 <= llm.last["seconds"] < 5
+    again = make(tmp_path, network)
+    again.ask("rules", "data", SCHEMA)          # a saved reply still knows what it cost the first time
+    assert again.last["usage"] == {"total_tokens": 9} and len(network.sent) == 2
