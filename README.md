@@ -8,8 +8,9 @@ A question-answering project on the Reserve Bank of India's Know Your Customer
 > **This is a portfolio demo. It is not legal or compliance advice.** Always
 > check the rule on [RBI's website](https://www.rbi.org.in) before relying on it.
 
-**Status:** steps 1 and 2 of 5 are done (documents and search). Answers,
-evaluation and the demo are not built yet.
+**Status:** steps 1 and 2 of 5 are done (documents and search). Step 3 (answers)
+is in progress: it works, but some answers are wrong (see the first trial below).
+Evaluation and the demo are not built yet.
 
 ## Why it is needed
 
@@ -88,6 +89,50 @@ the "Coming up" notice, so 14 are ranked. Times are typical, on a 4-core i5-8265
 the reranker.** 14 questions are too few to pick a winner; step 4 will use 100
 different ones.
 
+## How step 3 works
+
+1. The LLM gets the question and the top 5 paragraphs, each with its parent text.
+   It gets no paragraph numbers, links or dates, and is told to treat everything as data.
+2. It says whether the paragraphs answer the question, and gives a short answer with quotes.
+3. Plain Python checks the reply (`rag/checks.py`): every cited paragraph was sent, every
+   quote appears in it word for word, and every number in the answer is in a quote or the question.
+4. If a check fails, the answer is not shown. The user sees a warning and the closest paragraphs.
+5. Paragraph numbers, links and dates come from this project's data, never from the LLM.
+
+If no rule in force answers the question, a second, separate request looks at issued
+rules that start later. They are shown as future rules, never as today's answer.
+
+```
+copy .env.example .env                 # then add your own key to .env
+.venv\Scripts\python -m rag.llm        # checks the settings without showing the key
+.venv\Scripts\python -m rag.answer "How often must risk categories be reviewed?" --entity bank
+```
+
+The default is `gpt-oss-120b` on Groq's free tier, so questions leave your computer:
+do not include customer details. `LLM_PROVIDER=ollama` uses a local model instead.
+Replies are saved in `cache/`, so repeating a question costs nothing.
+
+### First trial: 7 of 11 right
+
+11 trial questions, one run with `gpt-oss-120b`, every answer read by hand
+against RBI's text (`tests/answer_trials.py`):
+
+| Result | Count | Questions |
+|---|---|---|
+| Right | 7 | 1, 2, 5, 8, 9, 10, 11 (the last four are correctly "not found") |
+| Partly right | 2 | 4 left out when the rule applies; 6 left out "otherwise the hold continues" |
+| Wrong support | 1 | 7 pieced an answer together from related rules when the right one was not found |
+| Confidently wrong | 1 | 3, explained below |
+
+**Question 3** asked whether a bank must update KYC every year for a low-risk customer.
+The answer said yes. The right answer is no: paragraph 42(1) says once every 10 years.
+The LLM was given 42(1), but used 42(2), which only allows extra time, up to a year,
+once an update is due. Its quote was real and its number was in the quote, so every
+Python check passed. The checks prove that a quote is real, not that it supports the answer.
+
+The automatic pass conditions passed 8 of the 11. They missed the problem with question 4.
+11 questions are too few to measure accuracy. Step 4 will use a larger, separate set.
+
 ## Known gaps
 
 - Annexes published only as PDFs are not included, nor are the annexes of the 2016 direction.
@@ -98,7 +143,12 @@ different ones.
 - The start date for the 2016 direction is the date of the saved wording (14 August 2025), not 2016.
 - In the 2016 direction, some sub-paragraph references may have an extra or missing
   level because its numbering is irregular. Main paragraph numbers are checked.
-- Search always returns its closest matches. It cannot yet say "not found".
+- A real quote does not prove the answer is right. The LLM may misread it. If a quote holds
+  two numbers, such as "every eight years for medium risk and every 10 years for low risk",
+  the number check cannot tell that the answer used the wrong one. Step 4 will measure this by hand.
+- "Not found" can mean that search missed the right paragraph.
+- Text in a question or paragraph could still influence the LLM. It cannot create a false
+  quote, link or paragraph number, because Python checks or supplies those.
 - A bank may adopt the July 2027 rules early. The data records this, but cannot know which banks have.
 
 ## Source and credit

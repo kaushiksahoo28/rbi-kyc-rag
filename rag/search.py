@@ -36,12 +36,13 @@ class Found:
 def load_records():
     """The paragraphs, each with the day it was issued. Later changes carry their amendment's date."""
     with open(DATA / "documents.csv", encoding="utf-8", newline="") as f:
-        issued = {row["doc_id"]: row["issued"] for row in csv.DictReader(f)}
+        documents = {row["doc_id"]: row for row in csv.DictReader(f)}
     with open(DATA / "paragraphs.jsonl", encoding="utf-8") as f:
         records = [json.loads(line) for line in f]
     for r in records:
         source = (r["date_source"] or "").split(" ")[0]
-        r["issued"] = issued.get(source) or issued[r["doc_id"]]
+        r["issued"] = documents.get(source, documents[r["doc_id"]])["issued"]
+        r["title"] = documents[r["doc_id"]]["title"]
     return records
 
 
@@ -168,6 +169,17 @@ class Searcher:
 
     # The "Coming up" notice
 
+    def replacements(self, old, entity, as_of):
+        """The issued rule that takes over from this one: same paragraph, starting the day this one ends."""
+        return [{**r, "kind": "replaced"} for r in self.later_rules(entity, as_of)
+                if old["end_date"] == r["start_date"] and old["entity"] == r["entity"]
+                and old["paragraph"] == r["paragraph"]]
+
+    def rank_later(self, question, entity, as_of, top=5):
+        """The later rules closest to the question."""
+        later = [r["id"] for r in self.later_rules(entity, as_of) if r["id"] not in self.headings]
+        return [self.record(i) for i, _ in self.rerank(question, later)[:top]]
+
     def coming_up(self, question, entity, as_of):
         """Later rules worth mentioning. The reranker always decides, so the notice does not
         depend on the method or filters chosen for the results.
@@ -180,9 +192,7 @@ class Searcher:
         today = self.rerank(question, self.by_both(question, self.pool(entity, as_of))[:RERANK_TOP])
         notices = []
         for record_id, _ in today[:REPLACED_TOP]:
-            old = self.record(record_id)
-            notices += [{**r, "kind": "replaced"} for r in later if old["end_date"] == r["start_date"]
-                        and old["entity"] == r["entity"] and old["paragraph"] == r["paragraph"]]
+            notices += self.replacements(self.record(record_id), entity, as_of)
         best_today = today[0][1] if today else float("-inf")
         ranked = self.rerank(question, [r["id"] for r in later if r["id"] not in self.headings])
         notices += [{**self.record(i), "kind": "new"} for i, score in ranked if score > best_today][:NEW_TOP]
