@@ -1,0 +1,9 @@
+# Never let git change these files: their SHA-256 hashes are recorded in data/documents.csv
+data/raw/** -text
+
+# Everything else uses the same line endings on every computer
+*.py text eol=lf
+*.md text eol=lf
+*.csv text eol=lf
+*.jsonl text eol=lf
+*.txt text eol=lf
