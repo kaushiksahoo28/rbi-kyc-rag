@@ -86,7 +86,7 @@ the "Coming up" notice, so 14 are ranked. Times are typical, on a 4-core i5-8265
 | Hybrid with reranker | 10 of 14 | 12 of 14 | 0.7 s, up to 2.4 s |
 
 **Vector search beat hybrid search on these 14 scored questions, with or without
-the reranker.** 14 questions are too few to pick a winner; step 4 will use 100
+the reranker.** 14 questions are too few to pick a winner; step 4 will use 60
 different ones.
 
 ## How step 3 works
@@ -120,7 +120,7 @@ The expected answers were written before the run, the prompts were already froze
 was run once with the second check off. Every answer was checked by hand against RBI's pages. The
 incomplete one said a bank must keep allowing transactions when a low-risk individual's KYC update is
 overdue, but left out the deadline in paragraph 42(2): within one year of falling due or by 30 June 2026,
-whichever is later. 14 questions are too few to give an accuracy figure. Step 4 will use 100 new ones.
+whichever is later. 14 questions are too few to give an accuracy figure. Step 4 will use 60 new ones.
 
 ### Earlier trials: the same 11 questions
 
@@ -161,6 +161,34 @@ reply format, and fails if one changes:
 
 - Answer: `959e78d462cc1e896b979eb7502ab18677876a966e780e1b6836c6e316d9ccfb`
 - Second check: `97e9001210c5453c2ee5db8c3b5b0474c4efd578df719a440fb3a508b6c61e3d`
+
+## Step 4 plan, fixed before any search was run
+
+`data/questions.csv` holds 60 new questions with every acceptable paragraph listed. They were drafted
+with AI help, and each one was checked by hand against RBI's text.
+
+| Type | Total | For choosing settings | For the final score |
+|---|---|---|---|
+| Everyday wording | 25 | 8 | 17 |
+| Wrong-entity traps | 9 | 3 | 6 |
+| Old dates | 7 | 2 | 5 |
+| Future rules | 5 | 2 | 3 |
+| Drafts | 5 | 2 | 3 |
+| No answer | 9 | 3 | 6 |
+| **All** | **60** | **20** | **40** |
+
+- **Split:** random within each type, made after the questions were checked: `random.Random(2026).sample`
+  on the sorted question numbers, one type at a time in the order of the table.
+- **Choosing a method:** the one with an acceptable paragraph in the top 5 for the most questions wins.
+  If two are within one question, the faster one wins.
+- **One new idea** (rerank the top 10 from each search) is used only if it gains at least two questions
+  and loses none.
+- **The final 40 are run once.** The 18 of 60 questions with no acceptable paragraph are left out of the
+  search score; they test whether the tool correctly says "not found".
+
+**60 questions give a less precise score than a bigger set would.** A score of 80% on 40 questions means the true
+figure is roughly 65% to 90%. The search score rests on fewer still, the questions that have an acceptable
+paragraph: 13 of the 20 and 29 of the 40. On the 13, a gap of one or two questions can be luck.
 
 ## Known gaps
 
