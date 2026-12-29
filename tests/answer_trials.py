@@ -1,4 +1,4 @@
-"""11 trial questions through the real LLM: python -m tests.answer_trials [--no-second-check]
+"""11 trial questions through the real LLM: python -m tests.answer_trials [--second-check]
 The pass marks are only a first filter. Read every answer. These stay out of step 4's 100.
 
 --file questions.json runs other questions, with no pass marks:
@@ -91,7 +91,7 @@ def problems(t, result):
 
 def main():
     parser = argparse.ArgumentParser(prog="python -m tests.answer_trials")
-    parser.add_argument("--no-second-check", action="store_true")
+    parser.add_argument("--second-check", action="store_true")
     parser.add_argument("--file", help="other questions to run")
     a = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
@@ -103,13 +103,13 @@ def main():
     searcher.warm_up()
 
     most = most_requests([len(searcher.coming_up(t["question"], t["entity"], t["as_of"])) for t in trials],
-                         not a.no_second_check)
+                         a.second_check)
     before = llm.requests_in_a_day()
     print(f"Requests in the last 24 hours: {before}. This run needs at most {most} (saved replies need none).")
     if llm.limits and before + most > llm.limits[2]:
         sys.exit(f"Stopped before sending anything: this could pass {llm.limits[2]} requests in a day.")
 
-    answerer, met, summary = Answerer(searcher, llm, not a.no_second_check), 0, []
+    answerer, met, summary = Answerer(searcher, llm, a.second_check), 0, []
     for n, t in enumerate(trials, start=1):
         start = time.perf_counter()
         result = answerer.answer(t["question"], t["entity"], t["as_of"])

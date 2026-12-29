@@ -5,7 +5,7 @@ from datetime import date
 
 import pytest
 
-from rag.answer import CHECK_RULES, CHECK_SCHEMA, NOT_ADVICE, RULES, Answerer, show
+from rag.answer import CHECK_RULES, CHECK_SCHEMA, NOT_ADVICE, RULES, Answerer, make_parser, show
 from rag.llm import LLMError
 from rag.search import Found, Searcher, load_records
 
@@ -251,3 +251,10 @@ def test_the_check_answers_first_then_lists_differences_then_judges():
     assert list(CHECK_SCHEMA["properties"]) == CHECK_SCHEMA["required"] == ["own_answer", "differences", "verdict"]
     assert CHECK_RULES.index("own_answer") < CHECK_RULES.index("differences") < CHECK_RULES.index("- supported")
     assert '"must"' in CHECK_RULES and "yes or no" in CHECK_RULES
+
+
+def test_the_second_check_is_off_unless_asked_for():
+    llm = FakeLLM(GOOD)
+    assert Answerer(FixedSearch([BANK + "28(2)"]), llm).answer("What is the limit?", "bank", TODAY).check == "off"
+    assert make_parser().parse_args(["q", "--entity", "bank"]).second_check is False
+    assert make_parser().parse_args(["q", "--entity", "bank", "--second-check"]).second_check is True

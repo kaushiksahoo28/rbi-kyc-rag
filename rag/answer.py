@@ -165,7 +165,7 @@ def check_reply(reply, question, records):
 
 
 class Answerer:
-    def __init__(self, searcher, llm, second_check=True):
+    def __init__(self, searcher, llm, second_check=False):
         self.searcher, self.llm, self.second_check = searcher, llm, second_check
 
     def ask(self, question, records, result, status):
@@ -282,14 +282,18 @@ def show(result):
     return "\n".join(lines + [f"As of {result.as_of}. {NOT_ADVICE}"])
 
 
-def main(arguments=None):
+def make_parser():
     parser = argparse.ArgumentParser(prog="python -m rag.answer", description="Answer a question from RBI's KYC rules.")
     parser.add_argument("question")
     parser.add_argument("--entity", choices=ENTITIES, required=True)
     parser.add_argument("--as-of", type=date.fromisoformat, default=date.today(), help="YYYY-MM-DD, default today")
     parser.add_argument("--method", choices=METHODS, default="hybrid-rerank")
-    parser.add_argument("--no-second-check", action="store_true", help="do not ask the LLM to check its answer")
-    a = parser.parse_args(arguments)
+    parser.add_argument("--second-check", action="store_true", help="also ask the LLM to check its answer")
+    return parser
+
+
+def main(arguments=None):
+    a = make_parser().parse_args(arguments)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     try:
@@ -298,7 +302,7 @@ def main(arguments=None):
         sys.exit(str(error))
     if not llm.local:
         print(f"Your question goes to {llm.provider}. Do not include customer names or account details.\n")
-    print(show(Answerer(Searcher(load_records()), llm, not a.no_second_check).answer(a.question, a.entity, a.as_of, a.method)))
+    print(show(Answerer(Searcher(load_records()), llm, a.second_check).answer(a.question, a.entity, a.as_of, a.method)))
 
 
 if __name__ == "__main__":
