@@ -52,7 +52,7 @@ What the user saw in the wrong ones:
 | No answer, because a check blocked it | 5 | 0 |
 | A wrong answer | 3 | 3 |
 
-AI wrote the questions and the expected answers, and AI marked the results. **No person has checked them**, so some marks may
+AI wrote the questions and the expected answers, and AI marked the results and looked at them twice. **No person has checked them**, so some marks may
 be wrong. With 80 questions, the true score could be anywhere from about 52% to 72%.
 
 ## How it works
@@ -382,6 +382,8 @@ Every answer, mark and reason is in `data/round2/results.csv`:
   - 89: asked how long a complaint may take, it said when the debit hold ends.
   - 93: used today's general rule on keeping records, not the debit hold rule that starts in July 2027, as in question 13.
 - **1 was incomplete** (86): the right duty, with a detail added that is not in the rule.
+- **2 of the questions are open to argument** (71, 75), because the rule does not fully settle them. Both were marked wrong, and
+  the marks were not changed.
 - **None was blocked by a check**, but no quote was shortened either, so the fix has still not been measured.
 
 The answers took 1.6 seconds typically and 4.6 at most. At the same paid price, all 40 would have cost $0.025.
