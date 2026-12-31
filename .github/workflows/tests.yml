@@ -23,6 +23,7 @@ jobs:
       - run: python -m rag.models        # downloads about 196 MB the first time
       - run: python -m pytest -q
       - run: python -m rag.evaluate check
+      - run: python -m rag.evaluate check --round 2
 
   docker:
     runs-on: ubuntu-latest

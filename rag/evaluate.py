@@ -1,10 +1,11 @@
-"""Measure search and answers on the 60 questions in data/questions.csv.
+"""Measure search and answers on the 100 questions, in two rounds.
 
 python -m rag.evaluate          print the tables from saved results: no models, key or requests
 python -m rag.evaluate choose   search the choosing questions and apply the decision rules
 python -m rag.evaluate final    run the final questions, once
 python -m rag.evaluate check    for GitHub: has search got worse on the choosing questions?
 
+Add --round 2 for the second round. Each round keeps its questions and results in its own folder.
 Nothing is searched until every question is marked under checked, as "by me" or "by AI"."""
 import argparse
 import csv
@@ -12,22 +13,22 @@ import json
 import statistics
 import sys
 import time
+from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
 from rag.answer import SEND, Answerer
 from rag.llm import LLM, LLMError
-from rag.search import DATA, ENTITIES, IDEA, METHODS, Searcher, load_records
+from rag.search import DATA, DEFAULT, ENTITIES, IDEA, METHODS, Searcher, load_records
 from rag.status import status
 
-QUESTIONS = DATA / "questions.csv"
-SEARCHES = DATA / "searches.json"       # what each search returned
-ANSWERS = DATA / "results.csv"          # the final answers and their marks
 RUNS = 3                                # each search is timed this often, and the middle time counts
 GAIN = 2                                # how many more questions the new idea must find
 MARKS = ("right", "incomplete", "wrong")
 CHECKED = ("by me", "by AI")            # who checked a question against RBI's text
-PRICE = None    # Groq's price for a million tokens: {"input": , "output": , "looked_up": , "url": }
+# Groq's price in dollars for a million tokens
+PRICE = {"input": 0.33, "output": 0.71, "looked_up": "2026-12-30",
+         "url": "https://console.groq.com/docs/model/openai/gpt-oss-120b"}
 
 NAMES = {"bm25": "Word search (BM25)", "vector": "Vector", "hybrid": "Hybrid",
          "hybrid-rerank": "Hybrid with reranker", IDEA: "New idea: rerank the top 10 from each"}
@@ -35,6 +36,27 @@ SWITCHES = {"on": {}, "entity off": {"entity_filter": False}, "date off": {"date
             "both off": {"entity_filter": False, "date_filter": False}}
 FAULTS = {"not_yet_in_force": "not yet in force", "draft": "draft"}
 FAULT_NAMES = ("wrong entity", "repealed or replaced", "not yet in force", "draft")
+
+
+@dataclass(frozen=True)
+class Round:
+    folder: Path
+    numbers: tuple = (SEND,)    # how many paragraphs to try sending to the LLM
+
+    @property
+    def questions(self):
+        return self.folder / "questions.csv"
+
+    @property
+    def searches(self):         # what each search returned
+        return self.folder / "searches.json"
+
+    @property
+    def answers(self):          # the final answers and their marks
+        return self.folder / "results.csv"
+
+
+ROUNDS = {1: Round(DATA), 2: Round(DATA / "round2", (5, 8, 10))}
 
 
 # The questions
@@ -89,19 +111,19 @@ def position(ids, right):
     return next((n for n, i in enumerate(ids, start=1) if i in right), None)
 
 
-def search_once(searcher, q, method, **switches):
-    return [r["id"] for r in searcher.search(q["question"], q["entity"], q["as_of"], method, top=SEND,
+def search_once(searcher, q, method, top=SEND, **switches):
+    return [r["id"] for r in searcher.search(q["question"], q["entity"], q["as_of"], method, top=top,
                                              notices=False, **switches).results]
 
 
-def timed_searches(searcher, q, methods):
+def timed_searches(searcher, q, methods, keep):
     """The results of each method. They take turns, so that a slow moment does not count against only one."""
     top, times = {}, {m: [] for m in methods}
     for _ in range(RUNS):
         for m in methods:
             searcher.last_reranked = (None, [])     # otherwise the reranker would only work the first time
             start = time.perf_counter()
-            top[m] = search_once(searcher, q, m)
+            top[m] = search_once(searcher, q, m, keep)
             times[m].append((time.perf_counter() - start) * 1000)
     return {m: {"top": top[m], "ms": round(statistics.median(times[m]), 1)} for m in methods}
 
@@ -113,14 +135,14 @@ def later_search(searcher, q):
     return [r["id"] for r in searcher.rank_later(q["question"], q["entity"], q["as_of"], SEND)]
 
 
-def run_search(searcher, questions, methods):
+def run_search(searcher, questions, methods, keep=SEND):
     """Every method on every question, with the paragraphs that were acceptable at the time."""
     searcher.warm_up()
     # The first uses of a model are slower, and the first search for a date builds its word index.
     search_once(searcher, questions[0], "hybrid-rerank")
     for q in questions:
         search_once(searcher, q, "hybrid")
-    timed = {q["id"]: timed_searches(searcher, q, methods) for q in questions}
+    timed = {q["id"]: timed_searches(searcher, q, methods, keep) for q in questions}
     future = acceptable(questions, "future_only")
     return {
         "run_on": date.today().isoformat(),
@@ -131,24 +153,33 @@ def run_search(searcher, questions, methods):
     }
 
 
-def found_by(results, answered):
-    """The questions with an acceptable paragraph in the results."""
-    return {name for name, right in answered.items() if position(results[name]["top"], right)}
+def found_by(results, answered, top=SEND):
+    """The questions with an acceptable paragraph in the top results."""
+    return {name for name, right in answered.items() if position(results[name]["top"][:top], right)}
 
 
 def typical_ms(results):
     return statistics.median(r["ms"] for r in results.values())
 
 
-def choose(results, answered):
+def choose(results, answered, top=SEND):
     """The rules fixed in the README before any search was run."""
-    found = {m: found_by(results[m], answered) for m in results}
+    found = {m: found_by(results[m], answered, top) for m in results}
     most = max(len(found[m]) for m in METHODS)
     close = [m for m in METHODS if len(found[m]) >= most - 1]
     winner = min(close, key=lambda m: (typical_ms(results[m]), -len(found[m])))
     if IDEA in found and found[IDEA] >= found[winner] and len(found[IDEA] - found[winner]) >= GAIN:
         return IDEA
     return winner
+
+
+def choose_number(results, answered, numbers=(5, 8, 10)):
+    """Round 2: how many paragraphs to send, and the method. The rules are in data/round2/plan.md."""
+    best = {n: max(len(found_by(results[m], answered, n)) for m in METHODS) for n in numbers}
+    send = next(n for n in numbers if best[n] >= best[numbers[-1]] - 1)
+    method = choose(results, answered, send)
+    before = len(found_by(results[DEFAULT], answered, SEND))
+    return (send, method) if len(found_by(results[method], answered, send)) >= before + GAIN else (SEND, DEFAULT)
 
 
 # Filters off
@@ -242,9 +273,18 @@ def times(n):
 def search_table(run, answered):
     lines = ["| Method | Right paragraph first | In the top 5 | Typical time | Slowest |", "|---|---|---|---|---|"]
     for method, results in run["results"].items():
-        places = [position(results[name]["top"], right) for name, right in answered.items()]
+        places = [position(results[name]["top"][:SEND], right) for name, right in answered.items()]
         lines.append(f"| {NAMES[method]} | {places.count(1)} of {len(places)} | {len(places) - places.count(None)} of "
                      f"{len(places)} | {typical_ms(results):.0f} ms | {max(r['ms'] for r in results.values()):.0f} ms |")
+    return "\n".join(lines)
+
+
+def numbers_table(run, numbers):
+    """How many questions have a right paragraph if more paragraphs are sent."""
+    lines = [f"| Method | {' | '.join(f'Top {n}' for n in numbers)} |", "|---" * (len(numbers) + 1) + "|"]
+    for method, results in run["results"].items():
+        counts = [len(found_by(results, run["answered"], n)) for n in numbers]
+        lines.append(f"| {NAMES[method]} | " + " | ".join(f"{c} of {len(run['answered'])}" for c in counts) + " |")
     return "\n".join(lines)
 
 
@@ -296,13 +336,16 @@ def answer_table(questions, rows, price):
     return "\n".join(lines)
 
 
-def report(questions, saved, rows, records):
+def report(questions, saved, rows, records, numbers=(SEND,)):
     if not saved:
-        return "No results yet. Run: python -m rag.evaluate choose"
+        return "No results yet. Run the choose command first."
     parts = {name: [q for q in questions if q["set"] == name] for name in ("choosing", "final")}
     chosen = NAMES[saved["choosing"]["chosen"]]
     lines = [f"## Choosing questions ({len(parts['choosing'])})", "",
-             *search_report(saved["choosing"], parts["choosing"]), f"Chosen by the rules: {chosen}.", ""]
+             *search_report(saved["choosing"], parts["choosing"])]
+    if len(numbers) > 1:
+        lines += [numbers_table(saved["choosing"], numbers), ""]
+    lines += [f"Chosen by the rules: {chosen}, sending {saved['choosing'].get('send', SEND)} paragraphs.", ""]
     if "final" in saved:
         by_id, first = {r["id"]: r for r in records}, saved["final"]["filters"]
         lines += [f"## Final questions ({len(parts['final'])})", "", *search_report(saved["final"], parts["final"]),
@@ -327,12 +370,16 @@ def ready_llm():
     return llm
 
 
-def load_saved():
-    return json.loads(SEARCHES.read_text(encoding="utf-8")) if SEARCHES.exists() else {}
+def load_saved(files):
+    return json.loads(files.searches.read_text(encoding="utf-8")) if files.searches.exists() else {}
 
 
-def save_searches(saved):
-    SEARCHES.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+def save_searches(files, saved):
+    files.searches.write_text(json.dumps(saved, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def load_answers(files):
+    return load_rows(files.answers) if files.answers.exists() else []
 
 
 def unchecked(questions):
@@ -345,39 +392,44 @@ def ready_searcher(questions):
         sys.exit(f"{left} of {len(questions)} questions are not checked yet. Nothing was searched.")
     searcher = Searcher(load_records())
     if found := problems(questions, searcher):
-        sys.exit("\n".join(["Fix data/questions.csv first. Nothing was searched.", *found]))
+        sys.exit("\n".join(["Fix the questions file first. Nothing was searched.", *found]))
     return searcher
 
 
-def run_choose(questions, saved):
+def run_choose(files, questions, saved):
     if "final" in saved:
         sys.exit("The final questions have already been run, so the choice cannot change.")
-    run = run_search(ready_searcher(questions), [q for q in questions if q["set"] == "choosing"], (*METHODS, IDEA))
-    run["chosen"] = choose(run["results"], run["answered"])
-    save_searches({"choosing": run})
+    choosing, more = [q for q in questions if q["set"] == "choosing"], len(files.numbers) > 1
+    run = run_search(ready_searcher(questions), choosing, METHODS if more else (*METHODS, IDEA), files.numbers[-1])
+    if more:
+        run["send"], run["chosen"] = choose_number(run["results"], run["answered"], files.numbers)
+    else:
+        run["chosen"] = choose(run["results"], run["answered"])
+    save_searches(files, {"choosing": run})
 
 
-def run_final(questions, saved):
+def run_final(files, questions, saved):
     final = [q for q in questions if q["set"] == "final"]
-    answered = {r["id"] for r in load_rows(ANSWERS)} if ANSWERS.exists() else set()
+    answered = {r["id"] for r in load_answers(files)}
     if "final" in saved and all(q["id"] in answered for q in final):
         sys.exit("The final questions have already been run. They are only run once.")
     searcher = ready_searcher(questions)
     if "choosing" not in saved:
-        sys.exit("Run this first: python -m rag.evaluate choose")
+        sys.exit("Run the choose command first.")
+    if (send := saved["choosing"].get("send", SEND)) != SEND:
+        sys.exit(f"The rules chose {send} paragraphs, but rag/answer.py sends {SEND}. Change SEND first.")
     chosen, llm = saved["choosing"]["chosen"], ready_llm()
     if "final" not in saved:
         run = run_search(searcher, final, (*METHODS, IDEA) if chosen == IDEA else METHODS)
         run["filters"] = filters_off(searcher, final, chosen)
         saved["final"] = run
-        save_searches(saved)
+        save_searches(files, saved)
     metered = Metered(llm)
-    if not answer_all(final, Answerer(searcher, metered), metered, chosen, ANSWERS):
-        done = len(load_rows(ANSWERS)) if ANSWERS.exists() else 0
-        sys.exit(f"{done} of {len(final)} answered. Run the same command again later to carry on.")
+    if not answer_all(final, Answerer(searcher, metered), metered, chosen, files.answers):
+        sys.exit(f"{len(load_answers(files))} of {len(final)} answered. Run the same command again later to carry on.")
 
 
-def run_check(questions, saved):
+def run_check(files, questions, saved):
     """Compare search now with the saved run, on the choosing questions and the chosen method only."""
     if unchecked(questions) or "choosing" not in saved:
         print("Skipped: the questions are not all checked yet, or there is no saved run to compare with.")
@@ -398,16 +450,18 @@ def main(arguments=None):
     parser = argparse.ArgumentParser(prog="python -m rag.evaluate", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", nargs="?", choices=("choose", "final", "check"))
-    command = parser.parse_args(arguments).command
+    parser.add_argument("--round", type=int, choices=tuple(ROUNDS), default=1)
+    a = parser.parse_args(arguments)
+    files = ROUNDS[a.round]
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    questions, saved = load_questions(QUESTIONS), load_saved()
-    if command == "check":
-        return run_check(questions, saved)
+    questions, saved = load_questions(files.questions), load_saved(files)
+    if a.command == "check":
+        return run_check(files, questions, saved)
     try:
-        if command:
-            {"choose": run_choose, "final": run_final}[command](questions, saved)
-        print(report(questions, load_saved(), load_rows(ANSWERS) if ANSWERS.exists() else [], load_records()))
+        if a.command:
+            {"choose": run_choose, "final": run_final}[a.command](files, questions, saved)
+        print(report(questions, load_saved(files), load_answers(files), load_records(), files.numbers))
     except LLMError as error:
         sys.exit(str(error))
 

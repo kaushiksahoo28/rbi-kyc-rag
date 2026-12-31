@@ -13,37 +13,47 @@ word-for-word quotes and links to the Reserve Bank of India (RBI).
 
 ![The demo page answering three questions: one about an old date, one about a future rule, and one that is not found](docs/demo.gif)
 
-*3 real answers from the final test, played from saved replies and chosen to show features: an old date, a future rule and
-"not found". They are not a typical score: 14 of the 40 answers were wrong.*
+*3 real answers from the first test, played from saved replies and chosen to show features: an old date, a future rule and
+"not found". They are not a typical score: 14 of its 40 answers were wrong.*
 
-## Main finding: without the filters, half the first results did not apply
+## Main finding: without the filters, more than half the first results did not apply
 
-RBI's website also holds repealed, future and draft rules, and it is not always clear which is which. On 40 test questions,
-this is how often the first search result did not apply to the question's company type and date:
+RBI's website also holds repealed, future and draft rules, and it is not always clear which is which. In two tests of 40
+questions each, this is how often the first search result did not apply to the question's company type and date:
 
-| Filters | First result did not apply |
-|---|---|
-| **Both on (this project)** | **0 of 40** |
-| Company type off | 7 of 40 |
-| Date off | 16 of 40 |
-| **Both off** | **20 of 40** |
+| Filters | First test | Second test |
+|---|---|---|
+| **Both on (this project)** | **0 of 40** | **0 of 40** |
+| Company type off | 7 of 40 | 10 of 40 |
+| Date off | 16 of 40 | 24 of 40 |
+| **Both off** | **20 of 40** | **26 of 40** |
 
-**The 0 of 40 is by design**, because rules that do not apply are never searched. **The finding is the 20 of 40** without the
+**The 0 of 40 is by design**, because rules that do not apply are never searched. **The finding is the 46 of 80** without the
 filters.
 
 ## How good are the answers?
 
-**25 right, 1 incomplete and 14 wrong, out of 40.** It got all 11 questions that have no answer right, by saying "not found",
-but only **14 of the 29 that do have one**.
+Two tests, each with 40 new questions, run once:
 
-| What the user saw in the 14 wrong ones | Questions |
-|---|---|
-| "Not found", although a rule answers it | 6 |
-| No answer, because a check blocked it | 5 |
-| A wrong answer | 3 |
+| | First test | Second test |
+|---|---|---|
+| **Right** | **25 of 40** | **25 of 40** |
+| Incomplete | 1 | 1 |
+| Wrong | 14 | 14 |
+| Right, when the rules have an answer | 14 of 29 | 15 of 30 |
+| Right, when they have none ("not found") | 11 of 11 | 10 of 10 |
+
+It is good at saying "not found" when it should, but it answers **only about half of the questions that do have an answer**.
+What the user saw in the wrong ones:
+
+| | First test | Second test |
+|---|---|---|
+| "Not found", although a rule answers it | 6 | 11 |
+| No answer, because a check blocked it | 5 | 0 |
+| A wrong answer | 3 | 3 |
 
 AI wrote the questions and the expected answers, and AI marked the results. **No person has checked them**, so some marks may
-be wrong. With 40 questions, the true score could be anywhere from about 47% to 76%.
+be wrong. With 80 questions, the true score could be anywhere from about 52% to 72%.
 
 ## How it works
 
@@ -78,8 +88,8 @@ Open http://localhost:8000. The page works only on your own computer, and the ke
 ## Future work
 
 - Have a person check the questions, the expected answers and the marks.
-- Use more questions to choose the search method, then test the reranker again on new ones.
-- Measure the fix for shortened quotes on new questions.
+- Use hybrid search with the reranker, then test it on new questions. It found more than vector in both tests.
+- Measure the fix for shortened quotes. No quote was shortened in the second test, so it was not used.
 - Check that a quote supports the answer, not only that it is real.
 - Add the annexes that RBI publishes only as PDFs.
 
@@ -165,7 +175,7 @@ the "Coming up" notice, so 14 are ranked. Times are typical, on a 4-core i5-8265
 
 **Vector search beat hybrid search on these 14 scored questions, with or without
 the reranker.** 14 questions are too few to pick a winner; step 4 used 60
-different ones.
+different ones, and round 2 another 40.
 
 ## How step 3 works
 
@@ -245,7 +255,7 @@ reply format, and fails if one changes:
 
 ## How step 4 works: the plan, fixed before any search was run
 
-`data/questions.csv` holds 60 new questions with the acceptable paragraphs listed. AI drafted
+`data/questions.csv` holds the first 60 questions with the acceptable paragraphs listed. AI drafted
 all 60 and checked them against RBI's text. **No person has checked them yet, so some expected answers may be
 wrong**, and any score based on them carries that doubt. The `checked` column says who checked each question.
 
@@ -317,6 +327,9 @@ choose reliably. The choice was not changed afterwards, because that would mean 
 Rules that start later were found for 4 of 4 questions.
 
 The answers, with `gpt-oss-120b`, took 1.5 seconds typically and 5.0 at most, and cost nothing on the free tier.
+At [Groq's paid price](https://console.groq.com/docs/model/openai/gpt-oss-120b) on 30 December 2026 ($0.33 per million tokens
+in, $0.71 out), all 40 would have cost $0.024, or about $0.0006 a question. The search method hardly changes this: every method
+runs on your own computer for free and sends 5 paragraphs to the LLM. The real difference is time.
 Every answer is in `data/results.csv`, with a mark, a reason and who marked it ("by AI").
 
 - **6 said "not found" when a rule existed** (2, 6, 21, 25, 26, 30). Search missed the paragraph each time.
@@ -330,19 +343,63 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
   - 46: said yes to video KYC for someone who cannot blink, which is correct, but relied on a rule that does not show it.
 - **1 was incomplete** (24): the right limit, without saying it covers only the 30 days while an address is being checked.
 
+### Round 2: 40 more questions, run once
+
+The first test left two open questions: would sending the LLM more than 5 paragraphs help, and did the fix for shortened quotes
+work? Round 2 has 40 new questions, which brings the total to 100. AI wrote them from RBI's text and wrote down the
+[rules for choosing](data/round2/plan.md) before any search was run on them. Round 1's results were not touched.
+
+**Choosing**, on 35 questions: the 20 from round 1 and the 15 trial questions from step 2. 25 of them can be scored.
+
+| Method | Top 5 | Top 8 | Top 10 | Typical time |
+|---|---|---|---|---|
+| Word search (BM25) | 11 of 25 | 13 of 25 | 14 of 25 | 9 ms |
+| **Vector** | **21 of 25** | 22 of 25 | 22 of 25 | **24 ms** |
+| Hybrid | 17 of 25 | 20 of 25 | 20 of 25 | 30 ms |
+| Hybrid with reranker | 19 of 25 | 21 of 25 | 21 of 25 | 1,032 ms |
+
+A change had to find at least 2 more than vector with 5 paragraphs. None did, so nothing changed.
+
+**The final 40:**
+
+| Method | Right paragraph first | In the top 5 | Typical time | Slowest |
+|---|---|---|---|---|
+| Word search (BM25) | 6 of 25 | 12 of 25 | 11 ms | 16 ms |
+| **Vector (used)** | **10 of 25** | **15 of 25** | **29 ms** | **92 ms** |
+| Hybrid | 10 of 25 | 16 of 25 | 34 ms | 55 ms |
+| Hybrid with reranker | 16 of 25 | 20 of 25 | 1,185 ms | 4,065 ms |
+
+**The method the rules picked did worse than the reranker, twice.** Over both final tests, the reranker found the right paragraph for 40 of 50
+questions and vector for 33. The choosing questions favoured vector both times, probably because there were too few and
+some were used while building the search. The method was not changed afterwards, because these results could no longer
+give it a fair test.
+
+Every answer, mark and reason is in `data/round2/results.csv`:
+
+- **11 said "not found" when a rule existed** (61, 65, 66, 67, 71, 73, 75, 77, 87, 88, 90). Search missed the paragraph each time.
+- **3 showed a wrong answer:**
+  - 74: gave only the extra time for an overdue KYC update, and never said 10 years. The same mistake was seen in step 3.
+  - 89: asked how long a complaint may take, it said when the debit hold ends.
+  - 93: used today's general rule on keeping records, not the debit hold rule that starts in July 2027, as in question 13.
+- **1 was incomplete** (86): the right duty, with a detail added that is not in the rule.
+- **None was blocked by a check**, but no quote was shortened either, so the fix has still not been measured.
+
+The answers took 1.6 seconds typically and 4.6 at most. At the same paid price, all 40 would have cost $0.025.
+
 ### How it runs
 
 ```
 .venv\Scripts\python -m rag.evaluate            # print the tables from saved results
-.venv\Scripts\python -m rag.evaluate choose     # search the 20 and apply the rules above
+.venv\Scripts\python -m rag.evaluate choose     # search the choosing questions and apply the rules
 .venv\Scripts\python -m rag.evaluate final      # run the final 40, once
 ```
 
-- `choose` and `final` refuse to search anything until all 60 questions are marked as checked, by me or by AI.
+- These show round 1. Add `--round 2` for round 2, which keeps its files in `data/round2/`.
+- `choose` and `final` refuse to search anything until every question is marked as checked, by me or by AI.
 - `final` refuses a second run. If the free daily limit had stopped it, the same command would have carried on later.
 - If acceptable paragraphs change after a run, the search scores are shown both ways.
 - Each search is timed three times, with the methods taking turns. Waiting for the free limits is not counted.
-- On each push, GitHub runs the tests, then checks that search has not got worse on the choosing questions
+- On each push, GitHub runs the tests, then checks that search has not got worse on the choosing questions of both rounds
   (`.github/workflows/tests.yml`).
 
 ## How step 5 works
@@ -351,13 +408,13 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
 - The question, answer and quotes are shown as plain text, never as HTML. A test checks this in a real browser.
 - The key stays on the server. Tests check that it is not in the page, any reply or any error, and GitHub checks that it is
   not in the Docker image.
-- The 4 example buttons use early trial questions, not the final 40. They show what the page can do, not how accurate it is.
+- The 4 example buttons use early trial questions, not the test questions. They show what the page can do, not how accurate
+  it is. All 4 were run once with the real LLM on 31 December 2026, and AI marked all 4 right.
 - The demo is not online. Visitors would share 100 requests a day, and a tool that is wrong this often should not be
   mistaken for advice.
 
 ## Known gaps
 
-- The 4 example buttons have been tested with a fake LLM, but not yet with the real one.
 - Annexes published only as PDFs are not included, nor are the annexes of the 2016 direction.
 - The collection starts at 14 August 2025. Between 28 November 2025 and 1 October
   2026, the earlier wording of bank paragraphs 5(1)(v), 11 and 65(10) and NBFC
@@ -371,7 +428,7 @@ Every answer is in `data/results.csv`, with a mark, a reason and who marked it (
   the number check cannot tell that the answer used the wrong one.
 - The words left out of a shortened quote could hold a condition, such as "unless". The page therefore lets you open the
   whole paragraph under each quote.
-- "Not found" can mean that search missed the right paragraph. This happened for 6 of the 40 final questions.
+- "Not found" can mean that search missed the right paragraph. This happened for 17 of the 80 test questions.
 - Text in a question or paragraph could still influence the LLM. It cannot create a false
   quote, link or paragraph number, because Python checks or supplies those.
 - A bank may adopt the July 2027 rules early. The data records this, but cannot know which banks have.

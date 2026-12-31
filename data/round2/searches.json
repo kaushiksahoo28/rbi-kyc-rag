@@ -1,0 +1,4155 @@
+{
+ "choosing": {
+  "run_on": "2026-12-30",
+  "answered": {
+   "q004": [
+    "bank_directions_2026-10-01#43"
+   ],
+   "q019": [
+    "bank_directions_2026-10-01#42(3)(i)",
+    "bank_directions_2026-10-01#42(3)(iv)"
+   ],
+   "q023": [
+    "bank_directions_2026-10-01#18"
+   ],
+   "q032": [
+    "all_directions_2016#38(c)(iii)"
+   ],
+   "q041": [
+    "bank_directions_2026-10-01#5(1)(iv)(a)"
+   ],
+   "q042": [
+    "bank_directions_2026-10-01#21(7)"
+   ],
+   "q045": [
+    "bank_directions_2026-10-01#42(5)(i)"
+   ],
+   "q047": [
+    "nbfc_directions_2025-12-29#23(5)",
+    "nbfc_directions_2025-12-29#43",
+    "nbfc_directions_2025-12-29#70"
+   ],
+   "q049": [
+    "nbfc_directions_2025-12-29#63(9)",
+    "nbfc_directions_2025-12-29#63(9)(i)",
+    "nbfc_directions_2025-12-29#63(9)(ii)",
+    "nbfc_directions_2025-12-29#63(9)(iii)",
+    "nbfc_directions_2025-12-29#63(9)(iv)"
+   ],
+   "q052": [
+    "bank_directions_2026-10-01#28(4)(ii)"
+   ],
+   "q054": [
+    "all_directions_2016#41(B)"
+   ],
+   "t01": [
+    "bank_directions_2026-10-01#68"
+   ],
+   "t02": [
+    "bank_directions_2026-11-27#68(3)"
+   ],
+   "t04": [
+    "nbfc_directions_2025-12-29#65"
+   ],
+   "t05": [
+    "all_directions_2016#59"
+   ],
+   "t06": [
+    "all_directions_2016#38"
+   ],
+   "t07": [
+    "bank_directions_2026-10-01#42(1)"
+   ],
+   "t08": [
+    "nbfc_directions_2025-12-29#47(1)"
+   ],
+   "t09": [
+    "bank_directions_2026-10-01#50(2)"
+   ],
+   "t10": [
+    "bank_directions_2026-10-01#17(1)"
+   ],
+   "t11": [
+    "bank_directions_2026-10-01#45(1)(iii)"
+   ],
+   "t12": [
+    "bank_directions_2026-10-01#65(2)"
+   ],
+   "t13": [
+    "nbfc_directions_2025-12-29#5(1)(iv)(d)"
+   ],
+   "t14": [
+    "bank_directions_2026-10-01#28(3)"
+   ],
+   "t15": [
+    "nbfc_directions_2025-12-29#27(3)(i)"
+   ]
+  },
+  "future": {
+   "q014": [
+    "bank_directions_2026-11-27#68(9)(ii)"
+   ],
+   "q034": [
+    "bank_directions_2026-11-27#68(6)"
+   ],
+   "t03": [
+    "bank_directions_2026-11-27#5(2)(via)"
+   ]
+  },
+  "results": {
+   "bm25": {
+    "q004": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#35(3)",
+      "bank_directions_2026-10-01#36(2)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#23(5)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#74(1)(ii)",
+      "bank_directions_2026-10-01#74(1)(iii)",
+      "bank_directions_2026-10-01#42(3)(v)"
+     ],
+     "ms": 8.4
+    },
+    "q014": {
+     "top": [
+      "bank_directions_2026-10-01#15(2)",
+      "bank_directions_2026-10-01#14(2)",
+      "bank_directions_2026-10-01#24(8)",
+      "bank_directions_2026-10-01#24(12)(iii)",
+      "bank_directions_2026-10-01#57(4)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#24(11)",
+      "bank_directions_2026-10-01#23(3)",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#28(4)(ii)"
+     ],
+     "ms": 11.8
+    },
+    "q015": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#72",
+      "bank_directions_2026-10-01#72(1)",
+      "bank_directions_2026-10-01#72(2)",
+      "bank_directions_2026-10-01#25(8)",
+      "bank_directions_2026-10-01#75(1)"
+     ],
+     "ms": 10.2
+    },
+    "q018": {
+     "top": [
+      "nbfc_directions_2025-12-29#24(13)",
+      "nbfc_directions_2025-12-29#69(1)(vi)(a)",
+      "nbfc_directions_2025-12-29#59(2)",
+      "nbfc_directions_2025-12-29#58",
+      "nbfc_directions_2025-12-29#59(3)",
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#69(3)(ii)",
+      "nbfc_directions_2025-12-29#41(1)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#59(1)"
+     ],
+     "ms": 8.9
+    },
+    "q019": {
+     "top": [
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#21(3)",
+      "bank_directions_2026-10-01#24(11)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#60",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#61(2)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#66(1)"
+     ],
+     "ms": 10.8
+    },
+    "q023": {
+     "top": [
+      "bank_directions_2026-10-01#18",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#17(4)",
+      "bank_directions_2026-10-01#20(2)",
+      "bank_directions_2026-10-01#17(5)",
+      "bank_directions_2026-10-01#73(10)",
+      "bank_directions_2026-10-01#17(3)",
+      "bank_directions_2026-10-01#42(3)(iv)"
+     ],
+     "ms": 9.8
+    },
+    "q032": {
+     "top": [
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#57(a)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#3(b)(xv)",
+      "all_directions_2016#38(d)",
+      "all_directions_2016#17(ii)",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#61(b)"
+     ],
+     "ms": 14.0
+    },
+    "q034": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#61(3)",
+      "bank_directions_2026-10-01#53",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 13.2
+    },
+    "q038": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(xix)(e)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(b)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#5(2)(xv)(k)",
+      "nbfc_directions_2025-12-29#21(3)",
+      "nbfc_directions_2025-12-29#5(2)(xv)(d)",
+      "nbfc_directions_2025-12-29#33(5)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(d)",
+      "nbfc_directions_2025-12-29#5(1)(xiv)(b)",
+      "nbfc_directions_2025-12-29#5(2)(xv)(m)"
+     ],
+     "ms": 10.8
+    },
+    "q041": {
+     "top": [
+      "bank_directions_2026-10-01#33(7)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#33(4)",
+      "bank_directions_2026-10-01#33(3)",
+      "bank_directions_2026-10-01#46(4)",
+      "bank_directions_2026-10-01#33(5)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#27(1)(i)",
+      "bank_directions_2026-10-01#33(1)"
+     ],
+     "ms": 11.4
+    },
+    "q042": {
+     "top": [
+      "bank_directions_2026-10-01#17(6)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#49(2)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#74(1)(iii)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#74(1)(ii)"
+     ],
+     "ms": 9.1
+    },
+    "q045": {
+     "top": [
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#29",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#25(8)",
+      "bank_directions_2026-10-01#53",
+      "bank_directions_2026-10-01#46(5)",
+      "bank_directions_2026-10-01#10(3)"
+     ],
+     "ms": 11.3
+    },
+    "q047": {
+     "top": [
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#27(2)(xi)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#69(1)(iii)",
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#54(4)",
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#69(1)(vi)(a)",
+      "nbfc_directions_2025-12-29#42(3)(iv)"
+     ],
+     "ms": 9.5
+    },
+    "q049": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#63(2)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#29",
+      "nbfc_directions_2025-12-29#25(2)",
+      "nbfc_directions_2025-12-29#23(2)",
+      "nbfc_directions_2025-12-29#24(11)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#33(3)"
+     ],
+     "ms": 11.3
+    },
+    "q050": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(6)",
+      "nbfc_directions_2025-12-29#63(4)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#69(1)(vi)(a)",
+      "nbfc_directions_2025-12-29#71(4)(i)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#34(6)",
+      "nbfc_directions_2025-12-29#46(2)",
+      "nbfc_directions_2025-12-29#42(4)(i)",
+      "nbfc_directions_2025-12-29#63(9)(iv)"
+     ],
+     "ms": 8.2
+    },
+    "q051": {
+     "top": [
+      "nbfc_directions_2025-12-29#23(6)(ii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#23(2)",
+      "nbfc_directions_2025-12-29#17(2)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#69(1)(iv)",
+      "nbfc_directions_2025-12-29#34(6)",
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#55(4)",
+      "nbfc_directions_2025-12-29#28(vi)"
+     ],
+     "ms": 10.1
+    },
+    "q052": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 11.5
+    },
+    "q054": {
+     "top": [
+      "all_directions_2016#54(a)",
+      "all_directions_2016#54(b)",
+      "all_directions_2016#54(c)",
+      "all_directions_2016#2(b)(iii)",
+      "all_directions_2016#3(b)(vii)",
+      "all_directions_2016#2(b)",
+      "all_directions_2016#67(e)",
+      "all_directions_2016#55A",
+      "all_directions_2016#12(c)",
+      "all_directions_2016#2(b)(ii)"
+     ],
+     "ms": 10.5
+    },
+    "q056": {
+     "top": [
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#17(9)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#22(5)"
+     ],
+     "ms": 9.0
+    },
+    "q058": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#19",
+      "bank_directions_2026-10-01#5(1)(xiv)(c)",
+      "bank_directions_2026-10-01#5(1)(xiv)(a)",
+      "bank_directions_2026-10-01#5(1)(xiv)(d)",
+      "bank_directions_2026-10-01#74(1)(iv)",
+      "bank_directions_2026-10-01#5(1)(xiv)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#77(4)(i)"
+     ],
+     "ms": 8.1
+    },
+    "t01": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#46(4)",
+      "bank_directions_2026-10-01#73(8)",
+      "bank_directions_2026-10-01#61(2)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#21(3)",
+      "bank_directions_2026-10-01#5(2)(xi)",
+      "bank_directions_2026-10-01#60",
+      "bank_directions_2026-10-01#61(3)",
+      "bank_directions_2026-10-01#5(2)(vii)"
+     ],
+     "ms": 8.9
+    },
+    "t02": {
+     "top": [
+      "bank_directions_2026-11-27#68(3)",
+      "bank_directions_2026-11-27#50(1A)",
+      "bank_directions_2026-11-27#5(2)(viib)",
+      "bank_directions_2026-11-27#68(2)",
+      "bank_directions_2026-11-27#5(2)(via)",
+      "bank_directions_2026-11-27#68(8)",
+      "bank_directions_2026-11-27#5(2)(viia)",
+      "bank_directions_2026-11-27#68(4)",
+      "bank_directions_2026-11-27#68(5)",
+      "bank_directions_2026-10-01#5(2)(vii)"
+     ],
+     "ms": 8.4
+    },
+    "t03": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#5(2)(iii)",
+      "bank_directions_2026-10-01#60",
+      "bank_directions_2026-10-01#5(2)(xv)",
+      "bank_directions_2026-10-01#38(1)(ii)"
+     ],
+     "ms": 7.2
+    },
+    "t04": {
+     "top": [
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#46(4)",
+      "nbfc_directions_2025-12-29#59(2)",
+      "nbfc_directions_2025-12-29#5(2)(x)",
+      "nbfc_directions_2025-12-29#59(3)",
+      "nbfc_directions_2025-12-29#69(3)(ii)",
+      "nbfc_directions_2025-12-29#21(3)",
+      "nbfc_directions_2025-12-29#5(2)(vi)",
+      "nbfc_directions_2025-12-29#59(1)"
+     ],
+     "ms": 7.0
+    },
+    "t05": {
+     "top": [
+      "all_directions_2016#59",
+      "all_directions_2016#3(a)(xx)",
+      "all_directions_2016#3(a)(ii)",
+      "all_directions_2016#4(b)",
+      "all_directions_2016#64(vi)(iv)(b)",
+      "all_directions_2016#3(a)(xvii)",
+      "all_directions_2016#3(a)(xviii)",
+      "all_directions_2016#3(a)(vi)",
+      "all_directions_2016#3(a)(xvi)(a)",
+      "all_directions_2016#3(a)(xvi)(c)"
+     ],
+     "ms": 8.4
+    },
+    "t06": {
+     "top": [
+      "all_directions_2016#17(i)",
+      "all_directions_2016#56(h)",
+      "all_directions_2016#24(g)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#50",
+      "all_directions_2016#57(f)(i)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#46",
+      "all_directions_2016#56(d)",
+      "all_directions_2016#18(iii)(a)(i)"
+     ],
+     "ms": 6.3
+    },
+    "t07": {
+     "top": [
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#55",
+      "bank_directions_2026-10-01#65(4)",
+      "bank_directions_2026-10-01#66(6)(i)",
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#24(3)",
+      "bank_directions_2026-10-01#25(8)",
+      "bank_directions_2026-10-01#49(1)"
+     ],
+     "ms": 5.8
+    },
+    "t08": {
+     "top": [
+      "nbfc_directions_2025-12-29#69(1)(vi)(a)",
+      "nbfc_directions_2025-12-29#5(2)(xi)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(b)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#22(1)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(d)",
+      "nbfc_directions_2025-12-29#71(2)",
+      "nbfc_directions_2025-12-29#69(1)(i)(e)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(c)"
+     ],
+     "ms": 8.0
+    },
+    "t09": {
+     "top": [
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#22(1)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#5(2)(xiii)",
+      "bank_directions_2026-10-01#65(10)(i)",
+      "bank_directions_2026-10-01#65(10)(iii)"
+     ],
+     "ms": 7.6
+    },
+    "t10": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#17(1)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(vii)"
+     ],
+     "ms": 6.2
+    },
+    "t11": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#38",
+      "bank_directions_2026-10-01#37(2)",
+      "bank_directions_2026-10-01#38(1)(i)",
+      "bank_directions_2026-10-01#37",
+      "bank_directions_2026-10-01#37(3)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#36",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#30"
+     ],
+     "ms": 10.2
+    },
+    "t12": {
+     "top": [
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(10)(i)",
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#65(3)",
+      "bank_directions_2026-10-01#65(10)(ii)",
+      "bank_directions_2026-10-01#65(9)"
+     ],
+     "ms": 7.0
+    },
+    "t13": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(iv)(d)",
+      "nbfc_directions_2025-12-29#38(2)",
+      "nbfc_directions_2025-12-29#38(1)(iii)",
+      "nbfc_directions_2025-12-29#38",
+      "nbfc_directions_2025-12-29#38(1)(i)",
+      "nbfc_directions_2025-12-29#38(1)(ii)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(c)",
+      "nbfc_directions_2025-12-29#23",
+      "nbfc_directions_2025-12-29#5(2)(iv)(c)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(b)"
+     ],
+     "ms": 7.2
+    },
+    "t14": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#23(2)",
+      "bank_directions_2026-10-01#28(4)(ii)"
+     ],
+     "ms": 8.1
+    },
+    "t15": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(3)(i)",
+      "nbfc_directions_2025-12-29#27(1)(iv)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#24(5)",
+      "nbfc_directions_2025-12-29#27(2)(ii)",
+      "nbfc_directions_2025-12-29#24(8)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(c)",
+      "nbfc_directions_2025-12-29#63(3)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(a)",
+      "nbfc_directions_2025-12-29#5(1)(viii)"
+     ],
+     "ms": 5.6
+    }
+   },
+   "vector": {
+    "q004": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#66(6)(ii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#66",
+      "bank_directions_2026-10-01#54",
+      "bank_directions_2026-10-01#23(5)",
+      "bank_directions_2026-10-01#66(6)"
+     ],
+     "ms": 30.9
+    },
+    "q014": {
+     "top": [
+      "bank_directions_2026-10-01#15(2)",
+      "bank_directions_2026-10-01#14(2)",
+      "bank_directions_2026-10-01#73(1)",
+      "bank_directions_2026-10-01#73(2)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#73(8)",
+      "bank_directions_2026-10-01#24(12)(iii)",
+      "bank_directions_2026-10-01#24(12)(i)",
+      "bank_directions_2026-10-01#73(6)",
+      "bank_directions_2026-10-01#32"
+     ],
+     "ms": 27.9
+    },
+    "q015": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#80",
+      "bank_directions_2026-10-01#42(3)(iii)",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#17(2)",
+      "bank_directions_2026-10-01#4(3)"
+     ],
+     "ms": 26.7
+    },
+    "q018": {
+     "top": [
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#64",
+      "nbfc_directions_2025-12-29#64(3)",
+      "nbfc_directions_2025-12-29#64(5)",
+      "nbfc_directions_2025-12-29#64(4)",
+      "nbfc_directions_2025-12-29#64(2)",
+      "nbfc_directions_2025-12-29#64(6)",
+      "nbfc_directions_2025-12-29#64(6)(i)",
+      "nbfc_directions_2025-12-29#64(6)(ii)",
+      "nbfc_directions_2025-12-29#28(v)"
+     ],
+     "ms": 24.0
+    },
+    "q019": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#65(5)"
+     ],
+     "ms": 30.8
+    },
+    "q023": {
+     "top": [
+      "bank_directions_2026-10-01#18",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#13",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#27(2)(vi)(c)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#65(10)"
+     ],
+     "ms": 24.6
+    },
+    "q032": {
+     "top": [
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#56(e)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#56(j)(iii)",
+      "all_directions_2016#38(d)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#56(j)(ii)",
+      "all_directions_2016#38(a)(ii)"
+     ],
+     "ms": 29.4
+    },
+    "q034": {
+     "top": [
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#59(1)",
+      "bank_directions_2026-10-01#50",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#50(7)",
+      "bank_directions_2026-10-01#50(4)",
+      "bank_directions_2026-10-01#21(1)",
+      "bank_directions_2026-10-01#21(2)"
+     ],
+     "ms": 28.7
+    },
+    "q038": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(7)",
+      "nbfc_directions_2025-12-29#51",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#42(5)(iii)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#42(3)(i)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#42(5)(i)",
+      "nbfc_directions_2025-12-29#69(2)(iii)(b)",
+      "nbfc_directions_2025-12-29#43"
+     ],
+     "ms": 32.5
+    },
+    "q041": {
+     "top": [
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#38(1)(i)",
+      "bank_directions_2026-10-01#38(2)",
+      "bank_directions_2026-10-01#38",
+      "bank_directions_2026-10-01#30",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#36(5)",
+      "bank_directions_2026-10-01#46(4)"
+     ],
+     "ms": 30.3
+    },
+    "q042": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#38(2)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#17(6)"
+     ],
+     "ms": 25.5
+    },
+    "q045": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#24(10)"
+     ],
+     "ms": 29.6
+    },
+    "q047": {
+     "top": [
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#3",
+      "nbfc_directions_2025-12-29#69(2)(i)(b)",
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#69(2)(iii)(b)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#69(1)(vi)(b)",
+      "nbfc_directions_2025-12-29#69(2)(ii)(d)",
+      "nbfc_directions_2025-12-29#1"
+     ],
+     "ms": 24.7
+    },
+    "q049": {
+     "top": [
+      "nbfc_directions_2025-12-29#63(9)",
+      "nbfc_directions_2025-12-29#63(9)(iv)",
+      "nbfc_directions_2025-12-29#63(9)(iii)",
+      "nbfc_directions_2025-12-29#63(9)(ii)",
+      "nbfc_directions_2025-12-29#42(5)(i)",
+      "nbfc_directions_2025-12-29#63(9)(i)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#42(3)(i)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#42(4)(i)"
+     ],
+     "ms": 27.8
+    },
+    "q050": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(7)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#42(3)(ii)",
+      "nbfc_directions_2025-12-29#55(9)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#48",
+      "nbfc_directions_2025-12-29#42(4)(i)",
+      "nbfc_directions_2025-12-29#28(iii)"
+     ],
+     "ms": 27.6
+    },
+    "q051": {
+     "top": [
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#69(1)(iv)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#28(i)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#28(iv)",
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#28(ii)",
+      "nbfc_directions_2025-12-29#43"
+     ],
+     "ms": 27.9
+    },
+    "q052": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 28.2
+    },
+    "q054": {
+     "top": [
+      "all_directions_2016#33B",
+      "all_directions_2016#41(B)",
+      "all_directions_2016#55A",
+      "all_directions_2016#33B(c)",
+      "all_directions_2016#54(a)",
+      "all_directions_2016#54(b)",
+      "all_directions_2016#33B(a)",
+      "all_directions_2016#33B(b)",
+      "all_directions_2016#54(c)",
+      "all_directions_2016#14(d)"
+     ],
+     "ms": 22.7
+    },
+    "q056": {
+     "top": [
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#74(2)(i)(a)",
+      "bank_directions_2026-10-01#74(2)(i)(c)",
+      "bank_directions_2026-10-01#69",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#75(2)"
+     ],
+     "ms": 26.1
+    },
+    "q058": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#38(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#74(3)(ii)"
+     ],
+     "ms": 23.5
+    },
+    "t01": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#74(2)(iv)(b)",
+      "bank_directions_2026-10-01#21(7)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#17(2)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#50(4)"
+     ],
+     "ms": 23.0
+    },
+    "t02": {
+     "top": [
+      "bank_directions_2026-11-27#68(3)",
+      "bank_directions_2026-11-27#50(1A)",
+      "bank_directions_2026-11-27#68(4)",
+      "bank_directions_2026-11-27#68(8)",
+      "bank_directions_2026-11-27#5(2)(via)",
+      "bank_directions_2026-11-27#68(5)",
+      "bank_directions_2026-11-27#68(2)",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#21(6)"
+     ],
+     "ms": 22.5
+    },
+    "t03": {
+     "top": [
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#64",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#42(3)(iii)",
+      "bank_directions_2026-10-01#57(9)",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#57(7)",
+      "bank_directions_2026-10-01#30",
+      "bank_directions_2026-10-01#57(4)"
+     ],
+     "ms": 20.4
+    },
+    "t04": {
+     "top": [
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#46(2)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#69(2)(iv)(b)",
+      "nbfc_directions_2025-12-29#21(6)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#69(2)(iv)",
+      "nbfc_directions_2025-12-29#21(7)",
+      "nbfc_directions_2025-12-29#69(2)(i)(b)"
+     ],
+     "ms": 21.5
+    },
+    "t05": {
+     "top": [
+      "all_directions_2016#59",
+      "all_directions_2016#64(vi)(iv)(i)(iii)",
+      "all_directions_2016#64(vi)(iv)(ii)",
+      "all_directions_2016#64(vi)(iv)(a)",
+      "all_directions_2016#64(vi)(iv)(i)(i)",
+      "all_directions_2016#64(vi)(iv)(b)",
+      "all_directions_2016#64(vi)(iv)(i)",
+      "all_directions_2016#64(vi)(iv)(i)(ii)",
+      "all_directions_2016#64(vi)(iv)",
+      "all_directions_2016#64(vi)(iv)(iii)"
+     ],
+     "ms": 21.8
+    },
+    "t06": {
+     "top": [
+      "all_directions_2016#38(d)",
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38",
+      "all_directions_2016#38(e)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#38(c)(v)",
+      "all_directions_2016#38(c)(i)",
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(b)(ii)",
+      "all_directions_2016#56(e)"
+     ],
+     "ms": 20.7
+    },
+    "t07": {
+     "top": [
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#42(5)(v)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(4)(ii)"
+     ],
+     "ms": 20.5
+    },
+    "t08": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(1)",
+      "nbfc_directions_2025-12-29#47(2)",
+      "nbfc_directions_2025-12-29#69(2)(ii)(b)",
+      "nbfc_directions_2025-12-29#47(4)",
+      "nbfc_directions_2025-12-29#47(7)",
+      "nbfc_directions_2025-12-29#47(5)(ii)",
+      "nbfc_directions_2025-12-29#47(5)(iii)",
+      "nbfc_directions_2025-12-29#28(iii)",
+      "nbfc_directions_2025-12-29#47(5)(iv)",
+      "nbfc_directions_2025-12-29#47(5)(i)"
+     ],
+     "ms": 20.4
+    },
+    "t09": {
+     "top": [
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#50(7)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(viii)"
+     ],
+     "ms": 22.9
+    },
+    "t10": {
+     "top": [
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#38",
+      "bank_directions_2026-10-01#38(1)(i)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#38(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#28(4)(i)"
+     ],
+     "ms": 21.9
+    },
+    "t11": {
+     "top": [
+      "bank_directions_2026-10-01#45(1)(iii)",
+      "bank_directions_2026-10-01#38(2)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#38",
+      "bank_directions_2026-10-01#38(1)(i)",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#45(1)(v)",
+      "bank_directions_2026-10-01#45(1)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#45(2)"
+     ],
+     "ms": 22.8
+    },
+    "t12": {
+     "top": [
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#65(4)",
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#65(9)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#5(1)(vi)"
+     ],
+     "ms": 21.4
+    },
+    "t13": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(iv)(d)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(b)",
+      "nbfc_directions_2025-12-29#38(2)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(c)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(a)",
+      "nbfc_directions_2025-12-29#38(1)(iii)",
+      "nbfc_directions_2025-12-29#38(1)(i)",
+      "nbfc_directions_2025-12-29#38(1)(ii)",
+      "nbfc_directions_2025-12-29#38",
+      "nbfc_directions_2025-12-29#45(1)(i)"
+     ],
+     "ms": 20.9
+    },
+    "t14": {
+     "top": [
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(4)(vi)"
+     ],
+     "ms": 20.9
+    },
+    "t15": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(3)(i)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(c)",
+      "nbfc_directions_2025-12-29#24(7)",
+      "nbfc_directions_2025-12-29#24(4)",
+      "nbfc_directions_2025-12-29#24(5)",
+      "nbfc_directions_2025-12-29#27(1)(iv)",
+      "nbfc_directions_2025-12-29#24(10)",
+      "nbfc_directions_2025-12-29#63(3)",
+      "nbfc_directions_2025-12-29#24(6)",
+      "nbfc_directions_2025-12-29#63(5)"
+     ],
+     "ms": 21.5
+    }
+   },
+   "hybrid": {
+    "q004": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#23(5)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#36(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#35(3)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#17(10)"
+     ],
+     "ms": 36.7
+    },
+    "q014": {
+     "top": [
+      "bank_directions_2026-10-01#15(2)",
+      "bank_directions_2026-10-01#14(2)",
+      "bank_directions_2026-10-01#24(12)(iii)",
+      "bank_directions_2026-10-01#57(4)",
+      "bank_directions_2026-10-01#32",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#24(12)(i)",
+      "bank_directions_2026-10-01#24(10)",
+      "bank_directions_2026-10-01#24(11)",
+      "bank_directions_2026-10-01#51"
+     ],
+     "ms": 34.1
+    },
+    "q015": {
+     "top": [
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#66(6)(ii)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#46(3)",
+      "bank_directions_2026-10-01#77(4)(i)"
+     ],
+     "ms": 28.4
+    },
+    "q018": {
+     "top": [
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#69(1)(vi)(a)",
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#21(6)",
+      "nbfc_directions_2025-12-29#71(5)"
+     ],
+     "ms": 31.0
+    },
+    "q019": {
+     "top": [
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#24(11)",
+      "bank_directions_2026-10-01#65(10)"
+     ],
+     "ms": 39.7
+    },
+    "q023": {
+     "top": [
+      "bank_directions_2026-10-01#18",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#73(10)",
+      "bank_directions_2026-10-01#27(3)(i)",
+      "bank_directions_2026-10-01#65(10)(ii)",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#24(1)",
+      "bank_directions_2026-10-01#6(1)",
+      "bank_directions_2026-10-01#65(10)(i)"
+     ],
+     "ms": 29.7
+    },
+    "q032": {
+     "top": [
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#38(d)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#56(j)(iii)",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#56(j)(ii)",
+      "all_directions_2016#56(j)(i)",
+      "all_directions_2016#56(j)"
+     ],
+     "ms": 41.1
+    },
+    "q034": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#61(3)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#50(6)",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#40(3)"
+     ],
+     "ms": 40.8
+    },
+    "q038": {
+     "top": [
+      "nbfc_directions_2025-12-29#21(3)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#22",
+      "nbfc_directions_2025-12-29#22(4)",
+      "nbfc_directions_2025-12-29#39",
+      "nbfc_directions_2025-12-29#22(5)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(e)",
+      "nbfc_directions_2025-12-29#42(7)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(b)",
+      "nbfc_directions_2025-12-29#51"
+     ],
+     "ms": 38.9
+    },
+    "q041": {
+     "top": [
+      "bank_directions_2026-10-01#33(7)",
+      "bank_directions_2026-10-01#46(4)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#33(1)",
+      "bank_directions_2026-10-01#33(5)",
+      "bank_directions_2026-10-01#33(3)",
+      "bank_directions_2026-10-01#5(1)(iv)(a)",
+      "bank_directions_2026-10-01#33(6)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#33(2)"
+     ],
+     "ms": 41.4
+    },
+    "q042": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#17(6)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#42(3)(v)"
+     ],
+     "ms": 34.0
+    },
+    "q045": {
+     "top": [
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#29",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#65(8)"
+     ],
+     "ms": 37.1
+    },
+    "q047": {
+     "top": [
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#27(2)(xi)",
+      "nbfc_directions_2025-12-29#69(1)(iii)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#23(5)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#42(5)(ii)",
+      "nbfc_directions_2025-12-29#23(6)(ii)",
+      "nbfc_directions_2025-12-29#23(6)(i)"
+     ],
+     "ms": 28.3
+    },
+    "q049": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#63(9)(iii)",
+      "nbfc_directions_2025-12-29#63(9)",
+      "nbfc_directions_2025-12-29#63(9)(ii)",
+      "nbfc_directions_2025-12-29#63(9)(i)",
+      "nbfc_directions_2025-12-29#63(7)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#29"
+     ],
+     "ms": 34.9
+    },
+    "q050": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#42(4)(i)",
+      "nbfc_directions_2025-12-29#63(4)",
+      "nbfc_directions_2025-12-29#71(4)(i)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#47(6)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(5)(iii)",
+      "nbfc_directions_2025-12-29#48",
+      "nbfc_directions_2025-12-29#17(2)"
+     ],
+     "ms": 34.1
+    },
+    "q051": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#69(1)(iv)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#23(6)(ii)",
+      "nbfc_directions_2025-12-29#17(2)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#34(6)",
+      "nbfc_directions_2025-12-29#28(i)"
+     ],
+     "ms": 34.0
+    },
+    "q052": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(v)"
+     ],
+     "ms": 33.9
+    },
+    "q054": {
+     "top": [
+      "all_directions_2016#54(a)",
+      "all_directions_2016#54(b)",
+      "all_directions_2016#55A",
+      "all_directions_2016#54(c)",
+      "all_directions_2016#2(b)(iii)",
+      "all_directions_2016#41(B)",
+      "all_directions_2016#3(a)(xiv)(d)",
+      "all_directions_2016#44(a)(2)",
+      "all_directions_2016#44(a)",
+      "all_directions_2016#2(b)(ii)"
+     ],
+     "ms": 30.9
+    },
+    "q056": {
+     "top": [
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#22(4)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#22(5)",
+      "bank_directions_2026-10-01#22",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#42(5)(v)"
+     ],
+     "ms": 33.5
+    },
+    "q058": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#5(1)(xviii)(d)",
+      "bank_directions_2026-10-01#74(1)(iv)",
+      "bank_directions_2026-10-01#24(13)",
+      "bank_directions_2026-10-01#23(6)(i)"
+     ],
+     "ms": 30.2
+    },
+    "t01": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#25(5)"
+     ],
+     "ms": 26.7
+    },
+    "t02": {
+     "top": [
+      "bank_directions_2026-11-27#68(3)",
+      "bank_directions_2026-11-27#50(1A)",
+      "bank_directions_2026-11-27#68(8)",
+      "bank_directions_2026-11-27#5(2)(via)",
+      "bank_directions_2026-11-27#68(4)",
+      "bank_directions_2026-11-27#68(2)",
+      "bank_directions_2026-11-27#5(2)(viib)",
+      "bank_directions_2026-11-27#68(5)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#1"
+     ],
+     "ms": 26.9
+    },
+    "t03": {
+     "top": [
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#5(2)(xv)",
+      "bank_directions_2026-10-01#5(1)(iv)(c)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#64",
+      "bank_directions_2026-10-01#5(2)(vii)"
+     ],
+     "ms": 24.0
+    },
+    "t04": {
+     "top": [
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#46(4)",
+      "nbfc_directions_2025-12-29#28(iv)",
+      "nbfc_directions_2025-12-29#46(2)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#46(5)"
+     ],
+     "ms": 24.4
+    },
+    "t05": {
+     "top": [
+      "all_directions_2016#59",
+      "all_directions_2016#64(vi)(iv)(b)",
+      "all_directions_2016#3(a)(xx)",
+      "all_directions_2016#3(a)(xix)",
+      "all_directions_2016#4(b)",
+      "all_directions_2016#3(a)(ii)",
+      "all_directions_2016#64(vi)(iv)",
+      "all_directions_2016#64(vi)(iv)(a)",
+      "all_directions_2016#3(a)(xxi)(a)",
+      "all_directions_2016#3(a)(xxi)(f)"
+     ],
+     "ms": 24.7
+    },
+    "t06": {
+     "top": [
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38",
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(c)(v)",
+      "all_directions_2016#56(f)",
+      "all_directions_2016#38(e)",
+      "all_directions_2016#38(b)(ii)",
+      "all_directions_2016#56(j)(ii)"
+     ],
+     "ms": 24.4
+    },
+    "t07": {
+     "top": [
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(4)(ii)",
+      "bank_directions_2026-10-01#6(3)(i)",
+      "bank_directions_2026-10-01#29",
+      "bank_directions_2026-10-01#65(4)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#65(10)(ii)"
+     ],
+     "ms": 22.5
+    },
+    "t08": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(1)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(a)",
+      "nbfc_directions_2025-12-29#71(2)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(a)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(d)",
+      "nbfc_directions_2025-12-29#47(3)",
+      "nbfc_directions_2025-12-29#69(1)(i)(e)",
+      "nbfc_directions_2025-12-29#47(5)(ii)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#47(5)(iii)"
+     ],
+     "ms": 24.3
+    },
+    "t09": {
+     "top": [
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#50(7)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#65(10)(i)"
+     ],
+     "ms": 27.3
+    },
+    "t10": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#17(1)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#28(4)(iv)"
+     ],
+     "ms": 24.3
+    },
+    "t11": {
+     "top": [
+      "bank_directions_2026-10-01#38",
+      "bank_directions_2026-10-01#38(1)(i)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#37(3)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#37(2)",
+      "bank_directions_2026-10-01#37",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#37(1)",
+      "bank_directions_2026-10-01#42(3)(v)"
+     ],
+     "ms": 28.4
+    },
+    "t12": {
+     "top": [
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#65(10)(i)",
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(4)",
+      "bank_directions_2026-10-01#65(9)",
+      "bank_directions_2026-10-01#65(10)(iii)"
+     ],
+     "ms": 25.9
+    },
+    "t13": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(iv)(d)",
+      "nbfc_directions_2025-12-29#38(2)",
+      "nbfc_directions_2025-12-29#38(1)(iii)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(c)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(b)",
+      "nbfc_directions_2025-12-29#38(1)(i)",
+      "nbfc_directions_2025-12-29#38",
+      "nbfc_directions_2025-12-29#38(1)(ii)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(a)",
+      "nbfc_directions_2025-12-29#45(1)(i)"
+     ],
+     "ms": 24.8
+    },
+    "t14": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(vi)"
+     ],
+     "ms": 25.4
+    },
+    "t15": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(3)(i)",
+      "nbfc_directions_2025-12-29#27(1)(iv)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(c)",
+      "nbfc_directions_2025-12-29#24(5)",
+      "nbfc_directions_2025-12-29#63(3)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(a)",
+      "nbfc_directions_2025-12-29#24(6)",
+      "nbfc_directions_2025-12-29#24(3)",
+      "nbfc_directions_2025-12-29#63(9)",
+      "nbfc_directions_2025-12-29#5(1)(viii)"
+     ],
+     "ms": 25.4
+    }
+   },
+   "hybrid-rerank": {
+    "q004": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#23(5)",
+      "bank_directions_2026-10-01#36(2)",
+      "bank_directions_2026-10-01#35(3)",
+      "bank_directions_2026-10-01#17(10)",
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#50(6)",
+      "bank_directions_2026-10-01#54",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 1257.4
+    },
+    "q014": {
+     "top": [
+      "bank_directions_2026-10-01#15(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#24(12)(iii)",
+      "bank_directions_2026-10-01#57(4)",
+      "bank_directions_2026-10-01#14(2)",
+      "bank_directions_2026-10-01#24(10)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#24(12)(i)",
+      "bank_directions_2026-10-01#24(12)(ii)",
+      "bank_directions_2026-10-01#23(3)"
+     ],
+     "ms": 2994.4
+    },
+    "q015": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#25(3)",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#66(6)(ii)",
+      "bank_directions_2026-10-01#28(4)(iv)"
+     ],
+     "ms": 1181.0
+    },
+    "q018": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#64",
+      "nbfc_directions_2025-12-29#64(3)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#64(5)",
+      "nbfc_directions_2025-12-29#23(1)(ii)",
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#71(5)",
+      "nbfc_directions_2025-12-29#28(iii)"
+     ],
+     "ms": 3155.2
+    },
+    "q019": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#6(4)(i)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#42(5)(v)"
+     ],
+     "ms": 1031.7
+    },
+    "q023": {
+     "top": [
+      "bank_directions_2026-10-01#18",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#13",
+      "bank_directions_2026-10-01#17(4)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#27(2)(vi)(c)",
+      "bank_directions_2026-10-01#42(4)(ii)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#65(10)(ii)"
+     ],
+     "ms": 970.0
+    },
+    "q032": {
+     "top": [
+      "all_directions_2016#38(d)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#56(j)(iii)",
+      "all_directions_2016#56(j)(i)",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#56(j)(ii)",
+      "all_directions_2016#56(j)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#56(h)"
+     ],
+     "ms": 1040.4
+    },
+    "q034": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#59(1)",
+      "bank_directions_2026-10-01#66(2)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#50",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#50(6)"
+     ],
+     "ms": 1222.3
+    },
+    "q038": {
+     "top": [
+      "nbfc_directions_2025-12-29#51",
+      "nbfc_directions_2025-12-29#5(2)(xv)(k)",
+      "nbfc_directions_2025-12-29#5(2)(xv)(d)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#22",
+      "nbfc_directions_2025-12-29#5(1)(xix)(e)",
+      "nbfc_directions_2025-12-29#22(5)",
+      "nbfc_directions_2025-12-29#22(4)",
+      "nbfc_directions_2025-12-29#33(5)"
+     ],
+     "ms": 876.8
+    },
+    "q041": {
+     "top": [
+      "bank_directions_2026-10-01#33(5)",
+      "bank_directions_2026-10-01#33(7)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#46(4)",
+      "bank_directions_2026-10-01#33(6)",
+      "bank_directions_2026-10-01#33(3)",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#33(1)",
+      "bank_directions_2026-10-01#33(2)",
+      "bank_directions_2026-10-01#36(4)"
+     ],
+     "ms": 708.4
+    },
+    "q042": {
+     "top": [
+      "bank_directions_2026-10-01#17(6)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#76"
+     ],
+     "ms": 1197.4
+    },
+    "q045": {
+     "top": [
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#42(5)(iii)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#29",
+      "bank_directions_2026-10-01#42(3)(iii)",
+      "bank_directions_2026-10-01#65(8)"
+     ],
+     "ms": 1357.4
+    },
+    "q047": {
+     "top": [
+      "nbfc_directions_2025-12-29#70",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#27(2)(xi)",
+      "nbfc_directions_2025-12-29#23(5)",
+      "nbfc_directions_2025-12-29#3",
+      "nbfc_directions_2025-12-29#42(5)(ii)",
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#23(6)(ii)",
+      "nbfc_directions_2025-12-29#18"
+     ],
+     "ms": 2760.8
+    },
+    "q049": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#63(9)(iii)",
+      "nbfc_directions_2025-12-29#63(4)",
+      "nbfc_directions_2025-12-29#63(9)(i)",
+      "nbfc_directions_2025-12-29#63(9)",
+      "nbfc_directions_2025-12-29#63(9)(ii)",
+      "nbfc_directions_2025-12-29#63(9)(iv)",
+      "nbfc_directions_2025-12-29#6(3)(v)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#63(7)"
+     ],
+     "ms": 2780.7
+    },
+    "q050": {
+     "top": [
+      "nbfc_directions_2025-12-29#48",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#47(6)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#71(4)(i)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#69(1)(iv)",
+      "nbfc_directions_2025-12-29#17(2)",
+      "nbfc_directions_2025-12-29#42(3)(ii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)"
+     ],
+     "ms": 1174.0
+    },
+    "q051": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#28(i)",
+      "nbfc_directions_2025-12-29#28(ii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#17(2)",
+      "nbfc_directions_2025-12-29#28(iv)",
+      "nbfc_directions_2025-12-29#23(6)(ii)",
+      "nbfc_directions_2025-12-29#55(4)"
+     ],
+     "ms": 1179.3
+    },
+    "q052": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(iii)"
+     ],
+     "ms": 707.4
+    },
+    "q054": {
+     "top": [
+      "all_directions_2016#2(b)",
+      "all_directions_2016#54(b)",
+      "all_directions_2016#2(b)(i)",
+      "all_directions_2016#41",
+      "all_directions_2016#2(b)(iii)",
+      "all_directions_2016#41(B)",
+      "all_directions_2016#54(c)",
+      "all_directions_2016#2(b)(ii)",
+      "all_directions_2016#54(a)",
+      "all_directions_2016#3(b)(vii)"
+     ],
+     "ms": 491.9
+    },
+    "q056": {
+     "top": [
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#42(5)(v)",
+      "bank_directions_2026-10-01#22",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#22(4)",
+      "bank_directions_2026-10-01#22(5)"
+     ],
+     "ms": 538.1
+    },
+    "q058": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#19",
+      "bank_directions_2026-10-01#23(6)(i)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#5(1)(xiv)",
+      "bank_directions_2026-10-01#5(1)(xiv)(c)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#38(2)"
+     ],
+     "ms": 628.5
+    },
+    "t01": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#21(7)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#61(2)",
+      "bank_directions_2026-10-01#74(2)(iv)(b)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#46(2)"
+     ],
+     "ms": 1089.1
+    },
+    "t02": {
+     "top": [
+      "bank_directions_2026-11-27#68(3)",
+      "bank_directions_2026-11-27#68(8)",
+      "bank_directions_2026-11-27#50(1A)",
+      "bank_directions_2026-11-27#68(4)",
+      "bank_directions_2026-11-27#5(2)(viia)",
+      "bank_directions_2026-11-27#68(5)",
+      "bank_directions_2026-11-27#68(2)",
+      "bank_directions_2026-11-27#5(2)(viib)",
+      "bank_directions_2026-11-27#5(2)(via)",
+      "bank_directions_2026-10-01#50(1)"
+     ],
+     "ms": 1076.6
+    },
+    "t03": {
+     "top": [
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#5(1)(iv)(c)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#5(2)(iii)",
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#57(4)"
+     ],
+     "ms": 532.7
+    },
+    "t04": {
+     "top": [
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#46(2)",
+      "nbfc_directions_2025-12-29#46(4)",
+      "nbfc_directions_2025-12-29#41(2)",
+      "nbfc_directions_2025-12-29#22(4)",
+      "nbfc_directions_2025-12-29#21(2)",
+      "nbfc_directions_2025-12-29#22(5)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#25(7)",
+      "nbfc_directions_2025-12-29#46(3)"
+     ],
+     "ms": 1136.2
+    },
+    "t05": {
+     "top": [
+      "all_directions_2016#59",
+      "all_directions_2016#4(b)",
+      "all_directions_2016#3(a)(ii)",
+      "all_directions_2016#3(a)(xx)",
+      "all_directions_2016#3(a)(xix)",
+      "all_directions_2016#64(vi)(iv)(b)",
+      "all_directions_2016#3(a)(xxi)(e)",
+      "all_directions_2016#3(a)(xxi)(a)",
+      "all_directions_2016#3(a)(xxi)(c)",
+      "all_directions_2016#3(a)(xxi)(d)"
+     ],
+     "ms": 494.7
+    },
+    "t06": {
+     "top": [
+      "all_directions_2016#38",
+      "all_directions_2016#38(e)",
+      "all_directions_2016#38(c)(v)",
+      "all_directions_2016#56(h)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#56(j)(iii)",
+      "all_directions_2016#56(j)(ii)",
+      "all_directions_2016#26",
+      "all_directions_2016#38(a)(i)"
+     ],
+     "ms": 900.1
+    },
+    "t07": {
+     "top": [
+      "bank_directions_2026-10-01#6(3)(ii)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#6(3)(i)",
+      "bank_directions_2026-10-01#6(3)(iv)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#65(9)",
+      "bank_directions_2026-10-01#65(10)(iii)"
+     ],
+     "ms": 853.8
+    },
+    "t08": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(1)",
+      "nbfc_directions_2025-12-29#71(2)",
+      "nbfc_directions_2025-12-29#47(5)(iii)",
+      "nbfc_directions_2025-12-29#42(1)",
+      "nbfc_directions_2025-12-29#47(5)(iv)",
+      "nbfc_directions_2025-12-29#47(3)",
+      "nbfc_directions_2025-12-29#47(5)(ii)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(f)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)",
+      "nbfc_directions_2025-12-29#5(1)(xix)(a)"
+     ],
+     "ms": 807.1
+    },
+    "t09": {
+     "top": [
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#22(2)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#50(7)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#5(1)(xiv)(b)",
+      "bank_directions_2026-10-01#43"
+     ],
+     "ms": 1280.3
+    },
+    "t10": {
+     "top": [
+      "bank_directions_2026-10-01#17(1)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#36(5)",
+      "bank_directions_2026-10-01#37(1)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28"
+     ],
+     "ms": 2720.5
+    },
+    "t11": {
+     "top": [
+      "bank_directions_2026-10-01#45(1)(iii)",
+      "bank_directions_2026-10-01#37(3)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#37(2)",
+      "bank_directions_2026-10-01#36(4)",
+      "bank_directions_2026-10-01#37",
+      "bank_directions_2026-10-01#37(1)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#38(2)"
+     ],
+     "ms": 523.0
+    },
+    "t12": {
+     "top": [
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(10)",
+      "bank_directions_2026-10-01#27(2)(vi)(c)",
+      "bank_directions_2026-10-01#65(4)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#5(1)(xii)"
+     ],
+     "ms": 816.1
+    },
+    "t13": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(1)(iv)(d)",
+      "nbfc_directions_2025-12-29#38(2)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(c)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(b)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(a)",
+      "nbfc_directions_2025-12-29#35(4)",
+      "nbfc_directions_2025-12-29#38(1)(iii)",
+      "nbfc_directions_2025-12-29#5(2)(iv)(c)",
+      "nbfc_directions_2025-12-29#38(1)(ii)",
+      "nbfc_directions_2025-12-29#38"
+     ],
+     "ms": 610.7
+    },
+    "t14": {
+     "top": [
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(4)(vii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(1)"
+     ],
+     "ms": 481.3
+    },
+    "t15": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(2)(vi)(c)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(a)",
+      "nbfc_directions_2025-12-29#27(3)(i)",
+      "nbfc_directions_2025-12-29#27(1)(iv)",
+      "nbfc_directions_2025-12-29#24(5)",
+      "nbfc_directions_2025-12-29#24(6)",
+      "nbfc_directions_2025-12-29#24(3)",
+      "nbfc_directions_2025-12-29#63(3)",
+      "nbfc_directions_2025-12-29#5(1)(viii)",
+      "nbfc_directions_2025-12-29#63(9)"
+     ],
+     "ms": 814.8
+    }
+   }
+  },
+  "later": {
+   "q014": [
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#50(1A)",
+    "bank_directions_2026-11-27#68(8)",
+    "bank_directions_2026-11-27#68(5)",
+    "bank_directions_2026-11-27#5(2)(viia)"
+   ],
+   "q034": [
+    "bank_directions_2026-11-27#68(6)",
+    "bank_directions_2026-11-27#68(4)",
+    "bank_directions_2026-11-27#5(2)(viia)",
+    "bank_directions_2026-11-27#68(7)",
+    "bank_directions_2026-11-27#50(1A)"
+   ],
+   "t03": [
+    "bank_directions_2026-11-27#5(2)(via)",
+    "bank_directions_2026-11-27#5(2)(viia)",
+    "bank_directions_2026-11-27#5(2)(viib)",
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#68(2)"
+   ]
+  },
+  "send": 5,
+  "chosen": "vector"
+ },
+ "final": {
+  "run_on": "2026-12-31",
+  "answered": {
+   "q061": [
+    "bank_directions_2026-10-01#28(1)"
+   ],
+   "q062": [
+    "bank_directions_2026-10-01#67"
+   ],
+   "q063": [
+    "bank_directions_2026-10-01#20(4)"
+   ],
+   "q064": [
+    "bank_directions_2026-10-01#25(6)",
+    "bank_directions_2026-10-01#25(7)"
+   ],
+   "q065": [
+    "bank_directions_2026-10-01#27(2)(iv)"
+   ],
+   "q066": [
+    "bank_directions_2026-10-01#27(2)(xii)"
+   ],
+   "q067": [
+    "bank_directions_2026-10-01#32"
+   ],
+   "q068": [
+    "bank_directions_2026-10-01#42(3)(ii)",
+    "bank_directions_2026-10-01#42(3)(iv)"
+   ],
+   "q069": [
+    "bank_directions_2026-10-01#21(2)",
+    "bank_directions_2026-10-01#22"
+   ],
+   "q070": [
+    "bank_directions_2026-10-01#65(7)"
+   ],
+   "q071": [
+    "bank_directions_2026-10-01#45(1)(v)",
+    "bank_directions_2026-10-01#45(2)"
+   ],
+   "q072": [
+    "nbfc_directions_2025-12-29#47(2)"
+   ],
+   "q073": [
+    "nbfc_directions_2025-12-29#17(1)"
+   ],
+   "q074": [
+    "nbfc_directions_2025-12-29#42(1)",
+    "nbfc_directions_2025-12-29#42(2)"
+   ],
+   "q075": [
+    "nbfc_directions_2025-12-29#27(1)(iii)"
+   ],
+   "q076": [
+    "nbfc_directions_2025-12-29#27(2)(viii)"
+   ],
+   "q077": [
+    "nbfc_directions_2025-12-29#27(2)(xiv)"
+   ],
+   "q079": [
+    "nbfc_directions_2025-12-29#28(vii)"
+   ],
+   "q080": [
+    "bank_directions_2026-10-01#28(4)(ix)",
+    "bank_directions_2026-10-01#28(4)(iii)"
+   ],
+   "q083": [
+    "bank_directions_2026-10-01#65(5)"
+   ],
+   "q084": [
+    "all_directions_2016#38(a)(iia)"
+   ],
+   "q085": [
+    "all_directions_2016#18(iii)(c)(i)"
+   ],
+   "q086": [
+    "all_directions_2016#46A"
+   ],
+   "q087": [
+    "all_directions_2016#11A"
+   ],
+   "q088": [
+    "all_directions_2016#10(e)"
+   ]
+  },
+  "future": {
+   "q089": [
+    "bank_directions_2026-11-27#68(9)(iii)"
+   ],
+   "q090": [
+    "bank_directions_2026-11-27#68(7)"
+   ],
+   "q091": [
+    "bank_directions_2026-11-27#5(2)(viia)"
+   ],
+   "q092": [
+    "bank_directions_2026-11-27#68(3)"
+   ],
+   "q093": [
+    "bank_directions_2026-11-27#50(1A)"
+   ]
+  },
+  "results": {
+   "bm25": {
+    "q061": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#74(1)(iii)",
+      "bank_directions_2026-10-01#74(1)(ii)"
+     ],
+     "ms": 14.3
+    },
+    "q062": {
+     "top": [
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#19",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#74(1)(ii)"
+     ],
+     "ms": 10.3
+    },
+    "q063": {
+     "top": [
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#20(1)",
+      "bank_directions_2026-10-01#10(2)",
+      "bank_directions_2026-10-01#8",
+      "bank_directions_2026-10-01#41(1)"
+     ],
+     "ms": 9.5
+    },
+    "q064": {
+     "top": [
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#25(6)",
+      "bank_directions_2026-10-01#25(8)",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#25(2)"
+     ],
+     "ms": 11.3
+    },
+    "q065": {
+     "top": [
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#27(2)(ii)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#42(7)"
+     ],
+     "ms": 15.4
+    },
+    "q066": {
+     "top": [
+      "bank_directions_2026-10-01#27(2)(ii)",
+      "bank_directions_2026-10-01#27(2)(xiii)",
+      "bank_directions_2026-10-01#27(2)(xi)",
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#5(1)(xii)"
+     ],
+     "ms": 9.6
+    },
+    "q067": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#31(2)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(1)"
+     ],
+     "ms": 16.3
+    },
+    "q068": {
+     "top": [
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#49(2)",
+      "bank_directions_2026-10-01#74(1)(ii)",
+      "bank_directions_2026-10-01#66(1)"
+     ],
+     "ms": 13.0
+    },
+    "q069": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(ii)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#74(1)(iii)",
+      "bank_directions_2026-10-01#4(3)",
+      "bank_directions_2026-10-01#21(5)"
+     ],
+     "ms": 14.5
+    },
+    "q070": {
+     "top": [
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#65(3)",
+      "bank_directions_2026-10-01#29"
+     ],
+     "ms": 12.8
+    },
+    "q071": {
+     "top": [
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#45",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#5(1)(xiv)(d)",
+      "bank_directions_2026-10-01#28(3)"
+     ],
+     "ms": 7.8
+    },
+    "q072": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#54(4)",
+      "nbfc_directions_2025-12-29#69(1)(iii)"
+     ],
+     "ms": 14.2
+    },
+    "q073": {
+     "top": [
+      "nbfc_directions_2025-12-29#17(1)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#28(ii)",
+      "nbfc_directions_2025-12-29#69(2)(i)(b)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(d)"
+     ],
+     "ms": 7.7
+    },
+    "q074": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(1)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#20(1)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#10(2)"
+     ],
+     "ms": 10.3
+    },
+    "q075": {
+     "top": [
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#54(4)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#59(3)"
+     ],
+     "ms": 11.3
+    },
+    "q076": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(2)(viii)",
+      "nbfc_directions_2025-12-29#27(2)(ix)",
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#27(2)(vi)(c)",
+      "nbfc_directions_2025-12-29#42(3)(iv)"
+     ],
+     "ms": 12.3
+    },
+    "q077": {
+     "top": [
+      "nbfc_directions_2025-12-29#69(1)(ii)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#69(1)(iii)",
+      "nbfc_directions_2025-12-29#27(2)(ii)"
+     ],
+     "ms": 9.1
+    },
+    "q078": {
+     "top": [
+      "nbfc_directions_2025-12-29#55(1)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#19",
+      "nbfc_directions_2025-12-29#20(2)",
+      "nbfc_directions_2025-12-29#5(1)(xviii)(d)"
+     ],
+     "ms": 7.7
+    },
+    "q079": {
+     "top": [
+      "nbfc_directions_2025-12-29#40(3)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#25(3)",
+      "nbfc_directions_2025-12-29#69(1)(ii)"
+     ],
+     "ms": 8.1
+    },
+    "q080": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(v)"
+     ],
+     "ms": 8.8
+    },
+    "q081": {
+     "top": [
+      "nbfc_directions_2025-12-29#8",
+      "nbfc_directions_2025-12-29#5(2)(xii)(a)",
+      "nbfc_directions_2025-12-29#5(1)(xi)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#33(5)"
+     ],
+     "ms": 7.9
+    },
+    "q082": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(2)(xiii)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#3",
+      "nbfc_directions_2025-12-29#44(5)",
+      "nbfc_directions_2025-12-29#1"
+     ],
+     "ms": 7.0
+    },
+    "q083": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(9)",
+      "bank_directions_2026-10-01#65(3)",
+      "bank_directions_2026-10-01#3",
+      "bank_directions_2026-10-01#76"
+     ],
+     "ms": 12.6
+    },
+    "q084": {
+     "top": [
+      "all_directions_2016#57(a)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#3(b)(xv)"
+     ],
+     "ms": 6.8
+    },
+    "q085": {
+     "top": [
+      "all_directions_2016#18(iii)(a)(iv)",
+      "all_directions_2016#18(iii)(c)(i)",
+      "all_directions_2016#18(iii)(a)(i)",
+      "all_directions_2016#30(d)",
+      "all_directions_2016#38(b)(i)"
+     ],
+     "ms": 5.5
+    },
+    "q086": {
+     "top": [
+      "all_directions_2016#46A",
+      "all_directions_2016#54(c)",
+      "all_directions_2016#44(a)(1)",
+      "all_directions_2016#23(iii)",
+      "all_directions_2016#23(i)"
+     ],
+     "ms": 7.9
+    },
+    "q087": {
+     "top": [
+      "all_directions_2016#3(a)(xii)",
+      "all_directions_2016#4(c)",
+      "all_directions_2016#3(a)(vi)",
+      "all_directions_2016#5A(a)",
+      "all_directions_2016#3(a)(vii)"
+     ],
+     "ms": 8.8
+    },
+    "q088": {
+     "top": [
+      "all_directions_2016#57(a)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#10(f)",
+      "all_directions_2016#3(b)(xv)",
+      "all_directions_2016#55(b)"
+     ],
+     "ms": 11.8
+    },
+    "q089": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#46(2)"
+     ],
+     "ms": 15.8
+    },
+    "q090": {
+     "top": [
+      "bank_directions_2026-10-01#21(7)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#21(3)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#24(9)"
+     ],
+     "ms": 15.8
+    },
+    "q091": {
+     "top": [
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#55",
+      "bank_directions_2026-10-01#5(2)(xvii)(c)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 14.1
+    },
+    "q092": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#24(13)",
+      "bank_directions_2026-10-01#24(2)"
+     ],
+     "ms": 12.6
+    },
+    "q093": {
+     "top": [
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#74(2)(ii)(b)"
+     ],
+     "ms": 12.8
+    },
+    "q094": {
+     "top": [
+      "bank_directions_2026-10-01#74(1)(vi)(a)",
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#72",
+      "bank_directions_2026-10-01#5(2)(vii)"
+     ],
+     "ms": 13.3
+    },
+    "q095": {
+     "top": [
+      "bank_directions_2026-10-01#47(1)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#38(1)(i)"
+     ],
+     "ms": 8.8
+    },
+    "q096": {
+     "top": [
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#66(1)"
+     ],
+     "ms": 12.6
+    },
+    "q097": {
+     "top": [
+      "bank_directions_2026-10-01#25(3)",
+      "bank_directions_2026-10-01#49(1)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#28(3)"
+     ],
+     "ms": 10.7
+    },
+    "q098": {
+     "top": [
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#33(5)",
+      "nbfc_directions_2025-12-29#62"
+     ],
+     "ms": 12.2
+    },
+    "q099": {
+     "top": [
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#33(7)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#27(1)(vii)",
+      "nbfc_directions_2025-12-29#33(5)"
+     ],
+     "ms": 9.0
+    },
+    "q100": {
+     "top": [
+      "nbfc_directions_2025-12-29#24(2)",
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#21(3)",
+      "nbfc_directions_2025-12-29#10(3)",
+      "nbfc_directions_2025-12-29#32"
+     ],
+     "ms": 11.1
+    }
+   },
+   "vector": {
+    "q061": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(3)"
+     ],
+     "ms": 33.5
+    },
+    "q062": {
+     "top": [
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#69",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#42(5)(i)"
+     ],
+     "ms": 30.9
+    },
+    "q063": {
+     "top": [
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#20(4)",
+      "bank_directions_2026-10-01#20(3)",
+      "bank_directions_2026-10-01#20(1)",
+      "bank_directions_2026-10-01#21(6)"
+     ],
+     "ms": 30.1
+    },
+    "q064": {
+     "top": [
+      "bank_directions_2026-10-01#25(6)",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#25(3)"
+     ],
+     "ms": 39.9
+    },
+    "q065": {
+     "top": [
+      "bank_directions_2026-10-01#6(4)(i)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#18",
+      "bank_directions_2026-10-01#6(1)"
+     ],
+     "ms": 36.3
+    },
+    "q066": {
+     "top": [
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#24(6)",
+      "bank_directions_2026-10-01#24(10)",
+      "bank_directions_2026-10-01#24(4)",
+      "bank_directions_2026-10-01#24(13)"
+     ],
+     "ms": 28.9
+    },
+    "q067": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(vi)"
+     ],
+     "ms": 35.4
+    },
+    "q068": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#6(3)(iii)"
+     ],
+     "ms": 92.3
+    },
+    "q069": {
+     "top": [
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#38(1)(iii)",
+      "bank_directions_2026-10-01#42(3)(vii)",
+      "bank_directions_2026-10-01#74(2)(i)(b)"
+     ],
+     "ms": 52.7
+    },
+    "q070": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#65(7)"
+     ],
+     "ms": 28.6
+    },
+    "q071": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#64",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#74(2)(i)(b)"
+     ],
+     "ms": 26.8
+    },
+    "q072": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(2)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#28(iii)",
+      "nbfc_directions_2025-12-29#69(2)(ii)(b)",
+      "nbfc_directions_2025-12-29#25(6)"
+     ],
+     "ms": 33.0
+    },
+    "q073": {
+     "top": [
+      "nbfc_directions_2025-12-29#38(1)(iii)",
+      "nbfc_directions_2025-12-29#38(1)(ii)",
+      "nbfc_directions_2025-12-29#38(1)(i)",
+      "nbfc_directions_2025-12-29#38(2)",
+      "nbfc_directions_2025-12-29#46(2)"
+     ],
+     "ms": 20.5
+    },
+    "q074": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#42(1)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#63(7)",
+      "nbfc_directions_2025-12-29#42(5)(v)"
+     ],
+     "ms": 23.7
+    },
+    "q075": {
+     "top": [
+      "nbfc_directions_2025-12-29#6(1)",
+      "nbfc_directions_2025-12-29#24(10)",
+      "nbfc_directions_2025-12-29#24(9)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#6(3)(v)"
+     ],
+     "ms": 25.5
+    },
+    "q076": {
+     "top": [
+      "nbfc_directions_2025-12-29#25(6)",
+      "nbfc_directions_2025-12-29#27(2)(ix)",
+      "nbfc_directions_2025-12-29#27(2)(viii)",
+      "nbfc_directions_2025-12-29#24(6)",
+      "nbfc_directions_2025-12-29#25(2)"
+     ],
+     "ms": 27.9
+    },
+    "q077": {
+     "top": [
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#24(9)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#28(vi)"
+     ],
+     "ms": 22.9
+    },
+    "q078": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#64(6)(ii)",
+      "nbfc_directions_2025-12-29#25(6)",
+      "nbfc_directions_2025-12-29#18"
+     ],
+     "ms": 22.0
+    },
+    "q079": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#28(iv)",
+      "nbfc_directions_2025-12-29#28(v)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#28(viii)"
+     ],
+     "ms": 26.3
+    },
+    "q080": {
+     "top": [
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(viii)"
+     ],
+     "ms": 25.6
+    },
+    "q081": {
+     "top": [
+      "nbfc_directions_2025-12-29#6(1)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#6(3)(v)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#63(9)(iv)"
+     ],
+     "ms": 26.5
+    },
+    "q082": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(2)(xiii)",
+      "nbfc_directions_2025-12-29#52",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#55(3)",
+      "nbfc_directions_2025-12-29#32"
+     ],
+     "ms": 21.5
+    },
+    "q083": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(10)(iv)"
+     ],
+     "ms": 26.2
+    },
+    "q084": {
+     "top": [
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(a)(ii)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#56(j)(iv)"
+     ],
+     "ms": 23.9
+    },
+    "q085": {
+     "top": [
+      "all_directions_2016#18(iii)(c)(i)",
+      "all_directions_2016#18(iii)(b)(vi)(c)",
+      "all_directions_2016#18(iii)(a)(iv)",
+      "all_directions_2016#18(iii)(b)(vi)(d)",
+      "all_directions_2016#18(iii)(b)(ii)"
+     ],
+     "ms": 22.2
+    },
+    "q086": {
+     "top": [
+      "all_directions_2016#46A",
+      "all_directions_2016#23",
+      "all_directions_2016#23(c)",
+      "all_directions_2016#11",
+      "all_directions_2016#13(b)"
+     ],
+     "ms": 25.6
+    },
+    "q087": {
+     "top": [
+      "all_directions_2016#24(g)",
+      "all_directions_2016#24(f)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#3(a)(xii)",
+      "all_directions_2016#38(b)(i)"
+     ],
+     "ms": 24.6
+    },
+    "q088": {
+     "top": [
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#11",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(a)(i)"
+     ],
+     "ms": 29.8
+    },
+    "q089": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#57(9)",
+      "bank_directions_2026-10-01#67"
+     ],
+     "ms": 37.5
+    },
+    "q090": {
+     "top": [
+      "bank_directions_2026-10-01#54",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#57(9)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#75(2)"
+     ],
+     "ms": 36.2
+    },
+    "q091": {
+     "top": [
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#5(1)(xviii)",
+      "bank_directions_2026-10-01#22(4)"
+     ],
+     "ms": 36.8
+    },
+    "q092": {
+     "top": [
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#57(9)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#28(4)(v)"
+     ],
+     "ms": 27.6
+    },
+    "q093": {
+     "top": [
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#28(4)(vi)"
+     ],
+     "ms": 28.7
+    },
+    "q094": {
+     "top": [
+      "bank_directions_2026-10-01#66(6)(ii)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#66(6)",
+      "bank_directions_2026-10-01#66(6)(i)"
+     ],
+     "ms": 27.4
+    },
+    "q095": {
+     "top": [
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#69",
+      "bank_directions_2026-10-01#49(2)",
+      "bank_directions_2026-10-01#66(1)"
+     ],
+     "ms": 56.2
+    },
+    "q096": {
+     "top": [
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#23(6)(v)"
+     ],
+     "ms": 32.4
+    },
+    "q097": {
+     "top": [
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#42(2)",
+      "bank_directions_2026-10-01#21(6)"
+     ],
+     "ms": 36.4
+    },
+    "q098": {
+     "top": [
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#63(5)",
+      "nbfc_directions_2025-12-29#73"
+     ],
+     "ms": 28.9
+    },
+    "q099": {
+     "top": [
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#22",
+      "nbfc_directions_2025-12-29#29"
+     ],
+     "ms": 25.1
+    },
+    "q100": {
+     "top": [
+      "nbfc_directions_2025-12-29#64(2)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#64(6)",
+      "nbfc_directions_2025-12-29#64(6)(i)",
+      "nbfc_directions_2025-12-29#64"
+     ],
+     "ms": 30.1
+    }
+   },
+   "hybrid": {
+    "q061": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#21(5)",
+      "bank_directions_2026-10-01#28(4)(iv)"
+     ],
+     "ms": 42.8
+    },
+    "q062": {
+     "top": [
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#78(1)",
+      "bank_directions_2026-10-01#74(2)(ii)(b)"
+     ],
+     "ms": 39.1
+    },
+    "q063": {
+     "top": [
+      "bank_directions_2026-10-01#20(1)",
+      "bank_directions_2026-10-01#8",
+      "bank_directions_2026-10-01#42(1)",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#10(2)"
+     ],
+     "ms": 36.1
+    },
+    "q064": {
+     "top": [
+      "bank_directions_2026-10-01#25(6)",
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#25(8)"
+     ],
+     "ms": 48.6
+    },
+    "q065": {
+     "top": [
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(4)(i)",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#68"
+     ],
+     "ms": 49.1
+    },
+    "q066": {
+     "top": [
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#76",
+      "bank_directions_2026-10-01#27(2)(xi)",
+      "bank_directions_2026-10-01#27(2)(xii)",
+      "bank_directions_2026-10-01#24(5)"
+     ],
+     "ms": 36.5
+    },
+    "q067": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(v)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ii)"
+     ],
+     "ms": 47.8
+    },
+    "q068": {
+     "top": [
+      "bank_directions_2026-10-01#42(7)",
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#42(5)(i)",
+      "bank_directions_2026-10-01#42(6)"
+     ],
+     "ms": 55.2
+    },
+    "q069": {
+     "top": [
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#74(1)(iii)",
+      "bank_directions_2026-10-01#74(2)(i)(b)"
+     ],
+     "ms": 54.9
+    },
+    "q070": {
+     "top": [
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#65(10)(iv)"
+     ],
+     "ms": 35.9
+    },
+    "q071": {
+     "top": [
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#64",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#45(1)(iii)"
+     ],
+     "ms": 33.6
+    },
+    "q072": {
+     "top": [
+      "nbfc_directions_2025-12-29#48",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#33(5)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#33(7)"
+     ],
+     "ms": 37.8
+    },
+    "q073": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(ii)",
+      "nbfc_directions_2025-12-29#28(i)",
+      "nbfc_directions_2025-12-29#28(viii)",
+      "nbfc_directions_2025-12-29#45(1)(iii)",
+      "nbfc_directions_2025-12-29#28(vi)"
+     ],
+     "ms": 26.0
+    },
+    "q074": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(1)",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#63(7)",
+      "nbfc_directions_2025-12-29#42(5)(v)",
+      "nbfc_directions_2025-12-29#20(4)"
+     ],
+     "ms": 29.3
+    },
+    "q075": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#42(3)(i)",
+      "nbfc_directions_2025-12-29#42(5)(i)",
+      "nbfc_directions_2025-12-29#24(2)",
+      "nbfc_directions_2025-12-29#24(6)"
+     ],
+     "ms": 33.2
+    },
+    "q076": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(2)(viii)",
+      "nbfc_directions_2025-12-29#27(2)(ix)",
+      "nbfc_directions_2025-12-29#25(6)",
+      "nbfc_directions_2025-12-29#25(2)",
+      "nbfc_directions_2025-12-29#42(3)(v)"
+     ],
+     "ms": 34.7
+    },
+    "q077": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#24(9)",
+      "nbfc_directions_2025-12-29#24(2)",
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#23(6)(v)"
+     ],
+     "ms": 28.7
+    },
+    "q078": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(iii)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#17(2)",
+      "nbfc_directions_2025-12-29#38(1)(iii)"
+     ],
+     "ms": 25.7
+    },
+    "q079": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#40(3)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#40(2)"
+     ],
+     "ms": 34.1
+    },
+    "q080": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(iv)",
+      "bank_directions_2026-10-01#68"
+     ],
+     "ms": 35.6
+    },
+    "q081": {
+     "top": [
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#63(9)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#17(6)"
+     ],
+     "ms": 32.5
+    },
+    "q082": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(2)(xiii)",
+      "nbfc_directions_2025-12-29#42(4)(i)",
+      "nbfc_directions_2025-12-29#32",
+      "nbfc_directions_2025-12-29#47(2)",
+      "nbfc_directions_2025-12-29#5(1)(iv)(a)"
+     ],
+     "ms": 24.1
+    },
+    "q083": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(9)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(6)"
+     ],
+     "ms": 33.3
+    },
+    "q084": {
+     "top": [
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(a)(ii)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#38(b)(i)"
+     ],
+     "ms": 30.3
+    },
+    "q085": {
+     "top": [
+      "all_directions_2016#18(iii)(c)(i)",
+      "all_directions_2016#18(iii)(a)(iv)",
+      "all_directions_2016#18(iii)(a)(i)",
+      "all_directions_2016#18(iii)(b)(ii)",
+      "all_directions_2016#38(b)(i)"
+     ],
+     "ms": 27.3
+    },
+    "q086": {
+     "top": [
+      "all_directions_2016#46A",
+      "all_directions_2016#23(iii)",
+      "all_directions_2016#23(i)",
+      "all_directions_2016#23",
+      "all_directions_2016#23(ii)"
+     ],
+     "ms": 29.8
+    },
+    "q087": {
+     "top": [
+      "all_directions_2016#3(a)(xii)",
+      "all_directions_2016#24(a)",
+      "all_directions_2016#3(a)(vi)",
+      "all_directions_2016#5A(a)",
+      "all_directions_2016#3(a)(viii)"
+     ],
+     "ms": 32.0
+    },
+    "q088": {
+     "top": [
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#10(e)",
+      "all_directions_2016#56(j)(iv)",
+      "all_directions_2016#8(a)(iv)"
+     ],
+     "ms": 40.3
+    },
+    "q089": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#77(4)(i)",
+      "bank_directions_2026-10-01#73(1)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#75(1)"
+     ],
+     "ms": 47.4
+    },
+    "q090": {
+     "top": [
+      "bank_directions_2026-10-01#21(3)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#74(2)(i)(c)",
+      "bank_directions_2026-10-01#21(7)",
+      "bank_directions_2026-10-01#17(2)"
+     ],
+     "ms": 52.9
+    },
+    "q091": {
+     "top": [
+      "bank_directions_2026-10-01#55",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#21(6)",
+      "bank_directions_2026-10-01#5(1)(xviii)",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 38.4
+    },
+    "q092": {
+     "top": [
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#77(4)(i)"
+     ],
+     "ms": 34.9
+    },
+    "q093": {
+     "top": [
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#28(4)(vi)"
+     ],
+     "ms": 38.5
+    },
+    "q094": {
+     "top": [
+      "bank_directions_2026-10-01#46(2)",
+      "bank_directions_2026-10-01#75(1)",
+      "bank_directions_2026-10-01#66(2)",
+      "bank_directions_2026-10-01#66(3)",
+      "bank_directions_2026-10-01#66(6)(ii)"
+     ],
+     "ms": 29.7
+    },
+    "q095": {
+     "top": [
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#66(1)",
+      "bank_directions_2026-10-01#49(2)",
+      "bank_directions_2026-10-01#38(1)(ii)",
+      "bank_directions_2026-10-01#49(1)"
+     ],
+     "ms": 28.2
+    },
+    "q096": {
+     "top": [
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#42(3)(v)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#48(1)"
+     ],
+     "ms": 35.5
+    },
+    "q097": {
+     "top": [
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#25(3)",
+      "bank_directions_2026-10-01#74(2)(i)(b)",
+      "bank_directions_2026-10-01#28(4)(iv)"
+     ],
+     "ms": 32.7
+    },
+    "q098": {
+     "top": [
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#42(7)",
+      "nbfc_directions_2025-12-29#33(5)",
+      "nbfc_directions_2025-12-29#42(6)"
+     ],
+     "ms": 29.8
+    },
+    "q099": {
+     "top": [
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#18"
+     ],
+     "ms": 26.5
+    },
+    "q100": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(iv)",
+      "nbfc_directions_2025-12-29#50",
+      "nbfc_directions_2025-12-29#64(1)",
+      "nbfc_directions_2025-12-29#65",
+      "nbfc_directions_2025-12-29#42(5)(i)"
+     ],
+     "ms": 31.4
+    }
+   },
+   "hybrid-rerank": {
+    "q061": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(1)",
+      "bank_directions_2026-10-01#25(6)",
+      "bank_directions_2026-10-01#21(5)"
+     ],
+     "ms": 1828.9
+    },
+    "q062": {
+     "top": [
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#69",
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#75(2)",
+      "bank_directions_2026-10-01#50(1)"
+     ],
+     "ms": 581.0
+    },
+    "q063": {
+     "top": [
+      "bank_directions_2026-10-01#41(2)",
+      "bank_directions_2026-10-01#20(1)",
+      "bank_directions_2026-10-01#22(4)",
+      "bank_directions_2026-10-01#20(4)",
+      "bank_directions_2026-10-01#20(3)"
+     ],
+     "ms": 638.9
+    },
+    "q064": {
+     "top": [
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#25(4)",
+      "bank_directions_2026-10-01#25(6)",
+      "bank_directions_2026-10-01#25(5)",
+      "bank_directions_2026-10-01#25(3)"
+     ],
+     "ms": 3559.5
+    },
+    "q065": {
+     "top": [
+      "bank_directions_2026-10-01#24(9)",
+      "bank_directions_2026-10-01#24(2)",
+      "bank_directions_2026-10-01#42(3)(i)",
+      "bank_directions_2026-10-01#6(4)(i)",
+      "bank_directions_2026-10-01#27(2)(ii)"
+     ],
+     "ms": 1000.5
+    },
+    "q066": {
+     "top": [
+      "bank_directions_2026-10-01#27(2)(xii)",
+      "bank_directions_2026-10-01#42(5)(ii)",
+      "bank_directions_2026-10-01#24(5)",
+      "bank_directions_2026-10-01#27(2)(vi)(a)",
+      "bank_directions_2026-10-01#42(3)(vi)"
+     ],
+     "ms": 3826.1
+    },
+    "q067": {
+     "top": [
+      "bank_directions_2026-10-01#32",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#28"
+     ],
+     "ms": 1464.1
+    },
+    "q068": {
+     "top": [
+      "bank_directions_2026-10-01#42(3)(ii)",
+      "bank_directions_2026-10-01#6(3)(iii)",
+      "bank_directions_2026-10-01#42(3)(iv)",
+      "bank_directions_2026-10-01#42(6)",
+      "bank_directions_2026-10-01#42(3)(iii)"
+     ],
+     "ms": 1541.3
+    },
+    "q069": {
+     "top": [
+      "bank_directions_2026-10-01#21(2)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#4(3)",
+      "bank_directions_2026-10-01#28(4)(iii)",
+      "bank_directions_2026-10-01#74(2)(i)(b)"
+     ],
+     "ms": 4064.6
+    },
+    "q070": {
+     "top": [
+      "bank_directions_2026-10-01#65(7)",
+      "bank_directions_2026-10-01#5(1)(xii)",
+      "bank_directions_2026-10-01#65(10)(iv)",
+      "bank_directions_2026-10-01#65(10)(iii)",
+      "bank_directions_2026-10-01#65(9)"
+     ],
+     "ms": 3306.7
+    },
+    "q071": {
+     "top": [
+      "bank_directions_2026-10-01#45(1)(v)",
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#45(1)(iii)",
+      "bank_directions_2026-10-01#64",
+      "bank_directions_2026-10-01#28(4)(ix)"
+     ],
+     "ms": 1163.1
+    },
+    "q072": {
+     "top": [
+      "nbfc_directions_2025-12-29#47(2)",
+      "nbfc_directions_2025-12-29#48",
+      "nbfc_directions_2025-12-29#28(iii)",
+      "nbfc_directions_2025-12-29#22(2)",
+      "nbfc_directions_2025-12-29#43"
+     ],
+     "ms": 1339.7
+    },
+    "q073": {
+     "top": [
+      "nbfc_directions_2025-12-29#30",
+      "nbfc_directions_2025-12-29#17(1)",
+      "nbfc_directions_2025-12-29#33(6)",
+      "nbfc_directions_2025-12-29#33(3)",
+      "nbfc_directions_2025-12-29#33(1)"
+     ],
+     "ms": 400.8
+    },
+    "q074": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#42(1)",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#63(7)",
+      "nbfc_directions_2025-12-29#42(5)(v)"
+     ],
+     "ms": 837.3
+    },
+    "q075": {
+     "top": [
+      "nbfc_directions_2025-12-29#42(3)(vi)",
+      "nbfc_directions_2025-12-29#23(6)(v)",
+      "nbfc_directions_2025-12-29#6(1)",
+      "nbfc_directions_2025-12-29#42(4)(i)",
+      "nbfc_directions_2025-12-29#42(3)(i)"
+     ],
+     "ms": 3297.5
+    },
+    "q076": {
+     "top": [
+      "nbfc_directions_2025-12-29#27(2)(ix)",
+      "nbfc_directions_2025-12-29#25(4)",
+      "nbfc_directions_2025-12-29#25(6)",
+      "nbfc_directions_2025-12-29#25(1)",
+      "nbfc_directions_2025-12-29#25(2)"
+     ],
+     "ms": 3146.3
+    },
+    "q077": {
+     "top": [
+      "nbfc_directions_2025-12-29#29",
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#25(8)",
+      "nbfc_directions_2025-12-29#23(6)(v)"
+     ],
+     "ms": 2741.0
+    },
+    "q078": {
+     "top": [
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#42(2)",
+      "nbfc_directions_2025-12-29#19",
+      "nbfc_directions_2025-12-29#28(iii)"
+     ],
+     "ms": 1112.7
+    },
+    "q079": {
+     "top": [
+      "nbfc_directions_2025-12-29#28(iv)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#28(vi)",
+      "nbfc_directions_2025-12-29#25(3)",
+      "nbfc_directions_2025-12-29#28(ii)"
+     ],
+     "ms": 1156.3
+    },
+    "q080": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#28(4)(i)",
+      "bank_directions_2026-10-01#28(4)(ii)",
+      "bank_directions_2026-10-01#28(4)(iii)"
+     ],
+     "ms": 545.9
+    },
+    "q081": {
+     "top": [
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#17(6)",
+      "nbfc_directions_2025-12-29#5(1)(xii)",
+      "nbfc_directions_2025-12-29#28(vii)",
+      "nbfc_directions_2025-12-29#28(vi)"
+     ],
+     "ms": 820.8
+    },
+    "q082": {
+     "top": [
+      "nbfc_directions_2025-12-29#5(2)(xiii)",
+      "nbfc_directions_2025-12-29#3",
+      "nbfc_directions_2025-12-29#32",
+      "nbfc_directions_2025-12-29#5(1)(iv)(a)",
+      "nbfc_directions_2025-12-29#47(2)"
+     ],
+     "ms": 1085.6
+    },
+    "q083": {
+     "top": [
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#65(6)",
+      "bank_directions_2026-10-01#65(8)",
+      "bank_directions_2026-10-01#65(2)",
+      "bank_directions_2026-10-01#65(10)"
+     ],
+     "ms": 845.6
+    },
+    "q084": {
+     "top": [
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(a)(i)",
+      "all_directions_2016#38(b)(i)",
+      "all_directions_2016#38(a)(ii)",
+      "all_directions_2016#38(c)(iii)"
+     ],
+     "ms": 2325.9
+    },
+    "q085": {
+     "top": [
+      "all_directions_2016#18(iii)(c)(i)",
+      "all_directions_2016#18(iii)(a)(iv)",
+      "all_directions_2016#18(iii)(a)(i)",
+      "all_directions_2016#18(iii)(b)(ii)",
+      "all_directions_2016#18(iii)(b)(vi)(c)"
+     ],
+     "ms": 781.6
+    },
+    "q086": {
+     "top": [
+      "all_directions_2016#46A",
+      "all_directions_2016#23",
+      "all_directions_2016#23(a)",
+      "all_directions_2016#23(ii)",
+      "all_directions_2016#23(i)"
+     ],
+     "ms": 1165.0
+    },
+    "q087": {
+     "top": [
+      "all_directions_2016#24(f)",
+      "all_directions_2016#24(g)",
+      "all_directions_2016#24(h)",
+      "all_directions_2016#24(a)",
+      "all_directions_2016#24(b)"
+     ],
+     "ms": 1092.1
+    },
+    "q088": {
+     "top": [
+      "all_directions_2016#10(e)",
+      "all_directions_2016#38(a)(iia)",
+      "all_directions_2016#38(c)(iii)",
+      "all_directions_2016#5(c)",
+      "all_directions_2016#11"
+     ],
+     "ms": 1106.6
+    },
+    "q089": {
+     "top": [
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(2)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#5(2)(vii)"
+     ],
+     "ms": 1432.7
+    },
+    "q090": {
+     "top": [
+      "bank_directions_2026-10-01#21(7)",
+      "bank_directions_2026-10-01#17(2)",
+      "bank_directions_2026-10-01#21(3)",
+      "bank_directions_2026-10-01#57(3)",
+      "bank_directions_2026-10-01#50(7)"
+     ],
+     "ms": 824.3
+    },
+    "q091": {
+     "top": [
+      "bank_directions_2026-10-01#55",
+      "bank_directions_2026-10-01#28(4)(viii)",
+      "bank_directions_2026-10-01#68",
+      "bank_directions_2026-10-01#28(4)(ix)",
+      "bank_directions_2026-10-01#28(4)(iv)"
+     ],
+     "ms": 653.2
+    },
+    "q092": {
+     "top": [
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#67",
+      "bank_directions_2026-10-01#27(2)(ix)",
+      "bank_directions_2026-10-01#28(4)(vi)",
+      "bank_directions_2026-10-01#27(2)(viii)"
+     ],
+     "ms": 1265.2
+    },
+    "q093": {
+     "top": [
+      "bank_directions_2026-10-01#51",
+      "bank_directions_2026-10-01#50(2)",
+      "bank_directions_2026-10-01#50(1)",
+      "bank_directions_2026-10-01#74(2)(ii)(b)",
+      "bank_directions_2026-10-01#42(1)"
+     ],
+     "ms": 1492.2
+    },
+    "q094": {
+     "top": [
+      "bank_directions_2026-10-01#66(2)",
+      "bank_directions_2026-10-01#49(1)",
+      "bank_directions_2026-10-01#65(5)",
+      "bank_directions_2026-10-01#25(7)",
+      "bank_directions_2026-10-01#43"
+     ],
+     "ms": 1205.9
+    },
+    "q095": {
+     "top": [
+      "bank_directions_2026-10-01#5(2)(vii)",
+      "bank_directions_2026-10-01#63(4)(iii)",
+      "bank_directions_2026-10-01#5(1)(xix)",
+      "bank_directions_2026-10-01#5(1)(iv)(a)",
+      "bank_directions_2026-10-01#66(6)(ii)"
+     ],
+     "ms": 4047.0
+    },
+    "q096": {
+     "top": [
+      "bank_directions_2026-10-01#43",
+      "bank_directions_2026-10-01#23(6)(ii)",
+      "bank_directions_2026-10-01#48(1)",
+      "bank_directions_2026-10-01#23(6)(iv)",
+      "bank_directions_2026-10-01#23(6)(v)"
+     ],
+     "ms": 3288.0
+    },
+    "q097": {
+     "top": [
+      "bank_directions_2026-10-01#25(3)",
+      "bank_directions_2026-10-01#27(2)(ii)",
+      "bank_directions_2026-10-01#28(3)",
+      "bank_directions_2026-10-01#40(3)",
+      "bank_directions_2026-10-01#21(6)"
+     ],
+     "ms": 511.8
+    },
+    "q098": {
+     "top": [
+      "nbfc_directions_2025-12-29#54(3)",
+      "nbfc_directions_2025-12-29#73",
+      "nbfc_directions_2025-12-29#42(6)",
+      "nbfc_directions_2025-12-29#69(2)(ii)(b)",
+      "nbfc_directions_2025-12-29#43"
+     ],
+     "ms": 1255.9
+    },
+    "q099": {
+     "top": [
+      "nbfc_directions_2025-12-29#25(7)",
+      "nbfc_directions_2025-12-29#21(5)",
+      "nbfc_directions_2025-12-29#18",
+      "nbfc_directions_2025-12-29#43",
+      "nbfc_directions_2025-12-29#22"
+     ],
+     "ms": 1317.3
+    },
+    "q100": {
+     "top": [
+      "nbfc_directions_2025-12-29#64(3)",
+      "nbfc_directions_2025-12-29#64(2)",
+      "nbfc_directions_2025-12-29#64(6)(i)",
+      "nbfc_directions_2025-12-29#64(6)(ii)",
+      "nbfc_directions_2025-12-29#64(6)"
+     ],
+     "ms": 669.6
+    }
+   }
+  },
+  "later": {
+   "q089": [
+    "bank_directions_2026-11-27#68(8)",
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#68(4)",
+    "bank_directions_2026-11-27#50(1A)",
+    "bank_directions_2026-11-27#68(2)"
+   ],
+   "q090": [
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#50(1A)",
+    "bank_directions_2026-11-27#5(2)(viia)",
+    "bank_directions_2026-11-27#68(2)",
+    "bank_directions_2026-11-27#68(5)"
+   ],
+   "q091": [
+    "bank_directions_2026-11-27#5(2)(viia)",
+    "bank_directions_2026-11-27#68(1)",
+    "bank_directions_2026-11-27#68(2)",
+    "bank_directions_2026-11-27#68(7)",
+    "bank_directions_2026-11-27#68(6)"
+   ],
+   "q092": [
+    "bank_directions_2026-11-27#68(4)",
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#68(8)",
+    "bank_directions_2026-11-27#50(1A)",
+    "bank_directions_2026-11-27#5(2)(viia)"
+   ],
+   "q093": [
+    "bank_directions_2026-11-27#50(1A)",
+    "bank_directions_2026-11-27#68(3)",
+    "bank_directions_2026-11-27#68(8)",
+    "bank_directions_2026-11-27#68(4)",
+    "bank_directions_2026-11-27#68(5)"
+   ]
+  },
+  "filters": {
+   "on": {
+    "q061": "bank_directions_2026-10-01#28(4)(ii)",
+    "q062": "bank_directions_2026-10-01#67",
+    "q063": "bank_directions_2026-10-01#41(2)",
+    "q064": "bank_directions_2026-10-01#25(6)",
+    "q065": "bank_directions_2026-10-01#6(4)(i)",
+    "q066": "bank_directions_2026-10-01#24(5)",
+    "q067": "bank_directions_2026-10-01#28(4)(viii)",
+    "q068": "bank_directions_2026-10-01#42(3)(ii)",
+    "q069": "bank_directions_2026-10-01#21(2)",
+    "q070": "bank_directions_2026-10-01#42(3)(i)",
+    "q071": "bank_directions_2026-10-01#43",
+    "q072": "nbfc_directions_2025-12-29#47(2)",
+    "q073": "nbfc_directions_2025-12-29#38(1)(iii)",
+    "q074": "nbfc_directions_2025-12-29#42(2)",
+    "q075": "nbfc_directions_2025-12-29#6(1)",
+    "q076": "nbfc_directions_2025-12-29#25(6)",
+    "q077": "nbfc_directions_2025-12-29#43",
+    "q078": "nbfc_directions_2025-12-29#42(2)",
+    "q079": "nbfc_directions_2025-12-29#28(vii)",
+    "q080": "bank_directions_2026-10-01#21(2)",
+    "q081": "nbfc_directions_2025-12-29#6(1)",
+    "q082": "nbfc_directions_2025-12-29#5(2)(xiii)",
+    "q083": "bank_directions_2026-10-01#65(5)",
+    "q084": "all_directions_2016#38(a)(i)",
+    "q085": "all_directions_2016#18(iii)(c)(i)",
+    "q086": "all_directions_2016#46A",
+    "q087": "all_directions_2016#24(g)",
+    "q088": "all_directions_2016#38(b)(i)",
+    "q089": "bank_directions_2026-10-01#43",
+    "q090": "bank_directions_2026-10-01#54",
+    "q091": "bank_directions_2026-10-01#68",
+    "q092": "bank_directions_2026-10-01#67",
+    "q093": "bank_directions_2026-10-01#50(2)",
+    "q094": "bank_directions_2026-10-01#66(6)(ii)",
+    "q095": "bank_directions_2026-10-01#5(1)(xix)",
+    "q096": "bank_directions_2026-10-01#21(2)",
+    "q097": "bank_directions_2026-10-01#28(3)",
+    "q098": "nbfc_directions_2025-12-29#43",
+    "q099": "nbfc_directions_2025-12-29#18",
+    "q100": "nbfc_directions_2025-12-29#64(2)"
+   },
+   "entity off": {
+    "q061": "bank_directions_2026-10-01#28(4)(ii)",
+    "q062": "bank_directions_2026-10-01#67",
+    "q063": "bank_directions_2026-10-01#41(2)",
+    "q064": "bank_directions_2026-10-01#25(6)",
+    "q065": "bank_directions_2026-10-01#6(4)(i)",
+    "q066": "bank_directions_2026-10-01#24(5)",
+    "q067": "bank_directions_2026-10-01#28(4)(viii)",
+    "q068": "bank_directions_2026-10-01#42(3)(ii)",
+    "q069": "bank_directions_2026-10-01#21(2)",
+    "q070": "bank_directions_2026-10-01#42(3)(i)",
+    "q071": "bank_directions_2026-10-01#43",
+    "q072": "bank_directions_2026-10-01#50(2)",
+    "q073": "bank_directions_2026-10-01#38(1)(iii)",
+    "q074": "bank_directions_2026-10-01#42(2)",
+    "q075": "bank_directions_2026-10-01#24(14)",
+    "q076": "nbfc_directions_2025-12-29#25(6)",
+    "q077": "nbfc_directions_2025-12-29#43",
+    "q078": "bank_directions_2026-10-01#67",
+    "q079": "bank_directions_2026-10-01#28(3)",
+    "q080": "bank_directions_2026-10-01#21(2)",
+    "q081": "bank_directions_2026-10-01#6(1)",
+    "q082": "bank_directions_2026-10-01#5(2)(xv)",
+    "q083": "bank_directions_2026-10-01#65(5)",
+    "q084": "all_directions_2016#38(a)(i)",
+    "q085": "all_directions_2016#18(iii)(c)(i)",
+    "q086": "all_directions_2016#46A",
+    "q087": "all_directions_2016#24(g)",
+    "q088": "all_directions_2016#38(b)(i)",
+    "q089": "bank_directions_2026-10-01#43",
+    "q090": "bank_directions_2026-10-01#54",
+    "q091": "bank_directions_2026-10-01#68",
+    "q092": "bank_directions_2026-10-01#67",
+    "q093": "bank_directions_2026-10-01#50(2)",
+    "q094": "nbfc_directions_2025-12-29#64(6)(ii)",
+    "q095": "bank_directions_2026-10-01#5(1)(xix)",
+    "q096": "bank_directions_2026-10-01#21(2)",
+    "q097": "bank_directions_2026-10-01#28(3)",
+    "q098": "nbfc_directions_2025-12-29#43",
+    "q099": "nbfc_directions_2025-12-29#18",
+    "q100": "bank_directions_2026-10-01#54"
+   },
+   "date off": {
+    "q061": "bank_directions_2026-10-01#28(4)(ii)",
+    "q062": "all_directions_2016#58",
+    "q063": "bank_directions_2026-10-01#41(2)",
+    "q064": "bank_directions_2026-10-01#25(6)",
+    "q065": "bank_draft_2026-09-11#1",
+    "q066": "bank_directions_2026-10-01#24(5)",
+    "q067": "bank_directions_2026-10-01#28(4)(viii)",
+    "q068": "bank_directions_2026-10-01#42(3)(ii)",
+    "q069": "bank_directions_2026-10-01#21(2)",
+    "q070": "bank_directions_2026-10-01#42(3)(i)",
+    "q071": "bank_directions_2026-10-01#43",
+    "q072": "nbfc_directions_2025-12-29#47(2)",
+    "q073": "all_directions_2016#24(b)",
+    "q074": "nbfc_directions_2025-12-29#42(2)",
+    "q075": "all_directions_2016#1(a)",
+    "q076": "nbfc_directions_2025-12-29#25(6)",
+    "q077": "nbfc_draft_2025#43",
+    "q078": "all_directions_2016#58",
+    "q079": "all_directions_2016#23",
+    "q080": "bank_directions_2026-10-01#21(2)",
+    "q081": "nbfc_draft_2025#6(1)",
+    "q082": "all_directions_2016#63(g)",
+    "q083": "all_directions_2016#56(e)",
+    "q084": "bank_directions_2026-10-01#42(3)(i)",
+    "q085": "all_directions_2016#18(iii)(c)(i)",
+    "q086": "bank_directions_2026-10-01#51",
+    "q087": "nbfc_directions_2025-12-29#65",
+    "q088": "bank_directions_2026-10-01#6(1)",
+    "q089": "bank_draft_2026-09-11#Annex III 5",
+    "q090": "bank_directions_2026-11-27#68(3)",
+    "q091": "bank_directions_2026-11-27#5(2)(viia)",
+    "q092": "bank_draft_2026-09-11#Annex III 5",
+    "q093": "bank_draft_2026-09-11#Annex III 7(iii)",
+    "q094": "bank_directions_2026-11-27#5(2)(via)",
+    "q095": "all_directions_2016#3(a)(xx)",
+    "q096": "all_directions_2016#39",
+    "q097": "bank_directions_2026-10-01#28(3)",
+    "q098": "all_directions_2016#39",
+    "q099": "nbfc_directions_2025-12-29#18",
+    "q100": "all_directions_2016#57(b)"
+   },
+   "both off": {
+    "q061": "bank_directions_2026-10-01#28(4)(ii)",
+    "q062": "all_directions_2016#58",
+    "q063": "bank_directions_2026-10-01#41(2)",
+    "q064": "bank_directions_2026-10-01#25(6)",
+    "q065": "bank_draft_2026-09-11#1",
+    "q066": "bank_directions_2026-10-01#24(5)",
+    "q067": "bank_directions_2026-10-01#28(4)(viii)",
+    "q068": "bank_directions_2026-10-01#42(3)(ii)",
+    "q069": "bank_directions_2026-10-01#21(2)",
+    "q070": "bank_directions_2026-10-01#42(3)(i)",
+    "q071": "bank_directions_2026-10-01#43",
+    "q072": "bank_draft_2026-09-11#Annex III 7(iii)",
+    "q073": "bank_directions_2026-10-01#38(1)(iii)",
+    "q074": "bank_directions_2026-10-01#42(2)",
+    "q075": "bank_directions_2026-10-01#24(14)",
+    "q076": "nbfc_directions_2025-12-29#25(6)",
+    "q077": "nbfc_draft_2025#43",
+    "q078": "bank_directions_2026-10-01#67",
+    "q079": "bank_directions_2026-10-01#28(3)",
+    "q080": "bank_directions_2026-10-01#21(2)",
+    "q081": "nbfc_draft_2025#6(1)",
+    "q082": "all_directions_2016#63(g)",
+    "q083": "all_directions_2016#56(e)",
+    "q084": "bank_directions_2026-10-01#42(3)(i)",
+    "q085": "all_directions_2016#18(iii)(c)(i)",
+    "q086": "bank_directions_2026-10-01#51",
+    "q087": "nbfc_directions_2025-12-29#65",
+    "q088": "bank_directions_2026-10-01#6(1)",
+    "q089": "bank_draft_2026-09-11#Annex III 5",
+    "q090": "bank_directions_2026-11-27#68(3)",
+    "q091": "bank_directions_2026-11-27#5(2)(viia)",
+    "q092": "bank_draft_2026-09-11#Annex III 5",
+    "q093": "bank_draft_2026-09-11#Annex III 7(iii)",
+    "q094": "bank_directions_2026-11-27#5(2)(via)",
+    "q095": "all_directions_2016#3(a)(xx)",
+    "q096": "nbfc_draft_2025#43",
+    "q097": "bank_directions_2026-10-01#28(3)",
+    "q098": "all_directions_2016#39",
+    "q099": "nbfc_directions_2025-12-29#18",
+    "q100": "all_directions_2016#57(b)"
+   }
+  }
+ }
+}

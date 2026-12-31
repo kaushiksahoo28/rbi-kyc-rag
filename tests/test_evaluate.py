@@ -7,8 +7,8 @@ import pytest
 
 from rag import evaluate
 from rag.answer import Answerer
-from rag.evaluate import (SWITCHES, Metered, answer_all, answer_table, choose, examples, faults, filters_off,
-                          load_questions, position, problems, run_search, save_rows, search_table)
+from rag.evaluate import (ROUNDS, SWITCHES, Metered, Round, answer_all, answer_table, choose, choose_number, examples,
+                          faults, filters_off, load_questions, position, problems, run_search, save_rows, search_table)
 from rag.llm import LLMError
 from rag.search import IDEA, METHODS, Searcher, load_records
 
@@ -84,9 +84,14 @@ def test_mistakes_in_the_questions_file_are_named():
 
 def test_the_real_questions_file_has_no_mistakes():
     # This reads the file and looks paragraphs up by number. It does not search.
-    questions = load_questions(evaluate.QUESTIONS)
-    assert problems(questions, Searcher(load_records())) == []
-    assert [sum(q["set"] == part for q in questions) for part in ("choosing", "final")] == [20, 40]
+    s, final = Searcher(load_records()), {}
+    for number, choosing in ((1, 20), (2, 35)):
+        questions = load_questions(ROUNDS[number].questions)
+        assert problems(questions, s) == []
+        final[number] = {q["question"] for q in questions if q["set"] == "final"}
+        assert len(final[number]) == 40 and sum(q["set"] == "choosing" for q in questions) == choosing
+    everything = {q["question"] for q in load_questions(ROUNDS[1].questions)}
+    assert len(everything | final[2]) == 100        # the 40 new questions are all different from the first 60
 
 
 # Scoring search
@@ -291,12 +296,12 @@ def test_the_answer_table_says_what_is_missing():
 @pytest.fixture
 def files(tmp_path, monkeypatch):
     """The commands with made-up questions, rules and replies, saving to a temporary folder."""
-    def use(*questions, replies=(), ranks=None):
+    def use(*questions, replies=(), ranks=None, second=()):
         write_questions(tmp_path / "questions.csv", *questions)
         searcher, llm = Scripted(ranks), FakeLLM(*replies)
-        monkeypatch.setattr(evaluate, "QUESTIONS", tmp_path / "questions.csv")
-        monkeypatch.setattr(evaluate, "SEARCHES", tmp_path / "searches.json")
-        monkeypatch.setattr(evaluate, "ANSWERS", tmp_path / "results.csv")
+        (tmp_path / "round2").mkdir(exist_ok=True)
+        write_questions(tmp_path / "round2" / "questions.csv", *(second or questions))
+        monkeypatch.setattr(evaluate, "ROUNDS", {1: Round(tmp_path), 2: Round(tmp_path / "round2", (5, 8, 10))})
         monkeypatch.setattr(evaluate, "load_records", lambda: RULES)
         monkeypatch.setattr(evaluate, "Searcher", lambda records: searcher)
         monkeypatch.setattr(evaluate, "ready_llm", lambda: llm)
@@ -410,3 +415,60 @@ def test_a_paragraph_added_after_the_run_gives_both_scores(files, capsys):
     evaluate.main([])
     text = capsys.readouterr().out
     assert "| 0 of 1 | 0 of 1 |" in text and "| 1 of 1 | 1 of 1 |" in text and "after the run" in text
+
+
+# Round 2
+
+def ranked(places, ms):
+    """Made-up results: where the right paragraph came for each question, or None."""
+    return {f"q{n}": {"top": ["right" if n_ == place else f"x{n_}" for n_ in range(1, 11)], "ms": ms}
+            for n, place in enumerate(places)}
+
+
+def made_up_run(vector, reranked):
+    results = {"bm25": ranked([None] * 5, 1), "vector": ranked(vector, 2), "hybrid": ranked([None] * 5, 3),
+               "hybrid-rerank": ranked(reranked, 900)}
+    return results, {f"q{n}": ["right"] for n in range(5)}
+
+
+def test_more_paragraphs_are_sent_only_if_that_finds_enough_more():
+    # 3 in the top 5, 4 in the top 10: within one, so 5 is enough and nothing changes.
+    assert choose_number(*made_up_run([1, 1, 1, 9, None], [None] * 5)) == (5, "vector")
+    # 2 in the top 5, 4 in the top 8, 5 in the top 10: 8 is the smallest within one of the best.
+    assert choose_number(*made_up_run([1, 1, 7, 7, 9], [None] * 5)) == (8, "vector")
+
+
+def test_another_method_wins_only_with_two_more_than_round_1():
+    assert choose_number(*made_up_run([1, 1, None, None, None], [1, 1, 1, None, None])) == (5, "vector")
+    assert choose_number(*made_up_run([1, 1, None, None, None], [1, 1, 1, 1, None])) == (5, "hybrid-rerank")
+
+
+def test_round_2_uses_its_own_files_and_leaves_round_1_alone(files, capsys):
+    searcher, llm = files(ask("a", part="choosing"), ask("b"), replies=[YES, YES],
+                          second=[ask("a", part="choosing"), ask("c")])
+    evaluate.main(["choose"])
+    evaluate.main(["final"])
+    before = {p.name: p.read_bytes() for p in files.folder.glob("*.*")}
+    searcher.searched.clear()
+    evaluate.main(["choose", "--round", "2"])
+    assert {m for _, m in searcher.searched} == set(METHODS) and {q for q, _ in searcher.searched} == {"Made up a?"}
+    assert "Top 8" in capsys.readouterr().out
+    evaluate.main(["final", "--round", "2"])
+    assert "Made up b?" not in {q for q, _ in searcher.searched} and llm.asked == 2
+    assert {p.name: p.read_bytes() for p in files.folder.glob("*.*")} == before
+    assert [r["id"] for r in evaluate.load_rows(files.folder / "round2" / "results.csv")] == ["c"]
+    with pytest.raises(SystemExit, match="already"):
+        evaluate.main(["final", "--round", "2"])
+
+
+def test_the_final_run_refuses_a_number_of_paragraphs_the_tool_does_not_send(files):
+    searcher, llm = files(ask("a", part="choosing"), ask("b"))
+    evaluate.main(["choose", "--round", "2"])
+    path = files.folder / "round2" / "searches.json"
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    saved["choosing"]["send"] = 8
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    searcher.searched.clear()
+    with pytest.raises(SystemExit, match="8 paragraphs"):
+        evaluate.main(["final", "--round", "2"])
+    assert searcher.searched == [] and llm.asked == 0
