@@ -14,9 +14,9 @@ from bs4 import BeautifulSoup
 from fastapi.responses import HTMLResponse
 from fastapi.testclient import TestClient
 
-from rag.answer import NOT_ADVICE, Answerer
+from rag.answer import Answerer
 from rag.llm import LLM
-from rag.web import PAGE, create_app
+from rag.web import PAGE, create_app, hosts, options
 from tests.test_answer import BANK, LIMIT, NEW, NO, FakeLLM, FixedSearch, says
 from tests.test_llm import KEY, Network, reply
 
@@ -122,6 +122,20 @@ def test_only_this_computers_own_address_is_answered():
     assert page.get("/docs").status_code == page.get("/openapi.json").status_code == 404
 
 
+def test_online_only_the_addresses_in_the_settings_are_answered():
+    assert hosts({}) == ["localhost", "127.0.0.1"]
+    online = hosts({"PAGE_HOSTS": " *.vercel.app, kyc.example.org "})
+    page = TestClient(create_app(Answerer(FixedSearch([]), FakeLLM()), online), base_url="https://kyc-demo.vercel.app")
+    assert page.get("/").status_code == 200
+    assert page.get("/", headers={"host": "kyc.example.org"}).status_code == 200
+    assert page.get("/", headers={"host": "vercel.app.example.net"}).status_code == 400
+
+
+def test_the_port_can_come_from_the_host_that_runs_the_page():
+    assert options([], {}).port == 8000 and options([], {"PORT": "9000"}).port == 9000
+    assert options(["--port", "8012"], {"PORT": "9000"}).port == 8012
+
+
 def test_one_question_is_answered_at_a_time():
     class Slow(FakeLLM):
         inside = most = 0
@@ -141,10 +155,11 @@ def test_one_question_is_answered_at_a_time():
 
 # The page itself
 
-def test_the_page_has_its_warnings_and_four_examples():
+def test_the_page_has_a_short_introduction_and_four_examples():
     page = BeautifulSoup(client(FakeLLM()).get("/").text, "lxml")
-    words = " ".join(page.get_text().split())
-    assert NOT_ADVICE in words and "Do not enter customer names or account details" in words
+    assert [" ".join(p.get_text().split()) for p in page.select("main > p")] == [
+        "Ask about the Reserve Bank of India's KYC rules for banks and NBFCs. "
+        "Only rules for that type of company, in force on that date, are used."]
     examples = page.select("button[data-question]")
     assert len(examples) == 4
     for b in examples:

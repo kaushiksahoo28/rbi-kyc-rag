@@ -1,5 +1,6 @@
-"""The demo page, on this computer only: python -m rag.web, then open http://localhost:8000"""
+"""The demo page: python -m rag.web, then open http://localhost:8000. Only this computer can open it, unless PAGE_HOSTS is set."""
 import argparse
+import os
 import threading
 from datetime import date
 from pathlib import Path
@@ -61,9 +62,14 @@ def view(result):
     }
 
 
-def create_app(answerer):
+def hosts(environment):
+    """The addresses the page answers on: this computer, and any in PAGE_HOSTS, such as *.vercel.app."""
+    return ["localhost", "127.0.0.1", *filter(None, map(str.strip, environment.get("PAGE_HOSTS", "").split(",")))]
+
+
+def create_app(answerer, allowed=("localhost", "127.0.0.1")):
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=list(allowed))
     one_at_a_time = threading.Lock()        # the free limits are for one question at a time
 
     @app.get("/", response_class=HTMLResponse)
@@ -82,15 +88,19 @@ def create_app(answerer):
     return app
 
 
-def main(arguments=None):
-    parser = argparse.ArgumentParser(prog="python -m rag.web", description="Open the demo page on this computer.")
+def options(arguments, environment):
+    parser = argparse.ArgumentParser(prog="python -m rag.web", description="Open the demo page.")
     parser.add_argument("--host", default="127.0.0.1", help="Docker needs 0.0.0.0")
-    parser.add_argument("--port", type=int, default=8000)
-    a = parser.parse_args(arguments)
+    parser.add_argument("--port", type=int, default=int(environment.get("PORT") or 8000))
+    return parser.parse_args(arguments)
+
+
+def main(arguments=None):
+    a = options(arguments, os.environ)
     searcher = Searcher(load_records())
     searcher.warm_up()
     print(f"Open http://localhost:{a.port} in your browser. Press Ctrl+C to stop.", flush=True)
-    uvicorn.run(create_app(Answerer(searcher, LLM())), host=a.host, port=a.port, log_level="warning")
+    uvicorn.run(create_app(Answerer(searcher, LLM()), hosts(os.environ)), host=a.host, port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":

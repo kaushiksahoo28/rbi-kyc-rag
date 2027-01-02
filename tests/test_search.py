@@ -109,7 +109,7 @@ def test_the_new_idea_reranks_the_top_10_from_each_search_once():
     assert IDEA not in METHODS
 
 
-def test_vector_is_the_default_everywhere():
+def test_hybrid_with_the_reranker_is_the_default_everywhere():
     asked = []
 
     class Notes(Searcher):
@@ -122,6 +122,6 @@ def test_vector_is_the_default_everywhere():
 
     Notes([]).search("made up", "bank", TODAY)
     assert Answerer(Notes([]), None).answer("made up", "bank", TODAY).status == "not_found"
-    assert asked == ["vector", "vector"]
+    assert asked == ["hybrid-rerank", "hybrid-rerank"]
     for parser in (search_parser(), answer_parser()):
-        assert parser.parse_args(["made up", "--entity", "bank"]).method == "vector"
+        assert parser.parse_args(["made up", "--entity", "bank"]).method == "hybrid-rerank"

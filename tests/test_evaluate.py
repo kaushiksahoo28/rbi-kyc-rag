@@ -6,11 +6,11 @@ from datetime import date
 import pytest
 
 from rag import evaluate
-from rag.answer import Answerer
+from rag.answer import SEND, Answerer
 from rag.evaluate import (ROUNDS, SWITCHES, Metered, Round, answer_all, answer_table, choose, choose_number, examples,
                           faults, filters_off, load_questions, position, problems, run_search, save_rows, search_table)
 from rag.llm import LLMError
-from rag.search import IDEA, METHODS, Searcher, load_records
+from rag.search import DEFAULT, IDEA, METHODS, Searcher, load_records
 
 TODAY = date(2026, 12, 29)
 
@@ -85,13 +85,19 @@ def test_mistakes_in_the_questions_file_are_named():
 def test_the_real_questions_file_has_no_mistakes():
     # This reads the file and looks paragraphs up by number. It does not search.
     s, final = Searcher(load_records()), {}
-    for number, choosing in ((1, 20), (2, 35)):
+    for number, choosing in ((1, 20), (2, 35), (3, 115)):
         questions = load_questions(ROUNDS[number].questions)
         assert problems(questions, s) == []
         final[number] = {q["question"] for q in questions if q["set"] == "final"}
         assert len(final[number]) == 40 and sum(q["set"] == "choosing" for q in questions) == choosing
     everything = {q["question"] for q in load_questions(ROUNDS[1].questions)}
-    assert len(everything | final[2]) == 100        # the 40 new questions are all different from the first 60
+    assert len(everything | final[2] | final[3]) == 140         # the 40 new questions of each round are all different
+
+
+def test_round_3_chooses_on_every_question_used_before():
+    first, second, third = ({q["id"]: q for q in load_questions(ROUNDS[n].questions)} for n in (1, 2, 3))
+    choosing = {name: {**q, "set": ""} for name, q in third.items() if q["set"] == "choosing"}
+    assert choosing == {name: {**q, "set": ""} for name, q in (first | second).items()}
 
 
 # Scoring search
@@ -302,6 +308,7 @@ def files(tmp_path, monkeypatch):
         (tmp_path / "round2").mkdir(exist_ok=True)
         write_questions(tmp_path / "round2" / "questions.csv", *(second or questions))
         monkeypatch.setattr(evaluate, "ROUNDS", {1: Round(tmp_path), 2: Round(tmp_path / "round2", (5, 8, 10))})
+        monkeypatch.setattr(evaluate, "SEND", 5)        # whatever the tool sends today
         monkeypatch.setattr(evaluate, "load_records", lambda: RULES)
         monkeypatch.setattr(evaluate, "Searcher", lambda records: searcher)
         monkeypatch.setattr(evaluate, "ready_llm", lambda: llm)
@@ -472,3 +479,44 @@ def test_the_final_run_refuses_a_number_of_paragraphs_the_tool_does_not_send(fil
     with pytest.raises(SystemExit, match="8 paragraphs"):
         evaluate.main(["final", "--round", "2"])
     assert searcher.searched == [] and llm.asked == 0
+
+
+# Round 3: the tool may send more than 5 paragraphs
+
+def choose_eight(files):
+    """A second round that chose 8 paragraphs, where the right one comes 7th."""
+    searcher, llm = files(ask("z", part="choosing"), ask("y"), replies=[YES],
+                          second=[ask("a", right=["bank#7"], part="choosing"), ask("b", right=["bank#7"])])
+    evaluate.main(["choose", "--round", "2"])
+    path = files.folder / "round2" / "searches.json"
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    saved["choosing"]["send"] = 8
+    path.write_text(json.dumps(saved), encoding="utf-8")
+    return searcher, llm, path
+
+
+def test_github_check_counts_as_many_paragraphs_as_the_round_chose(files, capsys):
+    searcher, _, _ = choose_eight(files)
+    capsys.readouterr()
+    evaluate.main(["check", "--round", "2"])
+    assert "1 of 1 questions have a right paragraph in the top 8. The saved run had 1." in capsys.readouterr().out
+    searcher.ranks = {("a", m): ["bank#1"] for m in METHODS}
+    with pytest.raises(SystemExit, match="worse"):
+        evaluate.main(["check", "--round", "2"])
+
+
+def test_the_final_run_keeps_and_shows_as_many_paragraphs_as_are_sent(files, capsys, monkeypatch):
+    _, _, path = choose_eight(files)
+    monkeypatch.setattr(evaluate, "SEND", 8)
+    capsys.readouterr()
+    evaluate.main(["final", "--round", "2"])
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert len(saved["final"]["results"]["bm25"]["b"]["top"]) == 8
+    final = capsys.readouterr().out.split("## Final questions")[1]
+    assert "| Word search (BM25) | 0 of 1 | 0 of 1 |" in final      # first, and in the top 5
+    assert "| Method | Top 5 | Top 8 |" in final and "| Word search (BM25) | 0 of 1 | 1 of 1 |" in final
+
+
+def test_the_tool_uses_what_round_3_chose():
+    chosen = evaluate.load_saved(ROUNDS[3])["choosing"]
+    assert (DEFAULT, SEND) == (chosen["chosen"], chosen["send"])

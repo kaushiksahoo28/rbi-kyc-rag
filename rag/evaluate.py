@@ -1,11 +1,11 @@
-"""Measure search and answers on the 100 questions, in two rounds.
+"""Measure search and answers on the 140 questions, in three rounds.
 
 python -m rag.evaluate          print the tables from saved results: no models, key or requests
 python -m rag.evaluate choose   search the choosing questions and apply the decision rules
 python -m rag.evaluate final    run the final questions, once
 python -m rag.evaluate check    for GitHub: has search got worse on the choosing questions?
 
-Add --round 2 for the second round. Each round keeps its questions and results in its own folder.
+Add --round 2 or --round 3 for a later round. Each round keeps its questions and results in its own folder.
 Nothing is searched until every question is marked under checked, as "by me" or "by AI"."""
 import argparse
 import csv
@@ -19,9 +19,11 @@ from pathlib import Path
 
 from rag.answer import SEND, Answerer
 from rag.llm import LLM, LLMError
-from rag.search import DATA, DEFAULT, ENTITIES, IDEA, METHODS, Searcher, load_records
+from rag.search import DATA, ENTITIES, IDEA, METHODS, Searcher, load_records
 from rag.status import status
 
+TOP = 5                                 # the tables count the top 5, however many the tool sends
+BEFORE = ("vector", TOP)                # the method and number of paragraphs that rounds 1 and 2 used
 RUNS = 3                                # each search is timed this often, and the middle time counts
 GAIN = 2                                # how many more questions the new idea must find
 MARKS = ("right", "incomplete", "wrong")
@@ -41,7 +43,7 @@ FAULT_NAMES = ("wrong entity", "repealed or replaced", "not yet in force", "draf
 @dataclass(frozen=True)
 class Round:
     folder: Path
-    numbers: tuple = (SEND,)    # how many paragraphs to try sending to the LLM
+    numbers: tuple = (TOP,)    # how many paragraphs to try sending to the LLM
 
     @property
     def questions(self):
@@ -56,7 +58,8 @@ class Round:
         return self.folder / "results.csv"
 
 
-ROUNDS = {1: Round(DATA), 2: Round(DATA / "round2", (5, 8, 10))}
+ROUNDS = {1: Round(DATA), 2: Round(DATA / "round2", (5, 8, 10)),
+          3: Round(DATA / "round3", (5, 8, 10))}
 
 
 # The questions
@@ -111,7 +114,7 @@ def position(ids, right):
     return next((n for n, i in enumerate(ids, start=1) if i in right), None)
 
 
-def search_once(searcher, q, method, top=SEND, **switches):
+def search_once(searcher, q, method, top=TOP, **switches):
     return [r["id"] for r in searcher.search(q["question"], q["entity"], q["as_of"], method, top=top,
                                              notices=False, **switches).results]
 
@@ -135,7 +138,7 @@ def later_search(searcher, q):
     return [r["id"] for r in searcher.rank_later(q["question"], q["entity"], q["as_of"], SEND)]
 
 
-def run_search(searcher, questions, methods, keep=SEND):
+def run_search(searcher, questions, methods, keep=TOP):
     """Every method on every question, with the paragraphs that were acceptable at the time."""
     searcher.warm_up()
     # The first uses of a model are slower, and the first search for a date builds its word index.
@@ -153,7 +156,7 @@ def run_search(searcher, questions, methods, keep=SEND):
     }
 
 
-def found_by(results, answered, top=SEND):
+def found_by(results, answered, top=TOP):
     """The questions with an acceptable paragraph in the top results."""
     return {name for name, right in answered.items() if position(results[name]["top"][:top], right)}
 
@@ -162,7 +165,7 @@ def typical_ms(results):
     return statistics.median(r["ms"] for r in results.values())
 
 
-def choose(results, answered, top=SEND):
+def choose(results, answered, top=TOP):
     """The rules fixed in the README before any search was run."""
     found = {m: found_by(results[m], answered, top) for m in results}
     most = max(len(found[m]) for m in METHODS)
@@ -174,12 +177,14 @@ def choose(results, answered, top=SEND):
 
 
 def choose_number(results, answered, numbers=(5, 8, 10)):
-    """Round 2: how many paragraphs to send, and the method. The rules are in data/round2/plan.md."""
+    """Rounds 2 and 3: how many paragraphs to send, and the method. The rules are in data/round2/plan.md."""
     best = {n: max(len(found_by(results[m], answered, n)) for m in METHODS) for n in numbers}
     send = next(n for n in numbers if best[n] >= best[numbers[-1]] - 1)
     method = choose(results, answered, send)
-    before = len(found_by(results[DEFAULT], answered, SEND))
-    return (send, method) if len(found_by(results[method], answered, send)) >= before + GAIN else (SEND, DEFAULT)
+    old_method, old_send = BEFORE
+    before = len(found_by(results[old_method], answered, old_send))
+    enough = len(found_by(results[method], answered, send)) >= before + GAIN
+    return (send, method) if enough else (old_send, old_method)
 
 
 # Filters off
@@ -273,7 +278,7 @@ def times(n):
 def search_table(run, answered):
     lines = ["| Method | Right paragraph first | In the top 5 | Typical time | Slowest |", "|---|---|---|---|---|"]
     for method, results in run["results"].items():
-        places = [position(results[name]["top"][:SEND], right) for name, right in answered.items()]
+        places = [position(results[name]["top"][:TOP], right) for name, right in answered.items()]
         lines.append(f"| {NAMES[method]} | {places.count(1)} of {len(places)} | {len(places) - places.count(None)} of "
                      f"{len(places)} | {typical_ms(results):.0f} ms | {max(r['ms'] for r in results.values()):.0f} ms |")
     return "\n".join(lines)
@@ -336,20 +341,22 @@ def answer_table(questions, rows, price):
     return "\n".join(lines)
 
 
-def report(questions, saved, rows, records, numbers=(SEND,)):
+def report(questions, saved, rows, records, numbers=(TOP,)):
     if not saved:
         return "No results yet. Run the choose command first."
     parts = {name: [q for q in questions if q["set"] == name] for name in ("choosing", "final")}
-    chosen = NAMES[saved["choosing"]["chosen"]]
+    chosen, send = NAMES[saved["choosing"]["chosen"]], saved["choosing"].get("send", TOP)
     lines = [f"## Choosing questions ({len(parts['choosing'])})", "",
              *search_report(saved["choosing"], parts["choosing"])]
     if len(numbers) > 1:
         lines += [numbers_table(saved["choosing"], numbers), ""]
-    lines += [f"Chosen by the rules: {chosen}, sending {saved['choosing'].get('send', SEND)} paragraphs.", ""]
+    lines += [f"Chosen by the rules: {chosen}, sending {send} paragraphs.", ""]
     if "final" in saved:
         by_id, first = {r["id"]: r for r in records}, saved["final"]["filters"]
-        lines += [f"## Final questions ({len(parts['final'])})", "", *search_report(saved["final"], parts["final"]),
-                  "## Filters off: how often the first result does not apply", "", f"Search method: {chosen}.", "",
+        lines += [f"## Final questions ({len(parts['final'])})", "", *search_report(saved["final"], parts["final"])]
+        if send > TOP:
+            lines += [numbers_table(saved["final"], (TOP, send)), ""]
+        lines += ["## Filters off: how often the first result does not apply", "", f"Search method: {chosen}.", "",
                   filters_table(first, parts["final"], by_id), ""]
         for q, r in examples(first, parts["final"], by_id):
             lines += [f"- \"{q['question']}\" ({q['entity']}, {q['as_of']}): the first result was paragraph "
@@ -416,11 +423,11 @@ def run_final(files, questions, saved):
     searcher = ready_searcher(questions)
     if "choosing" not in saved:
         sys.exit("Run the choose command first.")
-    if (send := saved["choosing"].get("send", SEND)) != SEND:
+    if (send := saved["choosing"].get("send", TOP)) != SEND:
         sys.exit(f"The rules chose {send} paragraphs, but rag/answer.py sends {SEND}. Change SEND first.")
     chosen, llm = saved["choosing"]["chosen"], ready_llm()
     if "final" not in saved:
-        run = run_search(searcher, final, (*METHODS, IDEA) if chosen == IDEA else METHODS)
+        run = run_search(searcher, final, (*METHODS, IDEA) if chosen == IDEA else METHODS, send)
         run["filters"] = filters_off(searcher, final, chosen)
         saved["final"] = run
         save_searches(files, saved)
@@ -436,11 +443,11 @@ def run_check(files, questions, saved):
         return
     searcher, run = ready_searcher(questions), saved["choosing"]
     choosing = [q for q in questions if q["set"] == "choosing"]
-    answered, method = acceptable(choosing, "answered"), run["chosen"]
+    answered, method, send = acceptable(choosing, "answered"), run["chosen"], run.get("send", TOP)
     searcher.warm_up()
-    now = {q["id"]: {"top": search_once(searcher, q, method)} for q in choosing if q["id"] in answered}
-    before, after = len(found_by(run["results"][method], answered)), len(found_by(now, answered))
-    print(f"{NAMES[method]}: {after} of {len(answered)} questions have a right paragraph in the top 5. "
+    now = {q["id"]: {"top": search_once(searcher, q, method, send)} for q in choosing if q["id"] in answered}
+    before, after = (len(found_by(found, answered, send)) for found in (run["results"][method], now))
+    print(f"{NAMES[method]}: {after} of {len(answered)} questions have a right paragraph in the top {send}. "
           f"The saved run had {before}.")
     if after < before:
         sys.exit("Search got worse.")

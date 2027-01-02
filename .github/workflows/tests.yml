@@ -24,6 +24,7 @@ jobs:
       - run: python -m pytest -q
       - run: python -m rag.evaluate check
       - run: python -m rag.evaluate check --round 2
+      - run: python -m rag.evaluate check --round 3
 
   docker:
     runs-on: ubuntu-latest
@@ -46,5 +47,16 @@ jobs:
           curl --silent --fail http://localhost:8000/ask --header "Content-Type: application/json" --output reply.json \
             --data '{"question": "How often must risk categories be reviewed?", "entity": "bank", "as_of": "2026-12-29"}'
           python3 -c "import json; r = json.load(open('reply.json')); print(r['status'], r['note'], [c['paragraph'] for c in r['closest']]); assert r['status'] == 'unavailable' and 'No API key' in r['note'] and r['closest']"
+      - name: It also runs the way a free host would, with its port, its address, 1 processor and 2 GB of memory
+        run: |
+          docker run --detach --name online --cpus 1 --memory 2g --memory-swap 2g --publish 9000:9000 \
+            --env PORT=9000 --env "PAGE_HOSTS=*.vercel.app" "$(docker compose config --images)"
+          curl --silent --fail --retry 30 --retry-delay 2 --retry-all-errors --output page.html http://localhost:9000
+          curl --silent --fail http://localhost:9000/ask --header "Host: kyc-demo.vercel.app" --header "Content-Type: application/json" \
+            --output reply.json --write-out "first question: %{time_total} s\n" \
+            --data '{"question": "How often must risk categories be reviewed?", "entity": "bank", "as_of": "2026-12-29"}'
+          python3 -c "import json; assert json.load(open('reply.json'))['closest']"
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' --header 'Host: example.org' http://localhost:9000)" = 400
+          docker stats --no-stream online
       - if: always()
-        run: docker compose logs
+        run: docker compose logs; docker logs online

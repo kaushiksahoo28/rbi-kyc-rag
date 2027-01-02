@@ -10,7 +10,7 @@ from rag.checks import find_quote, unsupported_numbers
 from rag.llm import LLM, LLMError
 from rag.search import DEFAULT, ENTITIES, METHODS, Searcher, load_records
 
-SEND = 5                # how many paragraphs the LLM sees
+SEND = 8                # how many paragraphs the LLM sees, chosen in round 3
 LONGEST_QUESTION = 500  # characters
 NOT_ADVICE = "This is a portfolio demo. It is not legal or compliance advice."
 
