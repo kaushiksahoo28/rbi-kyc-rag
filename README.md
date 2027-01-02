@@ -2,6 +2,8 @@
 
 Built by [Kaushik Sahoo](https://github.com/kaushiksahoo28)
 
+**[Try the live demo](https://rbi-kyc-rag.vercel.app)**. The first visit can be slow while it wakes up.
+
 Ask a question about India's Know Your Customer (KYC) rules, for a commercial bank or a finance company (NBFC), on any date from
 14 August 2025. The answer uses only the rules that applied to that type of company on that date. It comes with
 word-for-word quotes and links to the Reserve Bank of India (RBI).
@@ -12,7 +14,7 @@ word-for-word quotes and links to the Reserve Bank of India (RBI).
 >   [RBI's website](https://www.rbi.org.in) before relying on it.
 > - Do not enter customer names or account details. Questions go to an outside AI service, which is Groq by default.
 
-**Status:** all 5 steps are done.
+**Status:** all 5 steps are done, and the demo is online.
 
 ![The demo page answering three questions: one about an old date, one about a future rule, and one that is not found](docs/demo.gif)
 
@@ -467,7 +469,8 @@ The answers took 2.2 seconds typically and 4.5 at most. At the same paid price, 
   not in the Docker image.
 - The 4 example buttons use early trial questions, not the test questions. They show what the page can do, not how accurate
   it is. All 4 were run once with the new search and the real LLM on 2 January 2027, and AI marked all 4 right.
-- If the page is put online, all visitors share Groq's 100 free requests a day. After that, it still shows the closest paragraphs.
+- The [live demo](https://rbi-kyc-rag.vercel.app) runs on Vercel's free plan. All visitors share Groq's 100 free requests a day. After
+  that, it still shows the closest paragraphs.
 
 ## Known gaps
 
